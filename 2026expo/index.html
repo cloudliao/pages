@@ -3,775 +3,861 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>2026 台北建材展｜私人專屬逛展導覽地圖</title>
+<title>2026 台北建材展逛展導覽</title>
 <style>
-  :root {
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --primary: #1e3a8a;
-    --primary-light: #eff6ff;
-    --accent: #0d9488;
-    --accent-light: #f0fdfa;
-    --warn: #d97706;
-    --warn-light: #fffbeb;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-  }
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: #f4f6f9;
+    color: #1f2937;
     line-height: 1.5;
-    padding-bottom: 80px;
+    padding-bottom: 40px;
   }
   header {
-    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-    color: white;
-    padding: 20px 16px 18px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 16px;
+    text-align: center;
   }
   header h1 {
-    margin: 0 0 6px;
-    font-size: 1.25rem;
+    margin: 0;
+    font-size: 18px;
     font-weight: 700;
-    letter-spacing: 0.5px;
   }
-  header .sub {
-    font-size: 0.85rem;
-    opacity: 0.92;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+  header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.9;
   }
-  .badge-top {
-    background: rgba(255,255,255,0.2);
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 0.78rem;
-  }
-  .progress-wrap {
-    margin-top: 12px;
-    background: rgba(255,255,255,0.2);
+  .progress-bar-wrap {
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 999px;
     height: 8px;
+    margin-top: 10px;
     overflow: hidden;
   }
-  .progress-bar {
+  .progress-bar-fill {
+    background: #fbbf24;
     height: 100%;
-    background: #34d399;
     width: 0%;
-    transition: width 0.3s ease;
+    transition: width 0.2s ease;
   }
   .progress-text {
-    font-size: 0.78rem;
+    font-size: 12px;
     margin-top: 4px;
-    text-align: right;
-    opacity: 0.9;
+    color: #fef3c7;
+    font-weight: 600;
   }
   .tabs {
     display: flex;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
     position: sticky;
-    top: 112px;
-    z-index: 90;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
   }
   .tab-btn {
     flex: 1;
-    padding: 12px 6px;
+    padding: 12px 4px;
     border: none;
-    background: none;
-    font-size: 0.9rem;
+    background: #ffffff;
+    font-size: 13px;
     font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
+    color: #6b7280;
     border-bottom: 3px solid transparent;
-    transition: all 0.2s;
+    cursor: pointer;
+    touch-action: manipulation;
   }
   .tab-btn.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
-    background: var(--primary-light);
+    color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+    background: #eff6ff;
   }
-  .container {
+  .tab-panel {
+    display: none;
+    padding: 12px;
     max-width: 680px;
     margin: 0 auto;
-    padding: 16px;
   }
-  .view-section {
-    display: none;
-  }
-  .view-section.active {
+  .tab-panel.active {
     display: block;
   }
-  /* Flowchart Styles */
-  .flow-intro {
-    background: var(--warn-light);
-    border-left: 4px solid var(--warn);
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 0.88rem;
-    margin-bottom: 16px;
-    color: #92400e;
-  }
-  .flow-step {
-    position: relative;
-    background: var(--card);
+  .map-box {
+    background: #ffffff;
     border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    border: 1px solid var(--border);
+    padding: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 14px;
   }
-  .flow-step::after {
-    content: "▼";
-    position: absolute;
-    bottom: -22px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--primary);
-    font-size: 1rem;
-    font-weight: bold;
+  .map-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 10px;
   }
-  .flow-step:last-child {
+  .floor-block {
+    border-radius: 10px;
+    padding: 10px;
     margin-bottom: 10px;
   }
-  .flow-step:last-child::after {
-    content: none;
+  .floor-4f {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
   }
-  .step-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .floor-1f {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    margin-bottom: 0;
+  }
+  .floor-label {
+    font-size: 12px;
+    font-weight: 700;
     margin-bottom: 8px;
+    display: block;
   }
-  .step-tag {
-    background: var(--primary);
-    color: white;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 6px;
-  }
-  .step-tag.f1 {
-    background: var(--accent);
-  }
-  .step-zone {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--primary);
-  }
-  .step-zone.f1 {
-    color: var(--accent);
-  }
-  .step-title {
-    font-size: 1.08rem;
-    font-weight: 700;
-    margin: 4px 0 8px;
-  }
-  .booth-list {
+  .floor-4f .floor-label { color: #1e40af; }
+  .floor-1f .floor-label { color: #065f46; }
+  .route-row {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .booth-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px;
-    background: #f8fafc;
-    border-radius: 8px;
-    border: 1px solid #e2e8f0;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .booth-item.checked {
-    background: #f0fdf4;
-    border-color: #bbf7d0;
-    opacity: 0.78;
-  }
-  .booth-item.checked .booth-name {
-    text-decoration: line-through;
-    color: var(--muted);
-  }
-  .booth-cb {
-    width: 20px;
-    height: 20px;
-    margin-top: 2px;
-    accent-color: #16a34a;
-    flex-shrink: 0;
-  }
-  .booth-info {
-    flex: 1;
-  }
-  .booth-top {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 6px;
   }
-  .booth-name {
-    font-weight: 700;
-    font-size: 0.95rem;
+  .zone-btn {
+    flex: 1;
+    background: #ffffff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 8px;
+    padding: 8px 6px;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
   }
-  .booth-code {
-    background: #e0e7ff;
+  .floor-1f .zone-btn {
+    border-color: #6ee7b7;
+  }
+  .zone-btn:active {
+    transform: scale(0.97);
+    background: #dbeafe;
+  }
+  .zone-code {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
     color: #1e3a8a;
+  }
+  .floor-1f .zone-code { color: #047857; }
+  .zone-desc {
+    display: block;
+    font-size: 11px;
+    color: #4b5563;
+    margin-top: 2px;
+  }
+  .arrow {
+    font-size: 14px;
     font-weight: 700;
-    font-size: 0.8rem;
-    padding: 2px 7px;
-    border-radius: 4px;
-    white-space: nowrap;
+    color: #6b7280;
   }
-  .booth-code.f1 {
-    background: #ccfbf1;
-    color: #115e59;
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
   }
-  .booth-desc {
-    font-size: 0.84rem;
-    color: var(--muted);
-    margin-top: 3px;
+  .filter-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    touch-action: manipulation;
   }
-  .tip-box {
-    margin-top: 10px;
-    padding: 8px 10px;
-    background: var(--primary-light);
+  .filter-btn.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    border-color: #1e3a8a;
+  }
+  .zone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 16px 0 10px;
+    scroll-margin-top: 56px;
+    transition: background-color 0.4s ease;
+  }
+  .zone-header.highlight {
+    background: #fde047;
+  }
+  .zone-header h2 {
+    margin: 0;
+    font-size: 14px;
+    color: #0f172a;
+  }
+  .top-btn {
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
     border-radius: 6px;
-    font-size: 0.83rem;
-    color: #1e3a8a;
+    cursor: pointer;
+    touch-action: manipulation;
   }
-  .tip-box.f1 {
-    background: var(--accent-light);
-    color: #115e59;
+  .vendor-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
   }
-  /* Checklist Cards */
-  .check-card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 14px;
-    border: 1px solid var(--border);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  .vendor-card.visited {
+    border-left: 4px solid #10b981;
+    background: #f9fafb;
   }
-  .check-card h3 {
-    margin: 0 0 10px;
-    font-size: 1rem;
-    color: var(--primary);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 6px;
+  .vendor-card.has-note {
+    background: #fefce8;
+    border-color: #fde047;
   }
-  .q-item {
+  .vendor-top {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 7px 0;
-    font-size: 0.9rem;
-    cursor: pointer;
   }
-  .q-item input {
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
-    accent-color: var(--primary);
-    flex-shrink: 0;
-  }
-  .q-item.done span {
-    text-decoration: line-through;
-    color: var(--muted);
-  }
-  /* Notes section */
-  .note-area {
-    width: 100%;
-    min-height: 110px;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    font-family: inherit;
-    font-size: 0.92rem;
-    resize: vertical;
-    margin-top: 6px;
-  }
-  .btn-reset {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin-top: 20px;
-    background: #fee2e2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-  /* SVG Flowchart Diagram */
-  .svg-wrap {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 16px;
-    border: 1px solid var(--border);
-    text-align: center;
-  }
-  .svg-title {
-    font-size: 0.88rem;
+  .check-btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 6px;
+    border: 2px solid #9ca3af;
+    background: #ffffff;
+    font-size: 15px;
     font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 8px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: 2px;
+    touch-action: manipulation;
+  }
+  .vendor-card.visited .check-btn {
+    background: #10b981;
+    border-color: #10b981;
+  }
+  .vendor-info {
+    flex: 1;
+  }
+  .vendor-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .booth-tag {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .booth-tag.f1 {
+    background: #047857;
+  }
+  .vendor-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .vendor-cat {
+    font-size: 12px;
+    color: #4b5563;
+    margin-top: 4px;
+  }
+  .note-area-wrap {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #e5e7eb;
+  }
+  .note-input {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 44px;
+    background: #ffffff;
+  }
+  .note-input:focus {
+    outline: none;
+    border-color: #2563eb;
+  }
+  .save-hint {
+    font-size: 11px;
+    color: #059669;
+    text-align: right;
+    height: 16px;
+    margin-top: 2px;
+  }
+  .card-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid #e5e7eb;
+  }
+  .card-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #1e3a8a;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 6px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .q-box {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 2px solid #9ca3af;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #ffffff;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .check-item.done .q-box {
+    background: #2563eb;
+    border-color: #2563eb;
+  }
+  .check-item.done .q-text {
+    text-decoration: line-through;
+    color: #9ca3af;
+  }
+  .q-text {
+    font-size: 13px;
+    color: #1f2937;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    border: 1px solid #e5e7eb;
+    padding: 8px 6px;
+    text-align: left;
+  }
+  th {
+    background: #f8fafc;
+    font-weight: 700;
+  }
+  .export-btn {
+    width: 100%;
+    background: #1e3a8a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .export-preview {
+    width: 100%;
+    height: 180px;
+    margin-top: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    font-family: inherit;
+    background: #f9fafb;
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>2026 台北國際建材展｜逛展導覽</h1>
-  <div class="sub">
-    <span class="badge-top">12/10(四)–12/13(日)</span>
-    <span class="badge-top">南港展覽館1館 1F & 4F</span>
-    <span class="badge-top">現場免費換證</span>
+<header id="page-top">
+  <h1>2026 台北國際建築建材暨產品展</h1>
+  <p>12/10(四)–12/13(日) 10:00–18:00 (週日至16:00)｜南港1館</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill"></div>
   </div>
-  <div class="progress-wrap">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
-  <div class="progress-text" id="progressText">攤位踩點進度：0 / 16</div>
+  <div class="progress-text" id="progress-text">已參觀 0 / 20 間重點攤位</div>
 </header>
 
-<div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('route', this)">① 動線與攤位</button>
-  <button class="tab-btn" onclick="switchTab('ask', this)">② 現場必問清單</button>
-  <button class="tab-btn" onclick="switchTab('memo', this)">③ 隨手筆記</button>
-</div>
+<nav class="tabs">
+  <button type="button" class="tab-btn active" data-tab="panel-route">① 動線與筆記</button>
+  <button type="button" class="tab-btn" data-tab="panel-checklist">② 現場必問</button>
+  <button type="button" class="tab-btn" data-tab="panel-info">③ 交通與匯出</button>
+</nav>
 
-<div class="container">
-
-  <!-- TAB 1: ROUTE & FLOWCHART -->
-  <div id="tab-route" class="view-section active">
-    <div class="flow-intro">
-      💡 <strong>最佳策略：先衝 4 樓（核心居家設備），再下 1 樓（水電管線與智慧控制）</strong>。點擊攤位可勾選已參觀，進度自動儲存在手機瀏覽器！
+<main id="panel-route" class="tab-panel active">
+  <section class="map-box">
+    <div class="map-title">🗺️ 點擊區域方塊直接滑動定位（建議先 4F 後 1F）</div>
+    
+    <div class="floor-block floor-4f">
+      <span class="floor-label">第一站：4 樓（衛浴廚具 ➔ 門窗 ➔ 地板磁磚書桌）</span>
+      <div class="route-row">
+        <button type="button" class="zone-btn" data-target="zone-4i">
+          <span class="zone-code">4F I 區</span>
+          <span class="zone-desc">衛浴/廚具三機</span>
+        </button>
+        <span class="arrow">➔</span>
+        <button type="button" class="zone-btn" data-target="zone-4l">
+          <span class="zone-code">4F L 區</span>
+          <span class="zone-desc">氣密窗/電子鎖</span>
+        </button>
+        <span class="arrow">➔</span>
+        <button type="button" class="zone-btn" data-target="zone-4mn">
+          <span class="zone-code">4F M/N 區</span>
+          <span class="zone-desc">地板磁磚/書桌</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Visual SVG Flowchart -->
-    <div class="svg-wrap">
-      <div class="svg-title">📍 一日高效參觀動線總覽</div>
-      <svg width="100%" height="235" viewBox="0 0 360 235" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
-          </marker>
-        </defs>
-        <!-- Step 0 -->
-        <rect x="65" y="5" width="230" height="32" rx="16" fill="#334155"/>
-        <text x="180" y="25" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">1F 換證處填問卷 → 直上 4F 展區</text>
-        <line x1="180" y1="37" x2="180" y2="53" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-        <!-- Step 1 -->
-        <rect x="20" y="56" width="150" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-        <text x="95" y="75" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">STEP 1｜4F I 區</text>
-        <text x="95" y="92" font-size="11" fill="#1e40af" text-anchor="middle">衛浴・廚具三機・淨水</text>
-
-        <line x1="170" y1="79" x2="188" y2="79" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-        <!-- Step 2 -->
-        <rect x="192" y="56" width="148" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-        <text x="266" y="75" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">STEP 2｜4F L 區</text>
-        <text x="266" y="92" font-size="11" fill="#1e40af" text-anchor="middle">氣密窗・防霾紗窗・電子鎖</text>
-
-        <line x1="266" y1="102" x2="266" y2="118" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-        <!-- Step 3 -->
-        <rect x="192" y="121" width="148" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-        <text x="266" y="140" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">STEP 3｜4F M 區</text>
-        <text x="266" y="157" font-size="11" fill="#1e40af" text-anchor="middle">木地板・磁磚・日系空調</text>
-
-        <line x1="192" y1="144" x2="174" y2="144" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-        <!-- Step 4 -->
-        <rect x="20" y="121" width="150" height="46" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
-        <text x="95" y="140" font-size="12" font-weight="bold" fill="#115e59" text-anchor="middle">STEP 4｜下 1F J 區</text>
-        <text x="95" y="157" font-size="11" fill="#0f766e" text-anchor="middle">室內燈具・壁式插座</text>
-
-        <line x1="95" y1="167" x2="95" y2="183" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
-
-        <!-- Step 5 -->
-        <rect x="20" y="186" width="320" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
-        <text x="180" y="205" font-size="12" font-weight="bold" fill="#115e59" text-anchor="middle">STEP 5｜1F K 區（壓軸整合）</text>
-        <text x="180" y="221" font-size="11" fill="#0f766e" text-anchor="middle">全戶淨水・全熱交換器・吊隱除濕・智慧家庭</text>
-      </svg>
+    <div class="floor-block floor-1f">
+      <span class="floor-label">第二站：1 樓（照明開關 ➔ 智慧家庭/全戶淨水全熱）</span>
+      <div class="route-row">
+        <button type="button" class="zone-btn" data-target="zone-1j">
+          <span class="zone-code">1F J 區</span>
+          <span class="zone-desc">照明燈具/開關</span>
+        </button>
+        <span class="arrow">➔</span>
+        <button type="button" class="zone-btn" data-target="zone-1k">
+          <span class="zone-code">1F K 區</span>
+          <span class="zone-desc">智慧家電/淨水空調</span>
+        </button>
+      </div>
     </div>
+  </section>
 
-    <!-- STEP 1 -->
-    <div class="flow-step">
-      <div class="step-header">
-        <span class="step-tag">STEP 1｜4 樓</span>
-        <span class="step-zone">衛浴廚具區（I 區）</span>
-      </div>
-      <div class="step-title">衛浴、廚具三機、櫥下淨水</div>
-      <div class="booth-list">
-        <label class="booth-item" data-id="b1">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b1')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">HCG 和成</span>
-              <span class="booth-code">I-106 / I-1218</span>
-            </div>
-            <div class="booth-desc">智慧馬桶、整體衛浴、面盆龍頭</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b2">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b2')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">偉能（3M / EVERPURE / BRITA）</span>
-              <span class="booth-code">I-226</span>
-            </div>
-            <div class="booth-desc">家用及櫥下淨水設備、瞬熱飲水系統</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b3">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b3')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">Cleanup 日系廚具</span>
-              <span class="booth-code">I-316</span>
-            </div>
-            <div class="booth-desc">日本不鏽鋼桶身廚具、收納五金與三機配置</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b4">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b4')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">世磊實業（best 廚房家電）</span>
-              <span class="booth-code">I-702 / I-804</span>
-            </div>
-            <div class="booth-desc">義式烤箱、蒸烤爐、IH爐、洗碗機、全屋淨水</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b5">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b5')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">一太整體衛浴 / 上引國際</span>
-              <span class="booth-code">I-816 / I-1001</span>
-            </div>
-            <div class="booth-desc">淋浴拉門、暖風機、浴櫃鏡櫃與五金</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b6">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b6')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">Takara standard</span>
-              <span class="booth-code">I-1224</span>
-            </div>
-            <div class="booth-desc">日本琺瑯壁板廚具與整體浴室</div>
-          </div>
-        </label>
-      </div>
-      <div class="tip-box">📌 重點：拍下三機型號的「電壓（110V/220V）與散熱尺寸」，確認浴櫃下方高度能否放掃地機。</div>
-    </div>
-
-    <!-- STEP 2 -->
-    <div class="flow-step">
-      <div class="step-header">
-        <span class="step-tag">STEP 2｜4 樓</span>
-        <span class="step-zone">門窗及五金建材區（L 區）</span>
-      </div>
-      <div class="step-title">氣密窗、防霾紗窗、電子鎖</div>
-      <div class="booth-list">
-        <label class="booth-item" data-id="b7">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b7')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">台灣普特絲 / 台灣思瑪科</span>
-              <span class="booth-code">L318 / L1006</span>
-            </div>
-            <div class="booth-desc">防霾紗窗透氣度與清潔方式比較</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b8">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b8')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">FAMMIX 菲米斯</span>
-              <span class="booth-code">L402</span>
-            </div>
-            <div class="booth-desc">智慧電子門鎖與居家連線網關</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b9">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b9')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">TSK 梅花氣密窗（及南亞門窗）</span>
-              <span class="booth-code">L410</span>
-            </div>
-            <div class="booth-desc">隔音氣密窗、內倒內開窗、複層玻璃</div>
-          </div>
-        </label>
-      </div>
-      <div class="tip-box">📌 重點：確認是「乾式包框」或「濕式拆框」，詢問隔音玻璃規格（5+5mm膠合或複層）。</div>
-    </div>
-
-    <!-- STEP 3 -->
-    <div class="flow-step">
-      <div class="step-header">
-        <span class="step-tag">STEP 3｜4 樓</span>
-        <span class="step-zone">地壁材及裝飾建材區（M 區）</span>
-      </div>
-      <div class="step-title">地板、磁磚、日系空調</div>
-      <div class="booth-list">
-        <label class="booth-item" data-id="b10">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b10')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">EGGER 進口超耐磨地板</span>
-              <span class="booth-code">M310</span>
-            </div>
-            <div class="booth-desc">歐洲超耐磨木地板與系統櫃花色板材</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b11">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b11')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">Ua Floors 優渥實木地板</span>
-              <span class="booth-code">M1012</span>
-            </div>
-            <div class="booth-desc">實木複合地板、降噪隔音木地板</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b12">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b12')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">JB ALL 磁磚（及冠軍建材）</span>
-              <span class="booth-code">M1202</span>
-            </div>
-            <div class="booth-desc">地鐵磚、馬賽克、衛浴與玄關地壁磚</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b13">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b13')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">AQUA 日系空調與家電</span>
-              <span class="booth-code">M1030</span>
-            </div>
-            <div class="booth-desc">變頻冷暖空調、智慧家電系列</div>
-          </div>
-        </label>
-      </div>
-      <div class="tip-box">📌 重點：木地板與磁磚樣品很重！現場拍照記型號、加 LINE 索取電子型錄，只拿最關鍵的 1–2 片色卡。</div>
-    </div>
-
-    <!-- STEP 4 -->
-    <div class="flow-step">
-      <div class="step-header">
-        <span class="step-tag f1">STEP 4｜下 1 樓</span>
-        <span class="step-zone f1">照明燈飾區（J 區）</span>
-      </div>
-      <div class="step-title">室內燈具、磁吸軌道、開關插座</div>
-      <div class="booth-list">
-        <label class="booth-item" data-id="b14">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b14')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">吉新能源科技</span>
-              <span class="booth-code f1">J218</span>
-            </div>
-            <div class="booth-desc">壁式 USB 快充組合插座、開關面板</div>
-          </div>
-        </label>
-        <label class="booth-item" data-id="b15">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b15')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">南亞光電 / 中輝光電</span>
-              <span class="booth-code f1">J317 / J422</span>
-            </div>
-            <div class="booth-desc">LED 崁燈、無主燈照明、吊燈與智慧調光</div>
-          </div>
-        </label>
-      </div>
-      <div class="tip-box f1">📌 重點：確認燈具是否支援「智慧調光調色」或須搭配特定驅動器。</div>
-    </div>
-
-    <!-- STEP 5 -->
-    <div class="flow-step">
-      <div class="step-header">
-        <span class="step-tag f1">STEP 5｜1 樓壓軸</span>
-        <span class="step-zone f1">智慧建築與綜合建材區（K 區）</span>
-      </div>
-      <div class="step-title">全戶淨水、全熱交換器、智慧家庭整合</div>
-      <div class="booth-list">
-        <label class="booth-item" data-id="b16">
-          <input type="checkbox" class="booth-cb" onchange="toggleBooth('b16')">
-          <div class="booth-info">
-            <div class="booth-top">
-              <span class="booth-name">Honeywell 瀚頓 & ALASKA 阿拉斯加</span>
-              <span class="booth-code f1">K802 / K304</span>
-            </div>
-            <div class="booth-desc">全戶淨水/軟水、全熱交換器、吊隱式除濕機、雲端智慧連動（另有合富 SPC 地板 K714）</div>
-          </div>
-        </label>
-      </div>
-      <div class="tip-box f1">📌 壓軸重點：直接拿家裡平面圖請廠商評估「主機厚度（天花板降多少）」、「穿樑孔徑」與「陽台淨水尺寸」！</div>
-    </div>
+  <div class="filter-bar">
+    <button type="button" class="filter-btn active" data-filter="all">全部 (20)</button>
+    <button type="button" class="filter-btn" data-filter="4F">只看 4 樓</button>
+    <button type="button" class="filter-btn" data-filter="1F">只看 1 樓</button>
+    <button type="button" class="filter-btn" data-filter="unvisited">尚未參觀</button>
+    <button type="button" class="filter-btn" data-filter="noted">有寫筆記</button>
   </div>
 
-  <!-- TAB 2: MUST-ASK CHECKLIST -->
-  <div id="tab-ask" class="view-section">
-    <div class="check-card">
-      <h3>🔌 未來智慧家電 & 開關（水電進場必留）</h3>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span>所有開關盒是否要預留<strong>中性線（N線）</strong>？暗盒深度需幾公分（建議 5cm 以上）？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span>設備支援哪種通訊協定？（優先選支援 <strong>Matter / HomeKit / Google Home</strong>，避免被單一品牌綁死）</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span>電動窗簾盒上方是否預留 110V/220V 電源插座？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span>冷氣與全熱交換器如何連動？（內建 Wi-Fi 或需加購乾接點／RS485 模組）</span></label>
-    </div>
+  <div id="vendor-list"></div>
+</main>
 
-    <div class="check-card">
-      <h3>💧 淨水系統 & ❄️ 空調全熱除濕</h3>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>全戶淨水／軟水</strong>：主機長寬高尺寸？後陽台需預留幾組 110V 插座與反洗排水孔？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>櫥下飲水機</strong>：需要 110V 還是 220V 獨立迴路？是否需要排水管？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>全熱／吊隱式除濕</strong>：機器高度多少（天花板需降幾公分）？穿樑套管孔徑多大？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>維修與排水</strong>：吊隱式設備的維修孔尺寸？排水需要自然洩水還是加裝排水器？</span></label>
-    </div>
-
-    <div class="check-card">
-      <h3>🛁 衛浴 & 🍳 廚具（三機）</h3>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>廚具三機</strong>（洗碗機、烤箱、蒸烤爐、IH爐）：各自電壓（110V/220V）、安培數與散熱空間需求？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>免治馬桶與暖風機</strong>：馬桶旁防水插座位置？浴室暖風機需預留 110V 或 220V 獨立迴路？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>浴櫃與掃地機</strong>：懸空浴櫃離地高度是否達 12–15cm 以上？櫃內是否可藏插座？</span></label>
-    </div>
-
-    <div class="check-card">
-      <h3>🪟 窗戶、地板、磁磚 & 🛒 交易確認</h3>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>一般零售服務</strong>：是否有接「一般屋主零售」？報價是否含「連工帶料安裝與保固」？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>氣密窗工法</strong>：乾式施工（包框）或濕式施工（拆框）？玻璃規格（5+5mm膠合/複層）？</span></label>
-      <label class="q-item"><input type="checkbox" onchange="toggleQ(this)"><span><strong>地板降噪規範</strong>：木地板或 SPC 是否自帶符合法規的隔音墊，還是需另購隔音毯？</span></label>
-    </div>
+<main id="panel-checklist" class="tab-panel">
+  <div class="card-box">
+    <h3>💡 開關、燈具與未來智慧家電</h3>
+    <div class="check-item" data-qid="q1"><div class="q-box">✓</div><div class="q-text">請水電在所有開關盒預留「中性線（N線）」與深度 5cm 以上暗盒，方便未來換智慧開關。</div></div>
+    <div class="check-item" data-qid="q2"><div class="q-box">✓</div><div class="q-text">確認智慧系統是否支援跨平台標準（Matter / HomeKit / Google Home），避免單一品牌綁死。</div></div>
+    <div class="check-item" data-qid="q3"><div class="q-box">✓</div><div class="q-text">電動窗簾盒上方預留 110V/220V 電源插座。</div></div>
   </div>
 
-  <!-- TAB 3: MEMO -->
-  <div id="tab-memo" class="view-section">
-    <div class="check-card">
-      <h3>📝 現場詢價與品牌筆記（自動儲存）</h3>
-      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">記錄看中的型號、業務報價、展場優惠截止日或LINE聯絡資訊：</p>
-      <textarea id="memoBox" class="note-area" style="min-height: 260px;" placeholder="例如：&#10;1. 廚具洗碗機型號：... 需 220V 獨立迴路&#10;2. 全熱交換器：主機厚 28cm，展場優惠到 12/20&#10;3. 氣密窗業務王先生：LINE ID ..."></textarea>
-    </div>
-
-    <button class="btn-reset" onclick="resetAll()">🗑️ 清除所有勾選與筆記紀錄</button>
+  <div class="card-box">
+    <h3>💧 全戶淨水與全熱空調預留</h3>
+    <div class="check-item" data-qid="q4"><div class="q-box">✓</div><div class="q-text">後陽台全戶淨水／軟水：確認主機尺寸、110V 插座，以及「反洗排水孔」位置（無排水孔改問免插電濾心款）。</div></div>
+    <div class="check-item" data-qid="q5"><div class="q-box">✓</div><div class="q-text">全熱交換器／吊隱除濕機：依坪數確認主機厚度（天花板降板高度）、穿樑套管孔徑與維修孔大小。</div></div>
+    <div class="check-item" data-qid="q6"><div class="q-box">✓</div><div class="q-text">確認冷氣與全熱是否內建 Wi-Fi 或支援乾接點／智慧網關連動（高溫自動開冷氣）。</div></div>
   </div>
 
-</div>
+  <div class="card-box">
+    <h3>🍳 廚具三機、衛浴與門窗地板</h3>
+    <div class="check-item" data-qid="q7"><div class="q-box">✓</div><div class="q-text">洗碗機、瞬熱飲水機、IH爐／蒸烤爐：確認 110V / 220V 獨立迴路電壓與散熱空間。</div></div>
+    <div class="check-item" data-qid="q8"><div class="q-box">✓</div><div class="q-text">浴櫃下方若放掃地機器人，確認離地高度（至少 12–15cm）與櫃內插座位置。</div></div>
+    <div class="check-item" data-qid="q9"><div class="q-box">✓</div><div class="q-text">氣密窗確認採「乾式包框」或「濕式拆框」，玻璃厚度（如 5+5mm 膠合玻璃）與防霾紗窗報價。</div></div>
+    <div class="check-item" data-qid="q10"><div class="q-box">✓</div><div class="q-text">木地板／SPC 確認樓板隔音降噪規範（是否自帶隔音墊）以及現場有無零售連工帶料。</div></div>
+  </div>
+</main>
+
+<main id="panel-info" class="tab-panel">
+  <div class="card-box">
+    <h3>⏰ 展期時間與免費入場方式</h3>
+    <p style="font-size:13px; margin:0 0 8px;"><strong>地點：</strong>台北南港展覽館 1 館（1F、4F）</p>
+    <p style="font-size:13px; margin:0 0 8px;"><strong>時間：</strong>12/10(四)–12/12(六) 10:00–18:00｜12/13(日) 10:00–16:00</p>
+    <p style="font-size:13px; margin:0;"><strong>入場：</strong>一般民眾免費參觀，直接至「參觀者換證處」填寫基本資料即可換證入場。</p>
+  </div>
+
+  <div class="card-box">
+    <h3>🚗 交通與 12/10–12/13 展期停車費率</h3>
+    <table>
+      <thead>
+        <tr><th>停車場</th><th>展期汽車費率</th><th>備註</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>南港展覽館 1/2 館</strong></td><td><strong>70 元 / 時</strong>（無上限）</td><td>電梯直達，建議 09:40 前到；機車 30 元/次</td></tr>
+        <tr><td><strong>南港車站地下停車場</strong></td><td><strong>平日 40 / 假日 50 元</strong></td><td>有當日上限，停好轉捷運 1 站最省錢</td></tr>
+        <tr><td><strong>世貿公園地下停車場</strong></td><td><strong>60 元 / 時</strong></td><td>經貿二路 88 巷，有連通道走約 5 分鐘</td></tr>
+        <tr><td><strong>中信金融園區</strong></td><td><strong>80 元 / 時</strong>（無上限）</td><td>展期調漲比本館貴，滿千折 1 小時</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-box">
+    <h3>📋 一鍵彙整與複製所有廠商筆記</h3>
+    <button type="button" class="export-btn" id="btn-export">複製全部筆記到剪貼簿</button>
+    <textarea class="export-preview" id="export-text" readonly placeholder="點擊上方按鈕產生所有已填寫的廠商筆記總表..."></textarea>
+  </div>
+</main>
 
 <script>
-  const TOTAL_BOOTHS = 16;
+(function() {
+  var VENDORS = [
+    { id: "v1", zone: "zone-4i", zoneTitle: "4F I 區｜衛浴、廚具三機與淨水", floor: "4F", booth: "I-316", name: "Cleanup 日系廚具", cat: "日本進口不鏽鋼廚具、足元抽收納、整體衛浴" },
+    { id: "v2", zone: "zone-4i", zoneTitle: "4F I 區｜衛浴、廚具三機與淨水", floor: "4F", booth: "I-1224", name: "Takara standard", cat: "日本琺瑯廚具、磁吸琺瑯壁板、整體浴室" },
+    { id: "v3", zone: "zone-4i", zoneTitle: "4F I 區｜衛浴、廚具三機與淨水", floor: "4F", booth: "I-106", name: "HCG 和成衛浴", cat: "智慧馬桶、衛浴設備、面盆龍頭（另有 I-1218）" },
+    { id: "v4", zone: "zone-4i", zoneTitle: "4F I 區｜衛浴、廚具三機與淨水", floor: "4F", booth: "I-816", name: "一太整體衛浴", cat: "淋浴拉門、暖風機、衛浴五金配件" },
+    { id: "v5", zone: "zone-4i", zoneTitle: "4F I 區｜衛浴、廚具三機與淨水", floor: "4F", booth: "I-1001", name: "上引國際", cat: "設計款龍頭、浴櫃與鏡櫃收納" },
+    { id: "v6", zone: "zone-4i", zoneTitle: "4F I 區｜衛浴、廚具三機與淨水", floor: "4F", booth: "I-702", name: "世磊實業 (best)", cat: "義式廚房三機（IH爐/烤箱/排油煙機）、全屋淨水" },
+    { id: "v7", zone: "zone-4i", zoneTitle: "4F I 區｜衛浴、廚具三機與淨水", floor: "4F", booth: "I-226", name: "偉能淨水", cat: "3M、EVERPURE、BRITA 櫥下與全戶淨水" },
 
-  function switchTab(tabName, btn) {
-    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById('tab-' + tabName).classList.add('active');
-    btn.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+    { id: "v8", zone: "zone-4l", zoneTitle: "4F L 區｜氣密窗、防霾紗窗與電子鎖", floor: "4F", booth: "L410", name: "TSK 梅花門窗", cat: "氣密隔音窗、內倒內開窗、內藏百葉通風門" },
+    { id: "v9", zone: "zone-4l", zoneTitle: "4F L 區｜氣密窗、防霾紗窗與電子鎖", floor: "4F", booth: "L318", name: "台灣普特絲", cat: "荷蘭進口靜電防霾紗窗" },
+    { id: "v10", zone: "zone-4l", zoneTitle: "4F L 區｜氣密窗、防霾紗窗與電子鎖", floor: "4F", booth: "L1006", name: "台灣思瑪科", cat: "防霾紗窗、高透視防蚊紗網" },
+    { id: "v11", zone: "zone-4l", zoneTitle: "4F L 區｜氣密窗、防霾紗窗與電子鎖", floor: "4F", booth: "L402", name: "FAMMIX 菲米斯", cat: "智慧電子門鎖、居家智慧網關設備" },
 
-  function updateProgress() {
-    const checkedCount = document.querySelectorAll('.booth-cb:checked').length;
-    const pct = Math.round((checkedCount / TOTAL_BOOTHS) * 100);
-    document.getElementById('progressBar').style.width = pct + '%';
-    document.getElementById('progressText').textContent = `攤位踩點進度：${checkedCount} / ${TOTAL_BOOTHS} (${pct}%)`;
-  }
+    { id: "v12", zone: "zone-4mn", zoneTitle: "4F M/N 區｜地板、磁磚、板材與書桌", floor: "4F", booth: "M310", name: "EGGER 威佐開發", cat: "歐洲進口超耐磨木地板、系統櫃低甲醛板材花色" },
+    { id: "v13", zone: "zone-4mn", zoneTitle: "4F M/N 區｜地板、磁磚、板材與書桌", floor: "4F", booth: "M1012", name: "Ua Floors 優渥實木", cat: "實木複合地板、居家木地板" },
+    { id: "v14", zone: "zone-4mn", zoneTitle: "4F M/N 區｜地板、磁磚、板材與書桌", floor: "4F", booth: "M1202", name: "JB ALL 磁磚", cat: "進口造型磁磚、地鐵磚、馬賽克磚" },
+    { id: "v15", zone: "zone-4mn", zoneTitle: "4F M/N 區｜地板、磁磚、板材與書桌", floor: "4F", booth: "N526", name: "原沐製材所 / 京典奇特", cat: "原木書桌桌板、大板工作桌訂製（N526 / N622）" },
 
-  function toggleBooth(id) {
-    const item = document.querySelector(`.booth-item[data-id="${id}"]`);
-    const cb = item.querySelector('.booth-cb');
-    if (cb.checked) {
-      item.classList.add('checked');
-    } else {
-      item.classList.remove('checked');
-    }
-    saveState();
-    updateProgress();
-  }
+    { id: "v16", zone: "zone-1j", zoneTitle: "1F J 區｜照明燈具與開關插座", floor: "1F", booth: "J317", name: "南亞光電", cat: "LED 居家照明燈具、空氣淨化燈具" },
+    { id: "v17", zone: "zone-1j", zoneTitle: "1F J 區｜照明燈具與開關插座", floor: "1F", booth: "J218", name: "吉新能源科技", cat: "壁式 USB 快充組合插座、開關面板" },
 
-  function toggleQ(cb) {
-    const label = cb.parentElement;
-    if (cb.checked) {
-      label.classList.add('done');
-    } else {
-      label.classList.remove('done');
-    }
-    saveState();
-  }
+    { id: "v18", zone: "zone-1k", zoneTitle: "1F K 區｜智慧家電、全戶淨水與全熱空調", floor: "1F", booth: "K802", name: "Honeywell 瀚頓國際", cat: "全戶淨水/軟水、全熱交換器、吊隱除濕機、雲端智控" },
+    { id: "v19", zone: "zone-1k", zoneTitle: "1F K 區｜智慧家電、全戶淨水與全熱空調", floor: "1F", booth: "K304", name: "ALASKA 阿拉斯加", cat: "全熱交換器、新風機、智慧空氣感測連動" },
+    { id: "v20", zone: "zone-1k", zoneTitle: "1F K 區｜智慧家電、全戶淨水與全熱空調", floor: "1F", booth: "K714", name: "合富國際 / 中材國際", cat: "SPC石晶地板、電動升降桌、系統櫃鋁框五金（K714 / K904）" }
+  ];
 
-  function saveState() {
-    const booths = {};
-    document.querySelectorAll('.booth-item').forEach(item => {
-      booths[item.dataset.id] = item.querySelector('.booth-cb').checked;
-    });
-    const questions = [];
-    document.querySelectorAll('.q-item input').forEach(cb => {
-      questions.push(cb.checked);
-    });
-    localStorage.setItem('taipeibex2026_booths', JSON.stringify(booths));
-    localStorage.setItem('taipeibex2026_q', JSON.stringify(questions));
-  }
+  var STORAGE_KEY = "expo2026_guide_data_v1";
+  var state = { visited: {}, notes: {}, checklist: {} };
+  var currentFilter = "all";
 
   function loadState() {
     try {
-      const booths = JSON.parse(localStorage.getItem('taipeibex2026_booths') || '{}');
-      Object.keys(booths).forEach(id => {
-        const item = document.querySelector(`.booth-item[data-id="${id}"]`);
-        if (item && booths[id]) {
-          item.querySelector('.booth-cb').checked = true;
-          item.classList.add('checked');
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.visited = parsed.visited || {};
+          state.notes = parsed.notes || {};
+          state.checklist = parsed.checklist || {};
         }
-      });
-      const questions = JSON.parse(localStorage.getItem('taipeibex2026_q') || '[]');
-      document.querySelectorAll('.q-item input').forEach((cb, idx) => {
-        if (questions[idx]) {
-          cb.checked = true;
-          cb.parentElement.classList.add('done');
-        }
-      });
-      const memo = localStorage.getItem('taipeibex2026_memo') || '';
-      document.getElementById('memoBox').value = memo;
+      }
     } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function updateProgress() {
+    var count = 0;
+    for (var i = 0; i < VENDORS.length; i++) {
+      if (state.visited[VENDORS[i].id]) count++;
+    }
+    var pct = Math.round((count / VENDORS.length) * 100);
+    var fill = document.getElementById("progress-fill");
+    var text = document.getElementById("progress-text");
+    if (fill) fill.style.width = pct + "%";
+    if (text) text.textContent = "已參觀 " + count + " / " + VENDORS.length + " 間重點攤位";
+  }
+
+  function renderVendors() {
+    var container = document.getElementById("vendor-list");
+    if (!container) return;
+    container.innerHTML = "";
+
+    var lastZone = "";
+    for (var i = 0; i < VENDORS.length; i++) {
+      var v = VENDORS[i];
+      var isVisited = !!state.visited[v.id];
+      var noteVal = state.notes[v.id] || "";
+      var hasNote = noteVal.trim().length > 0;
+
+      if (currentFilter === "4F" && v.floor !== "4F") continue;
+      if (currentFilter === "1F" && v.floor !== "1F") continue;
+      if (currentFilter === "unvisited" && isVisited) continue;
+      if (currentFilter === "noted" && !hasNote) continue;
+
+      if (v.zone !== lastZone) {
+        lastZone = v.zone;
+        var zHeader = document.createElement("div");
+        zHeader.className = "zone-header";
+        zHeader.id = v.zone;
+
+        var h2 = document.createElement("h2");
+        h2.textContent = v.zoneTitle;
+
+        var topBtn = document.createElement("button");
+        topBtn.type = "button";
+        topBtn.className = "top-btn";
+        topBtn.textContent = "⬆ 回地圖";
+        topBtn.setAttribute("data-scroll-top", "1");
+
+        zHeader.appendChild(h2);
+        zHeader.appendChild(topBtn);
+        container.appendChild(zHeader);
+      }
+
+      var card = document.createElement("div");
+      card.className = "vendor-card" + (isVisited ? " visited" : "") + (hasNote ? " has-note" : "");
+      card.id = "card-" + v.id;
+
+      var topRow = document.createElement("div");
+      topRow.className = "vendor-top";
+
+      var chkBtn = document.createElement("button");
+      chkBtn.type = "button";
+      chkBtn.className = "check-btn";
+      chkBtn.textContent = "✓";
+      chkBtn.setAttribute("data-toggle-visit", v.id);
+
+      var infoDiv = document.createElement("div");
+      infoDiv.className = "vendor-info";
+
+      var titleRow = document.createElement("div");
+      titleRow.className = "vendor-title-row";
+
+      var tag = document.createElement("span");
+      tag.className = "booth-tag" + (v.floor === "1F" ? " f1" : "");
+      tag.textContent = v.floor + "｜" + v.booth;
+
+      var nameSpan = document.createElement("span");
+      nameSpan.className = "vendor-name";
+      nameSpan.textContent = v.name;
+
+      titleRow.appendChild(tag);
+      titleRow.appendChild(nameSpan);
+
+      var catDiv = document.createElement("div");
+      catDiv.className = "vendor-cat";
+      catDiv.textContent = v.cat;
+
+      infoDiv.appendChild(titleRow);
+      infoDiv.appendChild(catDiv);
+      topRow.appendChild(chkBtn);
+      topRow.appendChild(infoDiv);
+
+      var noteWrap = document.createElement("div");
+      noteWrap.className = "note-area-wrap";
+
+      var textarea = document.createElement("textarea");
+      textarea.className = "note-input";
+      textarea.placeholder = "在此記錄型號、報價、尺寸或業務聯絡方式...";
+      textarea.value = noteVal;
+      textarea.setAttribute("data-note-id", v.id);
+
+      var hint = document.createElement("div");
+      hint.className = "save-hint";
+      hint.id = "hint-" + v.id;
+      if (hasNote) hint.textContent = "✓ 已儲存筆記";
+
+      noteWrap.appendChild(textarea);
+      noteWrap.appendChild(hint);
+
+      card.appendChild(topRow);
+      card.appendChild(noteWrap);
+      container.appendChild(card);
+    }
+
+    if (container.innerHTML === "") {
+      var empty = document.createElement("div");
+      empty.style.textAlign = "center";
+      empty.style.padding = "30px 10px";
+      empty.style.color = "#6b7280";
+      empty.style.fontSize = "14px";
+      empty.textContent = "目前此篩選條件下沒有符合的攤位。";
+      container.appendChild(empty);
+    }
     updateProgress();
   }
 
-  document.getElementById('memoBox').addEventListener('input', function() {
-    localStorage.setItem('taipeibex2026_memo', this.value);
-  });
-
-  function resetAll() {
-    if (confirm('確定要清除所有逛展打勾紀錄與筆記嗎？')) {
-      localStorage.removeItem('taipeibex2026_booths');
-      localStorage.removeItem('taipeibex2026_q');
-      localStorage.removeItem('taipeibex2026_memo');
-      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-      document.querySelectorAll('.booth-item').forEach(el => el.classList.remove('checked'));
-      document.querySelectorAll('.q-item').forEach(el => el.classList.remove('done'));
-      document.getElementById('memoBox').value = '';
-      updateProgress();
+  function renderChecklist() {
+    var items = document.querySelectorAll(".check-item");
+    for (var i = 0; i < items.length; i++) {
+      var qid = items[i].getAttribute("data-qid");
+      if (state.checklist[qid]) {
+        items[i].classList.add("done");
+      } else {
+        items[i].classList.remove("done");
+      }
     }
   }
 
+  function buildExportText() {
+    var lines = ["【2026 台北建材展 逛展筆記彙整】", ""];
+    var count = 0;
+    for (var i = 0; i < VENDORS.length; i++) {
+      var v = VENDORS[i];
+      var note = (state.notes[v.id] || "").trim();
+      var visited = !!state.visited[v.id];
+      if (note || visited) {
+        count++;
+        lines.push((visited ? "[已看] " : "[未看] ") + v.floor + " " + v.booth + " " + v.name);
+        if (note) {
+          lines.push("  筆記：" + note);
+        }
+        lines.push("");
+      }
+    }
+    if (count === 0) {
+      return "目前尚未勾選任何攤位或輸入筆記。";
+    }
+    return lines.join("\n");
+  }
+
+  document.addEventListener("click", function(e) {
+    var target = e.target;
+
+    var tabBtn = target.closest ? target.closest(".tab-btn") : null;
+    if (tabBtn) {
+      var panelId = tabBtn.getAttribute("data-tab");
+      var allTabs = document.querySelectorAll(".tab-btn");
+      var allPanels = document.querySelectorAll(".tab-panel");
+      for (var i = 0; i < allTabs.length; i++) allTabs[i].classList.remove("active");
+      for (var j = 0; j < allPanels.length; j++) allPanels[j].classList.remove("active");
+      tabBtn.classList.add("active");
+      var targetPanel = document.getElementById(panelId);
+      if (targetPanel) targetPanel.classList.add("active");
+      if (panelId === "panel-info") {
+        var expBox = document.getElementById("export-text");
+        if (expBox) expBox.value = buildExportText();
+      }
+      return;
+    }
+
+    var zoneBtn = target.closest ? target.closest(".zone-btn") : null;
+    if (zoneBtn) {
+      var targetZoneId = zoneBtn.getAttribute("data-target");
+      if (currentFilter !== "all") {
+        currentFilter = "all";
+        var fBtns = document.querySelectorAll(".filter-btn");
+        for (var k = 0; k < fBtns.length; k++) {
+          fBtns[k].classList.toggle("active", fBtns[k].getAttribute("data-filter") === "all");
+        }
+        renderVendors();
+      }
+      var el = document.getElementById(targetZoneId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("highlight");
+        setTimeout(function() { el.classList.remove("highlight"); }, 1200);
+      }
+      return;
+    }
+
+    var topBtn = target.closest ? target.closest("[data-scroll-top]") : null;
+    if (topBtn) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    var filterBtn = target.closest ? target.closest(".filter-btn") : null;
+    if (filterBtn) {
+      currentFilter = filterBtn.getAttribute("data-filter") || "all";
+      var allFilterBtns = document.querySelectorAll(".filter-btn");
+      for (var m = 0; m < allFilterBtns.length; m++) {
+        allFilterBtns[m].classList.remove("active");
+      }
+      filterBtn.classList.add("active");
+      renderVendors();
+      return;
+    }
+
+    var visitBtn = target.closest ? target.closest("[data-toggle-visit]") : null;
+    if (visitBtn) {
+      var vid = visitBtn.getAttribute("data-toggle-visit");
+      state.visited[vid] = !state.visited[vid];
+      saveState();
+      var card = document.getElementById("card-" + vid);
+      if (card) {
+        card.classList.toggle("visited", !!state.visited[vid]);
+      }
+      updateProgress();
+      return;
+    }
+
+    var checkItem = target.closest ? target.closest(".check-item") : null;
+    if (checkItem) {
+      var qid = checkItem.getAttribute("data-qid");
+      state.checklist[qid] = !state.checklist[qid];
+      saveState();
+      checkItem.classList.toggle("done", !!state.checklist[qid]);
+      return;
+    }
+
+    if (target.id === "btn-export") {
+      var text = buildExportText();
+      var preview = document.getElementById("export-text");
+      if (preview) {
+        preview.value = text;
+        preview.select();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          target.textContent = "✓ 已複製到剪貼簿！";
+          setTimeout(function() { target.textContent = "複製全部筆記到剪貼簿"; }, 2000);
+        }).catch(function() {
+          try { document.execCommand("copy"); } catch (err) {}
+          target.textContent = "✓ 已產生筆記（請長按下方框複製）";
+        });
+      } else {
+        try { document.execCommand("copy"); } catch (err) {}
+        target.textContent = "✓ 已複製筆記！";
+        setTimeout(function() { target.textContent = "複製全部筆記到剪貼簿"; }, 2000);
+      }
+      return;
+    }
+  });
+
+  document.addEventListener("input", function(e) {
+    var target = e.target;
+    if (target && target.hasAttribute("data-note-id")) {
+      var vid = target.getAttribute("data-note-id");
+      var val = target.value;
+      state.notes[vid] = val;
+      saveState();
+      var card = document.getElementById("card-" + vid);
+      if (card) {
+        card.classList.toggle("has-note", val.trim().length > 0);
+      }
+      var hint = document.getElementById("hint-" + vid);
+      if (hint) {
+        hint.textContent = val.trim().length > 0 ? "✓ 已自動儲存" : "";
+      }
+    }
+  });
+
   loadState();
+  renderVendors();
+  renderChecklist();
+})();
 </script>
 </body>
 </html>
