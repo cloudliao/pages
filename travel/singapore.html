@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>新加坡五天四夜｜馬拉松＆親子漫遊小書</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-sub: #475569;
+    --border: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+    color: white;
+    padding: 20px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 99;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 2px 4px rgba(15, 118, 110, 0.25);
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .day-banner {
+    background: var(--primary-light);
+    color: #115e59;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--primary);
+  }
+  .day-banner h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .time-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: #b45309;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--text-main);
+  }
+  .card p, .card ul {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: var(--text-sub);
+  }
+  .card ul {
+    padding-left: 20px;
+  }
+  .card li {
+    margin-bottom: 6px;
+  }
+  .highlight-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #92400e;
+  }
+  .copy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    gap: 8px;
+  }
+  .copy-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+    word-break: break-all;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    background: white;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:active {
+    background: var(--primary);
+    color: white;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .checklist-item:last-child {
+    border-bottom: none;
+  }
+  .checklist-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .checklist-item.checked span {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .info-label {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .info-val {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  #toast {
+    visibility: hidden;
+    min-width: 180px;
+    background-color: #1e293b;
+    color: #fff;
+    text-align: center;
+    border-radius: 24px;
+    padding: 10px 16px;
+    position: fixed;
+    z-index: 999;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  #toast.show {
+    visibility: visible;
+    animation: fadeinOut 2s;
+  }
+  @keyframes fadeinOut {
+    0% { opacity: 0; bottom: 10px; }
+    15% { opacity: 1; bottom: 24px; }
+    85% { opacity: 1; bottom: 24px; }
+    100% { opacity: 0; bottom: 10px; }
+  }
+
+ /* 1. 取消原本上方導覽列的 sticky 遮擋，讓頁面空間變大 */
+  nav, .nav-tabs, .tab-bar, header nav {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+  }
+
+  /* 2. 右下角浮動選單容器 */
+  .floating-menu-wrap {
+    position: fixed;
+    right: 16px;
+    bottom: 22px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* 展開的選單列表 */
+  .floating-menu-list {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    border: 1px solid #e0e0e0;
+    min-width: 155px;
+  }
+
+  .floating-menu-list.show {
+    display: flex;
+    animation: fadeUp 0.2s ease-out;
+  }
+
+  /* 選單內按鈕樣式 */
+  .floating-menu-list button {
+    background: #f5f7fa;
+    color: #222;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .floating-menu-list button:hover,
+  .floating-menu-list button.active-item {
+    background: #1976d2;
+    color: #fff;
+  }
+
+  /* 右下角主浮動按鈕 (FAB) */
+  .floating-menu-btn {
+    background: linear-gradient(135deg, #1976d2, #0d47a1);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(13, 71, 161, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+ /* 頂部標題區塊平滑過渡設定 */
+  header, .header, .top-banner {
+    transition: all 0.25s ease !important;
+  }
+
+  /* 預設主標題稍微精緻化，避免手機版過大 */
+  header h1, .header h1 {
+    font-size: 1.35rem !important;
+    margin: 4px 0 !important;
+    transition: font-size 0.25s ease !important;
+  }
+
+  header p, .header p, .subtitle {
+    font-size: 0.85rem !important;
+    margin: 2px 0 0 0 !important;
+    transition: all 0.25s ease !important;
+    opacity: 0.9;
+  }
+
+  /* 👇 當往下滑動時（加上 .scrolled 狀態）自動縮小 */
+  header.scrolled, .header.scrolled {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  header.scrolled h1, .header.scrolled h1 {
+    font-size: 1.05rem !important; /* 主標題縮小 */
+    margin: 0 !important;
+  }
+
+  header.scrolled p, .header.scrolled p, .header.scrolled .subtitle {
+    font-size: 0 !important;       /* 副標題滑動時自動收合隱藏 */
+    opacity: 0 !important;
+    margin: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇸🇬 新加坡五天四夜旅遊小書</h1>
+  <p>12/4 (五) – 12/8 (二)｜馬拉松應援＆親子探索</p>
+</header>
+
+<nav class="nav-tabs">
+
+
+  <button class="tab-btn" onclick="openTab('pending', this)" style="border-color: #f59e0b;">❓ 待確認事項</button>
+  <button class="tab-btn active" onclick="openTab('info', this)">📌 總覽與清單</button>
+  <button class="tab-btn" onclick="openTab('tab-transport', this)">🚇 交通指南</button>
+
+  <button class="tab-btn" onclick="openTab('tab-12-4', this)">Day 1 (12/4 五)</button>
+  <button class="tab-btn" onclick="openTab('tab-12-5', this)">Day 2 (12/5 六)</button>
+  <button class="tab-btn" onclick="openTab('tab-12-6', this)">Day 3 (12/6 日)</button>
+  <button class="tab-btn" onclick="openTab('tab-12-7', this)">Day 4 (12/7 一)</button>
+  <button class="tab-btn" onclick="openTab('tab-12-8', this)">Day 5 (12/8 二)</button>
+</nav>
+
+<div class="container">
+
+  
+<!-- 待確認事項 -->
+  <div id="pending" class="tab-content">
+    <div class="day-banner" style="background: #fef3c7; color: #92400e; border-left-color: #d97706;">
+      <h2>❓ 出發前＆現場待確認事項（點擊可打勾）</h2>
+    </div>
+
+    <!-- 待確認 1：馬拉松終點 -->
+    <div class="card">
+      <label class="checklist-item" style="padding-top: 0; border-bottom: 1px solid var(--border);">
+        <input type="checkbox" data-id="p1" checked>
+        <span style="font-size: 1.02rem; font-weight: 700; color: var(--text-main);">1. 已確認 2026 馬拉松最終終點位置</span>
+      </label>
+      <p style="font-size: 0.88rem; margin-top: 8px;">
+        <strong></strong>查閱官方賽前寄發的電子選手手冊 (Race Guide)，或 <strong>12/4 (五) 傍晚領物資時現場確認</strong>。
+      </p>
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.85rem; line-height: 1.65;">
+        <div style="margin-bottom: 6px;">
+          <strong>在 National Stadium（國家體育場）：</strong><br>
+          🟢 Lavender 搭綠線 ➔ 🔄 <strong>Bugis 轉 🟡 黃線 (Circle Line)</strong> 至 <strong>CC6 Stadium 站</strong>；會合點建議約在 <strong>Kallang Wave Mall 1F 星巴克門口</strong>。
+        </div>
+        
+      </div>
+    </div>
+	
+
+	        <div class="card">
+      <h3>📋 行前待辦確認事項（點擊可打勾記憶）</h3>
+      
+      <label class="checklist-item">
+        <input type="checkbox" data-id="t1" checked>
+        <span><strong>旅遊平安險（國泰產險、信用卡）</strong><br><small style="color: #dc2626;">確認新保單完成投保並收到電子保單（訂單 1150979772 已補件完成）</small></span>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" data-id="t2">
+        <span><strong>星宇航空選位（前 48 小時）</strong><br><small style="color: var(--text-sub);">去程 12/2 (三) 08:25 起｜回程 12/6 (日) 14:45 起</small></span>
+		      <div style="display: flex; gap: 8px; margin-top: 6px; margin-bottom: 10px; flex-wrap: wrap;">
+        <button class="copy-btn" style="background: #eff6ff; border-color: #2563eb; color: #1d4ed8;" onclick="downloadICS('星宇 JX771 線上報到＋選位 (E94VJD)', '20261202T082500', '20261202T084000', '訂位代號：E94VJD。上星宇 App 預辦登機＋免費選位！')">📅 加去程提醒 (12/2 08:25)</button>
+        <button class="copy-btn" style="background: #eff6ff; border-color: #2563eb; color: #1d4ed8;" onclick="downloadICS('星宇 JX772 回程線上選位 (E94VJD)', '20261206T144500', '20261206T150000', '訂位代號：E94VJD。上星宇 App 先選好回程座位（新加坡須至櫃檯印紙本登機證）。')">📅 加回程提醒 (12/6 14:45)</button>
+      </div>
+
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" data-id="t3">
+        <span><strong>星宇航空提前報到：E94VJD</strong><br><small style="color: var(--text-sub);">去程可存電子登機證；回程新加坡須至機場櫃檯印紙本</small></span>
+      </label>
+      <div class="copy-row" style="margin-top: 4px; margin-bottom: 8px;">
+        <span class="copy-text">訂位代號：E94VJD</span>
+        <button class="copy-btn" onclick="copyText('E94VJD')">複製代號</button>
+      </div>
+
+      <label class="checklist-item">
+        <input type="checkbox" data-id="t4">
+        <span><strong>景點門票 ＆ 入場時段預約（KLOOK / 官網）</strong><br><small style="color: var(--text-sub);">完成 12/7《哈利波特：魔法幻境》時段預約，並將 QR Code 截圖存相簿</small></span>
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" data-id="t5">
+        <span><strong>新加坡電子入境卡 (SGAC)</strong><br><small style="color: var(--text-sub);">起飛前 3 天內（<strong>12/1 – 12/3</strong>）上 MyICA App 免費填寫全家三人入境申報並存好確認信</small></span>
+		      <div style="margin-top: 6px; margin-bottom: 10px;">
+        <button class="copy-btn" style="background: #f0fdf4; border-color: #16a34a; color: #15803d;" onclick="downloadICS('填寫新加坡電子入境卡 (SGAC)', '20261201T090000', '20261201T093000', '起飛前 3 天內（12/1–12/3）開放填寫！打開 MyICA App 免費填寫全家三人入境申報，完成後將確認信截圖存相簿。')">📅 加 SGAC 提醒 (12/1 09:00)</button>
+      </div>
+
+      </label>
+
+      <label class="checklist-item">
+        <input type="checkbox" data-id="t6">
+        <span><strong>確認 WiFi 機最早領取時間與櫃檯</strong><br><small style="color: var(--text-sub);">確認是否前一日已宅配到府`</small></span>
+      </label>
+	  <div style="background: #fef2f2; padding: 10px 12px; border-radius: 8px; border: 1px solid #fecaca; font-size: 0.85rem; line-height: 1.65; color: #7f1d1d;">
+        <div>• <strong>若櫃檯 06:00 前營業（如 1F 接機大廳部分櫃檯）：</strong>12/4 早上 06:25 到機場直接領取。</div>
+        <div>• <strong>⚠️ 若櫃檯 07:30 才開門（如部分 3F 出境大廳櫃檯）：</strong>提前改寄宅配到府。</div>
+      </div>
+    </div>
+
+
+
+
+	
+	<div class="card">
+      <h3>✅ 隨身＆應援檢查清單（可點擊打勾）</h3>
+      <div id="checklist-container">
+    
+        <label class="checklist-item"><input type="checkbox" data-id="c1"><span>護照、電子入境卡 (SGAC) 確認信</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c9"><span>隨身藥品及處方簽</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c2"><span>馬拉松領物憑證 (REPC) 與證件</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c3"><span>爸爸路跑裝備、號碼布、能量膠</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c4"><span>小孩泳衣（飯店露天泳池用）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c5"><span>薄外套（冷氣房、雲霧林、哈利波特展用）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c6"><span>雨具／輕便雨衣（午後陣雨＆環球影城備用）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c7"><span>英規三孔轉接頭、行動電源</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="c8"><span>可感應支付信用卡（搭新加坡地鐵/公車直接刷）</span></label>
+      </div>
+    </div>
+
+    
+	
+  </div>
+  
+
+
+  <!-- 總覽與清單 -->
+  <div id="info" class="tab-content active">
+    <div class="card">
+      <h3>✈️ 航班與住宿核心資訊</h3>
+      <div class="info-grid">
+        <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);">
+          <div class="info-label">去程｜12/4 (五) 星宇航空 JX771（飛行 5h00m）</div>
+          <div class="info-val">08:25 桃園 T2 ➔ 13:25 樟宜 T2</div>
+          <div style="font-size: 0.85rem; color: var(--text-sub); margin-top: 4px;">
+            艙等：經濟艙 (V)｜托運行李：<strong>1 件 (1PC)</strong>
+          </div>
+          <div class="copy-row">
+            <span class="copy-text">JX771</span>
+            <button class="copy-btn" onclick="copyText('JX771')">複製航班號</button>
+          </div>
+        </div>
+
+        <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);">
+          <div class="info-label">回程｜12/8 (二) 星宇航空 JX772（飛行 4h40m）</div>
+          <div class="info-val">14:45 樟宜 T2 ➔ 19:25 桃園 T2</div>
+          <div style="font-size: 0.85rem; color: var(--text-sub); margin-top: 4px;">
+            艙等：經濟艙 (L)｜托運行李：<strong>2 件 (2PC)</strong>
+          </div>
+          <div class="copy-row">
+            <span class="copy-text">JX772</span>
+            <button class="copy-btn" onclick="copyText('JX772')">複製航班號</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="info-label">下榻飯店（連住 4 晚｜11:00 退房）</div>
+          <div class="info-val">V Hotel Lavender（勞明達站 EW11 出口即達）</div>
+          <div class="copy-row">
+            <span class="copy-text">V Hotel Lavender, 70 Jellicoe Rd, Singapore 208767</span>
+            <button class="copy-btn" onclick="copyText('V Hotel Lavender, 70 Jellicoe Rd, Singapore 208767')">複製</button>
+          </div>
+        </div>
+      </div>
+    </div>
+          <div class="card">
+      <h3>💡 新加坡實用小知識（分類速查）</h3>
+
+      <!-- 1. 貨幣與消費 -->
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;">
+        <div class="info-label" style="color: #15803d; margin-bottom: 4px;">💱 1. 貨幣與消費（新幣 SGD × 24 ≈ 台幣）</div>
+        <div style="font-size: 0.85rem; color: #1e293b; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-bottom: 6px;">
+          <div>• <strong>S$5</strong> ≈ NT$ 120</div>
+          <div>• <strong>S$10</strong> ≈ NT$ 240</div>
+          <div>• <strong>S$20</strong> ≈ NT$ 480</div>
+          <div>• <strong>S$50</strong> ≈ NT$ 1,200</div>
+        </div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: #1e293b;">
+          <li><strong>「++」稅費：</strong>冷氣餐廳標價若有 <strong>++</strong> 代表外加 10% 服務費 + 9% 消費稅（約標價 × 1.19）；熟食中心不收。</li>
+          <li><strong>支付方式：</strong>刷卡極普及（說 <strong>Credit Card</strong>），現金備約 S$150–200 供熟食中心使用即可。</li>
+        </ul>
+      </div>
+
+      <!-- 2. 天氣、時差與電壓 -->
+      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;">
+        <div class="info-label" style="color: #1d4ed8; margin-bottom: 4px;">🌤️ 2. 天氣、時差與電壓</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: #1e293b;">
+          <li><strong>零時差：</strong>與台灣同為 <strong>UTC+8</strong>，完全沒有時差，不需調時間。</li>
+          <li><strong>12 月天氣：</strong>均溫 <strong>24–31°C、濕度 80%–90%</strong>，午後常有短暫雷陣雨；穿夏季透氣短袖，務必隨身帶<strong>摺疊傘</strong>與<strong>薄外套</strong>（室內冷氣極強）。</li>
+          <li><strong>電壓插座：</strong><strong>230V / 英規三孔扁型 (Type G)</strong>（記得按開插座旁小開關）。3C 充電器可直接用，<strong>台灣 110V 吹風機／電捲棒嚴禁帶去插</strong>。</li>
+        </ul>
+      </div>
+
+      <!-- 3. 用餐習慣與無牛提醒 -->
+      <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;">
+        <div class="info-label" style="color: #b45309; margin-bottom: 4px;">🍜 3. 用餐習慣與無牛關鍵字</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: #1e293b;">
+          <li><strong>自行回收餐盤：</strong>熟食中心與美食街吃完飯<strong>務必自己端餐盤去回收台</strong>，不收會被罰款。</li>
+          <li><strong>面紙佔位 ＆ 清真區：</strong>桌上有放<strong>一包面紙代表已佔位</strong>；勿將豬肉料理帶去 <strong>Halal（清真）</strong> 專用桌椅食用。</li>
+          <li><strong>無牛英文：</strong>點餐避開 <strong>Beef</strong>（牛肉）、<strong>Brisket</strong>（牛腩）、<strong>Tendon</strong>（牛筋）；沙嗲與漢堡排記得確認選雞肉（Chicken）或豬肉（Pork）。</li>
+          <li><strong>喝水省錢：</strong>飯店水龍頭打開即可生飲，建議每天帶保溫瓶裝水出門。</li>
+        </ul>
+      </div>
+
+      <!-- 4. 交通與購票禮儀 -->
+      <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-left: 4px solid #9333ea; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;">
+        <div class="info-label" style="color: #7e22ce; margin-bottom: 4px;">🚇 4. 交通與購票禮儀</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: #1e293b;">
+          <li><strong>地鐵嚴禁飲食：</strong>地鐵站內與車廂裡<strong>連喝白開水、嚼口香糖都禁止</strong>（最高罰 S$500），且禁帶榴槤。</li>
+          <li><strong>手扶梯靠左站：</strong>新加坡靠左行駛，搭手扶梯請<strong>靠左站立</strong>、右側留給趕路行人。</li>
+          <li><strong>兒童票門檻：</strong>本次所有景點皆為 <strong>12 歲（含）以下買兒童票</strong>（選非居民標準票）；唯獨<strong>地鐵／公車滿 7 歲即比照成人刷卡</strong>。</li>
+        </ul>
+      </div>
+
+      <!-- 5. 文化習慣與禁忌 -->
+      <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 8px; padding: 10px 12px;">
+        <div class="info-label" style="color: #b91c1c; margin-bottom: 4px;">🙏 5. 文化習慣與生活禁忌</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: #1e293b;">
+          <li><strong>宗教場所禮儀：</strong>進清真寺或印度廟須<strong>脫鞋</strong>，衣著<strong>不可露肩、不可露膝蓋</strong>。</li>
+          <li><strong>互動禁忌：</strong>避免隨意摸當地小孩的頭（頭部在馬來／印度文化中視為神聖）；遞接物品給印度／馬來店員盡量用右手。</li>
+          <li><strong>禁菸與口香糖：</strong>嚴禁帶口香糖入境；室內、有遮蔽走廊與公園全面禁菸，僅限黃框吸菸區。</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <h3>🏃‍♂️ 馬拉松＆旅遊重點備忘</h3>
+      <ul>
+        <li><strong>飲食提醒：</strong>爸爸不吃牛肉。新加坡海南雞飯、鴨肉、叻沙、炒粿條、肉骨茶、咖椰吐司選擇豐富，點餐時避開 Beef 即可。</li>
+        <li><strong>領物期限：</strong>12/4 (五) 23:00 前務必至 National Stadium（國家體育場）領取賽事包。</li>
+      </ul>
+    </div>
+
+        <div class="card">
+      <h3>⏰ 本次行程景點營業 ＆ 最晚入場死線</h3>
+      <ul style="font-size: 0.86rem; margin: 0; padding-left: 18px; line-height: 1.7;">
+        <li><strong>Day 1 馬拉松領物資 (REPC)：</strong>11:00 – 23:00（<strong>22:30 截止領取</strong>）</li>
+        <li><strong>Day 2 濱海灣花園溫室：</strong>09:00 – 21:00（<strong>雲霧林 20:00 / 花穹 20:30 最晚入場</strong>）</li>
+        <li><strong>Day 4 新加坡環球影城：</strong>10:00 – 20:00（約 19:00 前最後入園）</li>
+        <li><strong>Day 4 哈利波特魔法幻境：</strong>11:00 – 22:00（<strong>20:00 最晚入場</strong>）</li>
+        <li><strong>Day 5 星耀樟宜商店 / 寶可夢中心：</strong><strong>10:00 開門</strong> – 22:00（我們 10:45 抵達剛好全開）</li>
+      </ul>
+    </div>
+
+	
+    <div class="card" style="border-left: 5px solid #dc2626;">
+      <h3 style="color: #b91c1c;">🆘 新加坡緊急聯絡與急難救助電話</h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+        <div style="background: #fef2f2; padding: 10px; border-radius: 8px; border: 1px solid #fecaca;">
+          <div class="info-label" style="color: #991b1b;">當地報警（Police）</div>
+          <div class="info-val" style="font-size: 1.2rem; color: #dc2626;">999</div>
+          <div style="font-size: 0.78rem; color: #7f1d1d;">無法通話可發簡訊至 70999</div>
+        </div>
+        <div style="background: #fef2f2; padding: 10px; border-radius: 8px; border: 1px solid #fecaca;">
+          <div class="info-label" style="color: #991b1b;">救護車 ＆ 火警</div>
+          <div class="info-val" style="font-size: 1.2rem; color: #dc2626;">995</div>
+          <div style="font-size: 0.78rem; color: #7f1d1d;">非緊急醫療轉送撥 1777</div>
+        </div>
+      </div>
+
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px;">
+        <div class="info-label">🇹🇼 駐新加坡台北代表處（24H 急難救助專線）</div>
+        <div style="font-size: 0.82rem; color: var(--text-sub); margin-top: 2px;">
+          限重大意外、護照遺失求助；<strong>已開通 WhatsApp 通話</strong>，連網撥打免國際電話費。
+        </div>
+        <div class="copy-row">
+          <span class="copy-text">+65 9638-9436</span>
+          <button class="copy-btn" onclick="copyText('+65 9638-9436')">複製號碼</button>
+        </div>
+      </div>
+
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px;">
+        <div class="info-label">🇹🇼 代表處一般領務總機（週一至五 09:00–17:00）</div>
+        <div style="font-size: 0.8rem; color: var(--text-sub); margin-top: 2px;">
+          地址：460 Alexandra Road #23-00, mTower, Singapore 119963
+        </div>
+        <div class="copy-row">
+          <span class="copy-text">+65 6500-0100</span>
+          <button class="copy-btn" onclick="copyText('+65 6500-0100')">複製號碼</button>
+        </div>
+      </div>
+
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);">
+        <div class="info-label">🌐 外交部旅外國人全球免付費專線（新加坡境內撥打）</div>
+        <div class="copy-row">
+          <span class="copy-text">001-800-0885-0885</span>
+          <button class="copy-btn" onclick="copyText('001-800-0885-0885')">複製號碼</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<!-- 獨立頁籤內容：🚇 交通指南開始 -->
+<div id="tab-transport" class="tab-content" >
+  <!-- 100% 離線可用：支援「一鍵全螢幕展開」的新加坡專屬地鐵平面圖 -->
+<div id="subway-card-box" style="margin: 16px -12px; padding: 14px 12px; background: #ffffff; border-top: 1.5px solid #e0e6ed; border-bottom: 1.5px solid #e0e6ed; box-shadow: 0 2px 8px rgba(0,0,0,0.04); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  
+  <!-- 標題列與「全展開」按鈕 -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
+    <strong style="font-size: 15px; color: #1a202c;">🗺️ 專屬地鐵＆景點平面圖</strong>
+	<button type="button" style="background: #1976d2; color: #ffffff; border: none; border-radius: 20px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 6px rgba(25,118,210,0.3);"><a href="https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_CH_(Ver210726)_CCL6.pdf"><span>線上地圖下載</span></a></button>
+    <button type="button" onclick="openFullMap()" style="background: #1976d2; color: #ffffff; border: none; border-radius: 20px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 6px rgba(25,118,210,0.3);">
+      <span>🔍 全展開大圖</span>
+    </button>
+  </div>
+
+  <!-- 1. 頁面內嵌模式（已自動突破外框左右留白，可左右滑動） -->
+  <div id="inline-map-scroll" style="width: 100%; overflow-x: auto; background: #f8fafc; border-radius: 10px; border: 1px solid #cbd5e1; -webkit-overflow-scrolling: touch;">
+    <svg id="singapore-mrt-svg" viewBox="0 0 960 470" width="960" height="470" xmlns="http://w3.org" style="display: block; max-width: none;">
+      <rect width="960" height="470" fill="#f8fafc" />
+
+      <!-- 1. 綠線 East-West Line -->
+      <line x1="170" y1="175" x2="800" y2="175" stroke="#009645" stroke-width="8" stroke-linecap="round" />
+      <path d="M 790 175 L 845 245 L 885 245" fill="none" stroke="#009645" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- 2. 藍線 Downtown Line -->
+      <path d="M 530 105 L 530 325 L 365 325" fill="none" stroke="#005ec4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- 3. 黃線 Circle Line -->
+      <path d="M 530 183 L 615 245 L 615 325 L 530 325" fill="none" stroke="#fa9e0d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- 4. 紫線 North East Line -->
+      <path d="M 365 265 L 365 325 L 180 375" fill="none" stroke="#9900aa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="180" y1="175" x2="180" y2="375" stroke="#9900aa" stroke-width="7" stroke-linecap="round" />
+
+      <!-- 5. 聖淘沙捷運 -->
+      <line x1="180" y1="375" x2="180" y2="418" stroke="#e53935" stroke-width="5.5" stroke-dasharray="6,4" stroke-linecap="round" />
+
+      <!-- 車站節點與文字標籤 -->
+      <circle cx="885" cy="245" r="8.5" fill="#ffffff" stroke="#009645" stroke-width="4" />
+      <text x="885" y="272" font-size="12.5" font-weight="bold" fill="#006837" text-anchor="middle">CG2 樟宜機場</text>
+      <text x="885" y="288" font-size="11" fill="#4a5568" text-anchor="middle">Day1抵達 / Day5星耀樟宜</text>
+
+      <circle cx="790" cy="175" r="8.5" fill="#ffffff" stroke="#009645" stroke-width="4" />
+      <text x="790" y="142" font-size="12" font-weight="bold" fill="#1a202c" text-anchor="middle">EW4 Tanah Merah</text>
+      <text x="790" y="158" font-size="11" fill="#d97706" font-weight="bold" text-anchor="middle">🔄 機場線同月台換車</text>
+
+      <rect x="615" y="96" width="90" height="24" rx="6" fill="#009645" />
+      <text x="660" y="112" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">🏨 飯店大本營</text>
+      <circle cx="660" cy="175" r="9.5" fill="#009645" stroke="#ffffff" stroke-width="3" />
+      <text x="660" y="142" font-size="12.5" font-weight="bold" fill="#009645" text-anchor="middle">EW11 Lavender</text>
+      <text x="660" y="158" font-size="11" fill="#4a5568" text-anchor="middle">V Hotel 勞明達站</text>
+
+      <circle cx="615" cy="255" r="8.5" fill="#ffffff" stroke="#fa9e0d" stroke-width="4" />
+      <text x="632" y="252" font-size="12.5" font-weight="bold" fill="#b45309" text-anchor="start">CC6 Stadium 體育場</text>
+      <text x="632" y="268" font-size="11" fill="#4a5568" text-anchor="start">Day1領物資 / Day3終點</text>
+
+      <circle cx="530" cy="175" r="9.5" fill="#ffffff" stroke="#1a202c" stroke-width="3.5" />
+      <text x="520" y="200" font-size="12" font-weight="bold" fill="#1a202c" text-anchor="end">EW12 / DT14 Bugis</text>
+      <text x="520" y="216" font-size="11" fill="#005ec4" font-weight="bold" text-anchor="end">武吉士・Day3 甘榜格南</text>
+
+      <circle cx="425" cy="175" r="8.5" fill="#ffffff" stroke="#009645" stroke-width="4" />
+      <text x="425" y="142" font-size="12" font-weight="bold" fill="#1a202c" text-anchor="middle">EW13 City Hall</text>
+      <text x="425" y="158" font-size="11" fill="#4a5568" text-anchor="middle">Day3 馬拉松起跑區</text>
+
+      <circle cx="315" cy="175" r="8.5" fill="#ffffff" stroke="#009645" stroke-width="4" />
+      <text x="315" y="200" font-size="12" font-weight="bold" fill="#006837" text-anchor="middle">EW14 Raffles Place</text>
+      <text x="315" y="216" font-size="11" fill="#4a5568" text-anchor="middle">🦁 Day2 魚尾獅公園/早上出發</text>
+
+      <circle cx="530" cy="325" r="9.5" fill="#ffffff" stroke="#005ec4" stroke-width="4" />
+      <text x="545" y="346" font-size="12.5" font-weight="bold" fill="#005ec4" text-anchor="start">DT16 Bayfront 海灣舫</text>
+      <text x="545" y="362" font-size="11" fill="#4a5568" text-anchor="start">🌿 Day2 金沙＆濱海灣花園/下午回程</text>
+
+      <circle cx="365" cy="325" r="8.5" fill="#ffffff" stroke="#005ec4" stroke-width="4" />
+      <text x="365" y="348" font-size="12" font-weight="bold" fill="#1a202c" text-anchor="middle">DT19 / NE4 Chinatown</text>
+      <text x="365" y="364" font-size="11" fill="#0284c7" font-weight="bold" text-anchor="middle">☔ 牛車水 (雨天備案)</text>
+
+      <circle cx="180" cy="175" r="9.5" fill="#ffffff" stroke="#1a202c" stroke-width="3.5" />
+      <text x="180" y="142" font-size="12" font-weight="bold" fill="#1a202c" text-anchor="middle">EW16 / NE3 Outram Park</text>
+      <text x="180" y="158" font-size="11" fill="#7e22ce" font-weight="bold" text-anchor="middle">🔄 歐南園轉紫線</text>
+
+      <circle cx="180" cy="375" r="8.5" fill="#ffffff" stroke="#9900aa" stroke-width="4" />
+      <text x="164" y="372" font-size="12" font-weight="bold" fill="#7e22ce" text-anchor="end">NE1 HarbourFront</text>
+      <text x="164" y="388" font-size="11" fill="#4a5568" text-anchor="end">怡豐城 3F 轉單軌</text>
+
+      <rect x="85" y="418" width="190" height="36" rx="8" fill="#e53935" />
+      <text x="180" y="434" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">🎢 聖淘沙名勝世界站</text>
+      <text x="180" y="448" font-size="10" fill="#ffe4e6" text-anchor="middle">Day4 環球影城 ＆ 哈利波特</text>
+
+      <!-- 左上角圖例 -->
+      <g transform="translate(20, 16)">
+        <rect width="205" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <text x="12" y="20" font-size="12" font-weight="bold" fill="#334155">📌 路線圖例</text>
+        <line x1="12" y1="35" x2="36" y2="35" stroke="#009645" stroke-width="5" />
+        <text x="42" y="39" font-size="11" fill="#334155">綠線 (EW) 機場/飯店主線</text>
+        <line x1="12" y1="53" x2="36" y2="53" stroke="#005ec4" stroke-width="5" />
+        <text x="42" y="57" font-size="11" fill="#334155">藍線 (DT) 金沙/牛車水</text>
+        <line x1="12" y1="71" x2="36" y2="71" stroke="#fa9e0d" stroke-width="5" />
+        <text x="42" y="75" font-size="11" fill="#334155">黃線 (CC) 體育場領物終點</text>
+        <line x1="12" y1="88" x2="36" y2="88" stroke="#9900aa" stroke-width="5" />
+        <text x="42" y="92" font-size="11" fill="#334155">紫線 (NE) 往聖淘沙港灣</text>
+      </g>
+    </svg>
+  </div>
+  <p style="margin: 8px 0 0 0; font-size: 12px; color: #64748b; text-align: center;">
+    👈 左右滑動查看全線，或點擊右上角「🔍 全展開大圖」滿版檢視
+  </p>
+</div>
+
+<!-- 2. 全螢幕燈箱容器（平時隱藏，點擊「全展開大圖」時蓋滿整個手機螢幕） -->
+<div id="fullmap-modal" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #f8fafc; z-index: 99999; flex-direction: column;">
+  <!-- 頂部控制列 -->
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #0d47a1; color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <span style="font-size: 15px; font-weight: 700;">🗺️ 新加坡地鐵全展開模式（可自由拖曳／雙指縮放）</span>
+    <button type="button" onclick="closeFullMap()" style="background: #ffffff; color: #0d47a1; border: none; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 800; cursor: pointer;">
+      ✕ 關閉全螢幕
+    </button>
+  </div>
+  <!-- 滿版可自由滑動縮放區域 -->
+  <div id="fullmap-body" style="flex: 1; width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; align-items: center; padding: 16px;">
+    <!-- 這裡會由下方 JS 自動把 SVG 複製進來全螢幕顯示 -->
+  </div>
+</div>
+
+<script>
+  function openFullMap() {
+    const modal = document.getElementById("fullmap-modal");
+    const body = document.getElementById("fullmap-body");
+    const origSvg = document.getElementById("singapore-mrt-svg");
+    
+    // 清空並複製一份最新 SVG 到全螢幕容器中
+    body.innerHTML = "";
+    const cloneSvg = origSvg.cloneNode(true);
+    cloneSvg.removeAttribute("id");
+    cloneSvg.style.width = "1050px"; // 放大版尺寸，手機橫放或雙指縮放更清晰
+    cloneSvg.style.height = "auto";
+    body.appendChild(cloneSvg);
+
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden"; // 鎖定背景網頁不跟著捲動
+  }
+
+  function closeFullMap() {
+    document.getElementById("fullmap-modal").style.display = "none";
+    document.body.style.overflow = ""; // 恢復背景網頁捲動
+  }
+</script>
+
+
+
+
+  <!-- 區塊 B：一家三口交通付費攻略 -->
+  <div style="background: #ffffff; border: 1.5px solid #e0e6ed; border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+    <h3 style="margin: 0 0 10px 0; font-size: 16px; color: #0d47a1;">💳 新加坡交通付費攻略（一家三口一人一卡）</h3>
+    <ul style="margin: 0; padding-left: 20px; line-height: 1.7; font-size: 14px; color: #333;">
+      <li><strong>爸爸 ＆ 媽媽：</strong>手機開啟 <b>Google Pay / Apple Pay</b>（綁定 Visa 或 Mastercard 感應卡）。</li>
+      <li><strong>10 歲孩子：</strong>拿大人皮夾裡另一張獨立的<b>實體感應式信用卡</b>過閘門（進、出站由家長統一保管遞卡）。</li>
+      <li><strong>認明 Visa / Mastercard：</strong>支援外國發行的 Visa 與 Mastercard 感應卡（<strong>JCB 卡面不支援</strong>）。</li>
+      <li><strong>嚴禁手機與同張實體卡混刷：</strong>用手機刷進站，出站就必須刷同一支手機，否則會被扣兩筆最高車資。</li>
+      <li><strong>公車與聖淘沙捷運通用：</strong>公車前門上、後門下各刷一次；Day 4 搭聖淘沙捷運（S$4）同樣直接刷信用卡進閘門，免另外買票。</li>
+    </ul>
+	
+	<h3 class="info-label" style="color: var(--primary); margin-bottom: 6px;">✅ 過閘門 ＆ 搭車 4 大關鍵規則</h3>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+          <li><strong>認明 Visa / Mastercard（JCB 不可用）：</strong>新加坡地鐵、公車與聖淘沙捷運僅支援外國發行的 <strong>Visa</strong> 與 <strong>Mastercard</strong> 感應卡（如中信 LINE Pay 卡若是 Visa 版即可直接刷；<strong>JCB 卡面不支援</strong>）。</li>
+          <li><strong>嚴禁「手機與同張實體卡混刷」：</strong>手機綁定 Google Pay 會產生獨立虛擬卡號，<strong>用手機刷進站、出站就必須刷同一支手機</strong>，否則會被重複扣兩筆最高車資。</li>
+          <li><strong>一人一卡不共用：</strong>滿 7 歲即比照成人計費，過閘門時三人必須各自感應不同的卡號（不可同一張卡連續刷給兩個人）。</li>
+          <li><strong>公車上下車都要刷 ＆ 聖淘沙捷運通用：</strong>搭公車前門上車、後門下車各刷一次；Day 4 搭聖淘沙捷運（S$4）同樣直接刷信用卡進閘門，免另外購票。</li>
+        </ul>
+	<div class="highlight-box">
+        💡 <strong>手續費與點數提醒：</strong>使用台灣信用卡搭車，系統每天僅收一次 <strong>S$0.60（約台幣 14 元）</strong>海外行政費（當天搭幾趟都只收一次），搭配海外高回饋信用卡（如國泰 CUBE 切趣旅行或中信 LINE Pay 海外回饋）扣掉手續費依然比買交通卡划算！
+      </div>
+
+  </div>
+  
+
+  <!-- 區塊 C：各線關鍵轉乘文字速查 -->
+  <div style="background: #ffffff; border: 1.5px solid #e0e6ed; border-radius: 14px; padding: 16px;">
+    <h3 style="margin: 0 0 10px 0; font-size: 16px; color: #006837;">🚇 飯店出發關鍵轉乘速查（V Hotel Lavender EW11）</h3>
+    <div style="font-size: 14px; line-height: 1.7; color: #333;">
+      <p style="margin: 0 0 8px 0;">🟢 <strong>樟宜機場 ⇄ 飯店：</strong>CG2 搭 2 站至 <b>EW4 Tanah Merah</b>（下車走至對面月台換綠線）➔ <b>EW11 Lavender</b>（B 出口即達）。</p>
+      <p style="margin: 0 0 8px 0;">🟡 <strong>飯店 ➔ 國家體育場（Day 1 領物 / Day 3 終點）：</strong>EW11 搭 1 站至 <b>Bugis</b> 轉黃線 ➔ <b>CC6 Stadium</b>（A 出口）。</p>
+      <p style="margin: 0 0 8px 0;">🔵 <strong>飯店 ➔ 金沙＆濱海灣花園（Day 2）：</strong>EW11 搭 1 站至 <b>Bugis</b> 轉藍線 ➔ <b>DT16 Bayfront</b>。</p>
+      <p style="margin: 0;">🟣 <strong>飯店 ➔ 聖淘沙環球影城（Day 4）：</strong>EW11 搭綠線 5 站至 <b>Outram Park</b> 轉紫線 ➔ <b>NE1 HarbourFront</b> ➔ 上怡豐城 3 樓轉聖淘沙捷運。</p>
+    </div>
+  </div>
+  
+  <div class="card">
+      <h3>🚇 專屬地鐵轉乘文字示意圖</h3>
+      
+      <!-- 綠線：東西線 -->
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 6px solid #16a34a; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;">
+        <div style="font-weight: 700; color: #15803d; font-size: 0.92rem; margin-bottom: 6px;">🟢 東西線 (East-West Line｜綠線)</div>
+        <div style="font-size: 0.85rem; line-height: 1.7; color: #1e293b;">
+          <div><strong>CG2 樟宜機場</strong> ➔ <em>(Tanah Merah 站同月台換車)</em></div>
+          <div style="padding-left: 12px; border-left: 2px dashed #4ade80; margin: 2px 0;">
+            <div>📍 <strong>EW11 Lavender 勞明達</strong> ➔ <span style="background:#dcfce7; padding:1px 6px; border-radius:4px; font-weight:600;">V Hotel 飯店 (大本營)</span></div>
+            <div>🔄 <strong>EW12 / DT14 Bugis 武吉士</strong> ➔ <span style="color:#1d4ed8; font-weight:600;">轉藍線去金沙/博物館</span></div>
+            <div>🏁 <strong>EW13 City Hall / EW14 Raffles Place</strong> ➔ <span style="background:#fef3c7; padding:1px 6px; border-radius:4px; font-weight:600;">Day 3 馬拉松終點應援</span></div>
+            <div>🔄 <strong>EW16 / NE3 Outram Park 歐南園</strong> ➔ <span style="color:#7e22ce; font-weight:600;">轉紫線去聖淘沙</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 藍線：濱海市區線 -->
+      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 6px solid #2563eb; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;">
+        <div style="font-weight: 700; color: #1d4ed8; font-size: 0.92rem; margin-bottom: 6px;">🔵 濱海市區線 (Downtown Line｜藍線)</div>
+        <div style="font-size: 0.85rem; line-height: 1.7; color: #1e293b;">
+          <div>🔄 <strong>DT14 Bugis 武吉士</strong>（從飯店搭綠線 1 站到此轉乘）</div>
+          <div style="padding-left: 12px; border-left: 2px dashed #60a5fa; margin: 2px 0;">
+            <div>📍 <strong>DT16 Bayfront 海灣舫</strong> ➔ <span style="background:#dbeafe; padding:1px 6px; border-radius:4px; font-weight:600;">Day 1 領物資 / Day 2 博物館＆濱海灣花園</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 紫線：東北線 ＋ 聖淘沙捷運 -->
+      <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-left: 6px solid #9333ea; border-radius: 8px; padding: 10px 12px;">
+        <div style="font-weight: 700; color: #7e22ce; font-size: 0.92rem; margin-bottom: 6px;">🟣 東北線 (紫線) ➔ 🚝 聖淘沙捷運</div>
+        <div style="font-size: 0.85rem; line-height: 1.7; color: #1e293b;">
+          <div>🔄 <strong>NE3 Outram Park 歐南園</strong>（從飯店搭綠線直達此站轉紫線）</div>
+          <div style="padding-left: 12px; border-left: 2px dashed #c084fc; margin: 2px 0;">
+            <div>📍 <strong>NE1 HarbourFront 港灣站</strong> ➔ <span style="background:#f3e8ff; padding:1px 6px; border-radius:4px; font-weight:600;">VivoCity 怡豐城</span></div>
+            <div>🚝 <em>上 VivoCity 3 樓轉乘聖淘沙捷運 (Sentosa Express)</em></div>
+            <div>🎢 <strong>Resorts World 名勝世界站</strong> ➔ <span style="background:#fae8ff; padding:1px 6px; border-radius:4px; font-weight:600;">Day 4 環球影城 ＆ 哈利波特</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+
+
+</div>
+<!-- 獨立頁籤內容：🚇 交通指南結束 -->
+
+
+
+  <!-- Day 1 -->
+       <!-- Day 1 -->
+  <div id="tab-12-4" class="tab-content">
+      
+
+    <div class="day-banner">
+      <h2>Day 1｜12/4 (五) 抵達獅城、領物與海灣漫步</h2>
+    </div>
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 0.85rem; line-height: 1.65; color: #1e293b;">
+        <strong>🛫 桃園 T2 出發順序（建議 06:25 到場）：</strong><br>
+        1️⃣ <strong>先領 WiFi 機（未過海關前大廳）：</strong>領完<strong>直接放隨身包（嚴禁托運）</strong>。<br>
+        2️⃣ <strong>快速托運：</strong>走星宇<strong>「網路報到專用櫃檯」</strong>托運 1 件行李（<strong>⚠️ 07:25 關櫃</strong>）。<br>
+        3️⃣ <strong>過安檢與海關：</strong><strong>07:45 前</strong>抵達登機門，08:25 起飛 ➔ 13:25 抵達樟宜 T2。
+      </div>
+
+
+    <div class="card">
+      <span class="time-badge">08:25 起飛 ➔ 13:25 抵達</span>
+      <h3>星宇 JX771 抵達樟宜 T2 ➔ 入住飯店</h3>
+      <p><strong>06:25 前</strong>抵達桃園機場第二航廈 (T2) 報到。13:25 降落樟宜機場 <strong>第二航廈 (T2)</strong> 後，直接搭乘 <strong>MRT 東西線（綠線）</strong> 從機場 (CG2) 坐到 <strong>Lavender 勞明達站 (EW11)</strong>，出站即達飯店。</p>
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; color: #1e293b;">
+        <strong>🚇 機場進市區轉乘指示（約 35–40 分鐘）：</strong><br>
+        🟢 <strong>CG2 樟宜機場</strong> ➔ 搭 2 站至 <strong>EW4 Tanah Merah</strong>（<strong>下車走至對面月台</strong>換往 Tuas Link 方向綠線）➔ <strong>EW11 Lavender 勞明達站</strong>（B 出口即達飯店）。
+      </div>
+
+      <div class="copy-row">
+        <span class="copy-text">V Hotel Lavender</span>
+        <button class="copy-btn" onclick="copyText('V Hotel Lavender')">複製</button>
+      </div>
+    </div>
+
+        <div class="card">
+      <span class="time-badge">傍晚 12/4（五）開放時間：11:00 – 23:00（Race Expo 攤位開至 23:30）</span>
+      <h3>領取馬拉松賽事包 (REPC) ＆ 終點場勘</h3>
+      <p><strong>2026 最新領物地點：</strong><strong>National Stadium / Arena Park（The Kallang）</strong>，請攜帶電子確認信 QR Code（建議先存離線截圖）與護照領取。</p>
+      
+      <div style="background: #fefce8; border: 1px solid #fef08a; border-left: 4px solid #eab308; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; line-height: 1.65; color: #1e293b;">
+        <strong>🚇 飯店去國家體育場轉乘指示（約 15–20 分鐘）：</strong><br>
+        🟢 <strong>EW11 Lavender</strong> 搭 1 站 ➔ 🔄 <strong>Bugis 武吉士站</strong>（依指標轉 🟡 黃線 Circle Line 往 HarbourFront/Stadium 方向）➔ 搭 3 站至 <strong>CC6 Stadium 體育場站</strong>（A / B 出口即達）。
+      </div>
+
+
+      <div class="copy-row">
+        <span class="copy-text">National Stadium Singapore</span>
+        <button class="copy-btn" onclick="copyText('National Stadium Singapore')">複製</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="time-badge">晚餐</span>
+      <h3>Kallang Wave Mall 商場晚餐（或金沙美食街）</h3>
+      <p>領完物資可直接就近在體育場旁的 <strong>Kallang Wave Mall</strong> 用餐（有新加坡道地美食街 Foodfare、Astons、日式料理與咖啡廳，冷氣涼爽好逛），若還想去金沙看夜景也可再搭黃線 2 站到 Bayfront 站。</p>
+      <p><strong>無牛推薦：</strong>海南雞飯、燒鴨飯、海鮮叻沙、炒粿條、肉骨茶（點餐避開 Beef 即可）。</p>
+	  <div class="highlight-box">
+        💡 <strong>一舉兩得小撇步：</strong>12/6（日）馬拉松終點也在這！領完物資順便帶家人逛一下隔壁的 <strong>Kallang Wave Mall</strong>
+      </div>
+	  <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; line-height: 1.65; color: #7f1d1d;">
+        <strong>🤝 晚餐必辦任務：約定 Day 3 完賽會合點！</strong><br>
+        1️⃣ 翻開剛領到的<strong>賽事手冊 (Race Guide)</strong>，確認爸爸組別的終點在 <strong>National Stadium</strong> 還是 <strong>The Padang</strong>。<br>
+        2️⃣ 因為 WiFi 機在媽媽身上，爸爸完賽時可能無網路！務必趁今晚<strong>約定一個「管制區外、有冷氣或明顯地標」的固定點</strong>（例如商場星巴克門口），約好時間不見不散。
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Day 2 -->
+  <div id="tab-12-5" class="tab-content">
+    <div class="day-banner">
+      <h2>Day 2｜12/5 (六) 魚尾獅、賽前高碳水儲能</h2>
+    </div>
+
+            <div class="card">
+      <span class="time-badge">上午（建議 09:00 抵達，全程免費）</span>
+      <h3>魚尾獅公園 ＆ 濱海灣免費水岸巡禮 (Merlion Park)</h3>
+      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; color: #1e293b;">
+        <strong>🚇 飯店去魚尾獅公園交通指示（免轉線直達，約 15 分鐘）：</strong><br>
+        🟢 <strong>EW11 Lavender</strong> 搭綠線往 Tuas Link 方向（約 5 站）➔ 直達 <strong>EW14 Raffles Place 萊佛士坊站</strong>（走 <strong>H 出口</strong> 沿新加坡河畔步行約 5–7 分鐘）。
+      </div>
+      <p><strong>交通：</strong>搭乘 MRT 綠線至 <strong>Raffles Place 萊佛士坊站</strong>（H 出口步行約 5–7 分鐘，沿水岸散步至金沙全程約 1.5 小時）。</p>
+
+      <p><strong>主攻路線：</strong>從濱海灣西岸（魚尾獅公園）沿水岸漫步至東岸（金沙購物商城），<strong>全程免費免門票、不走回頭路</strong>，正好無縫銜接中午金沙吹冷氣午餐與下午濱海灣花園連通道。</p>
+      
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px;">
+        <div class="info-label" style="color: var(--primary); margin-bottom: 6px;">📸 沿途必看 5 大免費地標亮點</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+          <li><strong>大小魚尾獅雕像 (Merlion &amp; Merlion Cub)：</strong>必拍 8.6 公尺主雕像經典「借位喝水照」與對岸金沙同框；後方廣場還有一隻 2 公尺迷你小魚尾獅，高度剛好適合孩子近距離合照。</li>
+          <li><strong>浮爾頓飯店 ＆ 加文納橋 (Cavenagh Bridge)：</strong>魚尾獅後方百年古蹟郵政大樓與新加坡最古老懸索橋，橋頭保留 1910 年「禁止牛馬車通行」古碑，河岸邊還有可愛的跳水男孩與小貓咪銅像可尋寶。</li>
+          <li><strong>禧年橋 ＆ 大榴槤劇院 (Esplanade)：</strong>走上無障礙禧年橋回望金融區天際線，過橋即達兩顆大榴槤造型的濱海藝術中心（1 樓大廳有免費冷氣與洗手間可隨時休息）。</li>
+          <li><strong>DNA 雙螺旋橋 ＆ 蓮花外觀 (Helix Bridge)：</strong>世界首座 DNA 雙螺旋行人橋，橋上設有 4 個觀景台；下橋即為藝術科學博物館戶外蓮花水池，免費拍出漂亮建築倒影。</li>
+          <li><strong>金沙雨眼室內瀑布 (Rain Oculus)：</strong>抵達終點金沙購物商城 B2，免費觀看直徑 22 公尺壓克力碗整點傾瀉的室內大漩渦，順道參觀水上玻璃球 Apple 旗艦店。</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        ☀️ <strong>散步提醒：</strong>魚尾獅公園無遮蔭且無公廁，建議 <strong>09:00–09:30 前</strong>趁涼爽避開團客拍照（記得戴帽子與防曬）；沿途走熱了隨時可進「大榴槤劇院」或終點「金沙購物商城」吹冷氣、上廁所與吃午餐，吃飽直接走金沙酒店 6 樓冷氣空橋（Lions Bridge）前往濱海灣花園！
+      </div>
+
+      <div class="copy-row">
+        <span class="copy-text">Merlion Park Singapore</span>
+        <button class="copy-btn" onclick="copyText('Merlion Park Singapore')">複製</button>
+      </div>
+    </div>
+
+
+	<!-- Day 2 雨天備案卡片開始 -->
+<details style="margin: 14px 0; border: 1.5px solid #90caf9; border-radius: 12px; background-color: #f4f9ff; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <summary style="padding: 12px 16px; background-color: #e3f2fd; color: #0d47a1; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+    <span>☔ Day 2 上午雨天備案：牛車水懷舊避雨走讀（取代魚尾獅公園）</span>
+    <span style="font-size: 12px; color: #1565c0;">點擊展開 ▼</span>
+  </summary>
+  <div style="padding: 14px 16px; color: #333; font-size: 14px; line-height: 1.6;">
+    <p style="margin: 0 0 10px 0;"><strong>💡 啟動時機：</strong>若 09:00 出發時下大雨，海邊風大不適合走訪魚尾獅公園，改往有騎樓與室內展館的牛車水。</p>
+    
+    <div style="background: #ffffff; padding: 10px 12px; border-radius: 8px; border-left: 4px solid #1976d2; margin-bottom: 10px;">
+      <strong>🚇 交通路線（從 V Hotel Lavender 出發）：</strong><br>
+      搭綠線 <b>EW11 Lavender</b> 往西 4 站至 <b>EW15 Tanjong Pagar（丹戎巴葛站）</b>，走 <b>A 出口</b>沿有頂騎樓步行約 6～8 分鐘即達麥士威熟食中心。
+    </div>
+
+    <p style="margin: 0 0 6px 0;"><strong>🗺️ 雨天半日動線：</strong></p>
+    <ul style="margin: 0 0 10px 0; padding-left: 20px;">
+      <li><strong>09:30 亞坤咖椰吐司總店（Far East Square）：</strong>沿途有遮蔽，點咖椰吐司、半熟蛋與奶茶當道地早餐。</li>
+      <li><strong>10:30 佛牙寺龍華院：</strong>全室內建築免費參觀吹冷氣（⚠️ 須著過膝褲裙、不可露肩）。</li>
+      <li><strong>11:30 麥士威熟食中心（有大屋頂遮雨）：</strong>午餐吃<strong>天天海南雞飯</strong>、真真粥品、老伴豆花、現榨甘蔗汁（皆無牛）。</li>
+      <li><strong>13:00 轉往濱海灣金沙：</strong>從 <b>DT19 Chinatown</b> 搭藍線 3 站直達 <b>DT15 Bayfront</b>，全程地下連通不淋雨，下午逛金沙購物中心與雙溫室。</li>
+    </ul>
+  </div>
+</details>
+<!-- Day 2 雨天備案卡片結束 -->
+
+	
+
+        <div class="card">
+      <span class="time-badge">下午（約 2 – 2.5 小時）</span>
+      <h3>濱海灣花園 (Gardens by the Bay) 雙溫室省力路線</h3>
+      <p><strong>交通：</strong>從金沙酒店連通道步行前往雙溫室（恆溫 23–25°C，完美避開午後烈日）。</p>
+      
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px;">
+        <div class="info-label" style="color: var(--primary); margin-bottom: 6px;">🌿 省力動線：先「花穹」➔ 再「雲霧林」（全程下坡不費腿）</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+          <li><strong>第 1 站｜花穹 (Flower Dome)（約 50 分鐘）：</strong>順坡道平緩向下走。12 月正值 <strong>《聖誕火車展 (Christmas Train Show)》</strong>，有迷你火車穿梭於 20 多座微縮建築模型間，必看巨型猴麵包樹與多肉區。</li>
+          <li><strong>第 2 站｜雲霧林 (Cloud Forest)（約 70 分鐘）：</strong>一進門先拍 <strong>35 公尺高室內大瀑布</strong> ➔ <strong>直接搭電梯上頂樓</strong> ➔ 沿空中步道（Cloud Walk）盤旋往下走最省力。</li>
+          <li><strong>雲霧林特別亮點：</strong>現正展出 <strong>《侏羅紀世界體驗展 (Jurassic World)》</strong>，雨林迷霧中隱藏著等比例會動的恐龍裝置，孩子絕對超愛！</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        🧥 <strong>溫室提醒：</strong>雲霧林水氣重且冷氣較涼，進館前幫孩子與爸爸穿上<strong>薄外套</strong>；建議先買好「雙溫室套票」免現場排隊。
+      </div>
+
+      <div class="copy-row">
+        <span class="copy-text">Gardens by the Bay</span>
+        <button class="copy-btn" onclick="copyText('Gardens by the Bay')">複製</button>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <span class="time-badge">晚餐</span>
+      <h3>賽前「高碳水儲能」大餐 ＆ 早休</h3>
+      <p>回到 <strong>V Hotel Lavender</strong> 樓下（有 24 小時營業的萬香雞飯、Toast Box）或附近熟食中心用餐。</p>
+      <div class="highlight-box">🍚 <strong>賽前補給重點：</strong>讓爸爸多補充米飯、麵食等高碳水化合物（避開牛肉），提早回房休息準備清晨賽事。</div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div id="tab-12-6" class="tab-content">
+    <div class="day-banner">
+      <h2>Day 3｜12/6 (日) 馬拉松正賽應援 ＆ 異國風情的戶外特色街區</h2>
+    </div>
+
+        <div class="card">
+      <span class="time-badge">清晨 03:15 出門 ➔ 04:30 開跑</span>
+      <h3>爸爸的馬拉松戰場（免費早班地鐵直達起點）</h3>
+      <p><strong>🎉 官方好消息：</strong>12/6 (日) <strong>02:30 – 04:30</strong> 地鐵綠線與黃線加開<strong>免費早班車（每 15 分鐘一班，閘門直接開放免刷卡）</strong>！</p>
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; line-height: 1.65; color: #1e293b;">
+        <strong>🚇 免費早班地鐵路線（比叫 Grab 更不怕封路）：</strong><br>
+        • <strong>路線 A（免轉車）：</strong>樓下 🟢 <strong>EW11 Lavender</strong> 搭 2 站 ➔ <strong>EW13 City Hall（C 出口）</strong>步行約 12 分鐘至起點。<br>
+        • <strong>路線 B（離起點最近）：</strong>🟢 <strong>EW11 Lavender</strong> 搭 1 站至 Bugis ➔ 轉 🟡 黃線 1 站至 <strong>CC4 Promenade（A 出口）</strong>步行約 6 分鐘至起點。
+      </div>
+      <div class="copy-row">
+        <span class="copy-text">F1 Pit Building Singapore</span>
+        <button class="copy-btn" onclick="copyText('F1 Pit Building Singapore')">複製</button>
+      </div>
+    </div>
+
+    
+
+    <div class="card">
+      <span class="time-badge">早上 07:00 後</span>
+      <h3>終點應援：National Stadium 新加坡國家體育場</h3>
+      <p>媽媽帶孩子起床後，搭地鐵前往 2026 馬拉松終點 <strong>National Stadium（Kallang 區）</strong> 迎接爸爸！</p>
+      <div style="background: #fefce8; border: 1px solid #fef08a; border-left: 4px solid #eab308; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; line-height: 1.65; color: #1e293b;">
+        <strong>🚇 應援轉乘指示（約 15 分鐘）：</strong><br>
+        🟢 <strong>EW11 Lavender</strong> 搭 1 站 ➔ 🔄 <strong>Bugis 武吉士站</strong> 轉 🟡 黃線（Circle Line 往 HarbourFront/Stadium 方向）➔ 搭 3 站至 <strong>CC6 Stadium 體育場站</strong>（A 出口即達）。
+      </div>
+      <div class="highlight-box">
+        📍 <strong>推薦會合地標：</strong><strong>Kallang Wave Mall 1 樓星巴克 (Starbucks) 門口</strong>（就在體育場出口旁，冷氣涼爽有座位，爸爸走出管制區一眼就能看到）。
+      </div>
+      <div class="copy-row">
+        <span class="copy-text">National Stadium Singapore</span>
+        <button class="copy-btn" onclick="copyText('National Stadium Singapore')">複製</button>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <span class="time-badge">中午</span>
+      <h3>回飯店梳洗、補眠與泳池戲水</h3>
+      <p>完賽後一同搭地鐵回 <strong>V Hotel Lavender</strong>（僅 2–3 站）。爸爸洗熱水澡充分補眠，孩子可到飯店 <strong>露天泳池</strong> 玩水消暑。</p>
+	  
+	  <div class="card" style="border-left: 4px solid #0284c7; background: #f0f9ff;">
+      <div class="time-badge" style="background: #0284c7; color:#f8fafc;">📱 15:10 起開放（睡前辦理）｜回程線上報到 ＆ 免費選位</div>
+      <h3>星宇航空 JX772 線上報到 ＆ 選位</h3>
+      <p style="font-size: 0.88rem; color: #334155;">
+        • <strong>開放時間：</strong>12/06 (日) <strong>15:10 起</strong>（起飛前 48 小時）至 12/08 14:10 前皆可辦理（12/06 晚上或 12/07 整天隨時用手機操作即可）。<br>
+        • <strong>操作步驟：</strong>開啟 <strong>STARLUX 星宇航空 App</strong> → 輸入訂位代號 → 幫一家三口免費劃連號座位並完成線上報到。<br>
+        • <strong>樟宜機場提醒：</strong>新加坡（SIN）不支援電子登機證，選好位後，12/08 到樟宜機場 T2 仍需至<strong>線上報到櫃檯</strong>託運行李並領取紙本登機證。
+      </p>
+    </div>
+    </div>
+	
+
+        <div class="card">
+      <span class="time-badge">傍晚（17:00 – 19:30，離飯店僅 1 站）</span>
+      <h3>甘榜格南：蘇丹回教堂 ＆ 哈芝巷彩繪街區 (Haji Lane)</h3>
+      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; color: #1e293b;">
+        <strong>🚇 交通指示（離飯店極近，免轉線）：</strong><br>
+        • <strong>從市政區過來：</strong>🟢 <strong>EW13 City Hall</strong> 搭綠線往 Pasir Ris 方向（1 站）➔ <strong>EW12 Bugis 武吉士站</strong>（B 出口步行約 5 分鐘）。<br>
+        • <strong>逛完回飯店：</strong>🟢 <strong>EW12 Bugis</strong> 搭綠線往 Pasir Ris 方向（僅 1 站、2 分鐘）➔ 直達 <strong>EW11 Lavender 勞明達站</strong>。
+      </div>
+      <p><strong>主攻路線：</strong>免門票的南洋異國文化街區，傍晚點燈後氣氛極佳、路程平緩不累腿，逛完 2 分鐘地鐵就回到飯店休息。</p>
+      
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px;">
+        <div class="info-label" style="color: var(--primary); margin-bottom: 6px;">🎨 傍晚散步 ＆ 晚餐 3 大亮點</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+          <li><strong>蘇丹回教堂 ＆ 巴索拉街 (Sultan Mosque &amp; Bussorah St)：</strong>先拍金色洋蔥圓頂清真寺外觀與兩旁種滿棕櫚樹的無車徒步大道（教堂內部僅開放至 16:00，傍晚以散步拍照為主）。</li>
+          <li><strong>哈芝巷彩繪牆 ＆ 文創小店 (Haji Lane)：</strong>緊鄰回教堂的繽紛塗鴉窄巷，兩旁全是波希米亞風壁畫、獨立小店與露天駐唱，非常適合帶孩子拍照挖寶。</li>
+          <li><strong>阿拉伯街異國晚餐 ＆ 武吉士街果汁：</strong>周邊為清真（Halal）餐飲區，推薦吃中東烤肉捲（Kebab）、土耳其料理或馬來沙嗲（點餐選<strong>雞肉 Chicken / 羊肉 Lamb / 海鮮</strong>，避開 Beef 即可）；若想買平價伴手禮或喝現榨甘蔗汁，可順路走到對面 <strong>Bugis Street 武吉士街市集</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        👟 <strong>賽後恢復提醒：</strong>今天先生清晨跑完馬拉松腿部最需要放鬆，這區全是平地好走，建議 <strong>19:30–20:00 前</strong>就搭 1 站地鐵回飯店泡澡抬腿，儲備明天環球影城的體力！
+      </div>
+
+      <div class="copy-row">
+        <span class="copy-text">Haji Lane Singapore</span>
+        <button class="copy-btn" onclick="copyText('Haji Lane Singapore')">複製</button>
+      </div>
+    </div>
+<!-- Day 3 雨天備案卡片開始 -->
+<details style="margin: 14px 0; border: 1.5px solid #ffcc80; border-radius: 12px; background-color: #fffaf2; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <summary style="padding: 12px 16px; background-color: #fff3e0; color: #e65100; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+    <span>☔ Day 3 午後雨天備案：牛車水室內避雨與晚餐（取代甘榜格南）</span>
+    <span style="font-size: 12px; color: #ef6c00;">點擊展開 ▼</span>
+  </summary>
+  <div style="padding: 14px 16px; color: #333; font-size: 14px; line-height: 1.6;">
+    <p style="margin: 0 0 10px 0;"><strong>💡 啟動時機：</strong>下午 15:00 後若遇午後雷陣雨，甘榜格南與哈芝巷皆為露天街區無遮蔽，直接改往牛車水。</p>
+
+    <div style="background: #ffffff; padding: 10px 12px; border-radius: 8px; border-left: 4px solid #f57c00; margin-bottom: 10px;">
+      <strong>🚇 交通路線（從市政區 City Hall 出發）：</strong><br>
+      於綠線 <b>EW13 City Hall</b> 搭 1 站至 <b>EW14 Raffles Place</b> 轉紅線/藍線，或直接叫 <b>Grab</b>（車程約 8 分鐘），省去跑完馬拉松的步行體力。
+    </div>
+
+    <p style="margin: 0 0 6px 0;"><strong>🗺️ 午後避雨與美食清單：</strong></p>
+    <ul style="margin: 0 0 10px 0; padding-left: 20px;">
+      <li><strong>15:30 牛車水大廈 & 唐城坊（Chinatown Point）：</strong>地鐵站出口直通大型室內商場，有冷氣可休息、買伴手禮（魚尾獅磁鐵、肉骨茶包）與松發肉骨茶分店。</li>
+      <li><strong>16:30 佛牙寺龍華院（營業至 17:00）：</strong>若雨勢轉小可步行 3 分鐘參觀室內展館。</li>
+      <li><strong>17:30 麥士威熟食中心晚餐（無牛推薦）：</strong>
+        <br>✔ 天天海南雞飯（嫩雞飯、油雞飯）
+        <br>✔ 興興番薯蛋、金華魚片米粉（清淡暖胃適合跑者）
+        <br>✔ 老伴豆花、天天來甘蔗汁
+      </li>
+    </ul>
+    <p style="margin: 0; font-size: 12.5px; color: #b71c1c;">⚠️ <strong>海關提醒：</strong>林志源、美珍香等肉乾/肉鬆製品嚴禁帶回台灣，現場吃掉即可！</p>
+  </div>
+</details>
+<!-- Day 3 雨天備案卡片結束 -->
+
+
+    
+
+  </div>
+
+  <!-- Day 4 -->
+  <div id="tab-12-7" class="tab-content">
+    <div class="day-banner">
+      <h2>Day 4｜12/7 (一) 聖淘沙環球影城 ＆ 哈利波特</h2>
+    </div>
+
+        <div class="card">
+      <span class="time-badge">白天 10:00 – 15:30</span>
+      <h3>新加坡環球影城 (USS) 親子溫和攻略</h3>
+		<div style="background: #faf5ff; border: 1px solid #e9d5ff; border-left: 4px solid #9333ea; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; color: #1e293b;">
+        <strong>🚇 進聖淘沙三段轉乘指示（約 35–40 分鐘）：</strong><br>
+        1️⃣ 🟢 <strong>EW11 Lavender</strong> 搭 5 站 ➔ 🔄 <strong>Outram Park 歐南園站</strong> 轉 🟣 紫線（往 HarbourFront 方向）<br>
+        2️⃣ 搭 1 站至終點 <strong>NE1 HarbourFront 港灣站</strong>（走連通道進 <strong>VivoCity 怡豐城</strong> 搭手扶梯上 <strong>3 樓</strong>）<br>
+        3️⃣ 🚝 轉乘 <strong>聖淘沙捷運 (Sentosa Express)</strong> 搭 1 站 ➔ <strong>Resorts World 名勝世界站</strong> 下車即達。
+      </div>
+
+      <p><strong>交通：</strong>從 Lavender 搭綠線至 <strong>Outram Park 站</strong> 轉紫線到 <strong>HarbourFront 港灣站</strong>，轉乘聖淘沙捷運 (Sentosa Express) 至 <strong>Resorts World 名勝世界站</strong> 步行即達。</p>
+      
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px;">
+        <div class="info-label" style="color: var(--primary); margin-bottom: 6px;">🎢 順遊動線：入園「逆時針右轉」（全溫和・不刺激）</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+          <li><strong>1. 紐約區：</strong><strong>芝麻街之義大利麵太空戰</strong>（室內懸吊軌道車，可愛不刺激）、<strong>電影特效片場</strong>（室內聲光特效體驗，冷氣涼爽）。</li>
+          <li><strong>2. 科幻城市：</strong><strong>旋轉飛盤 (Accelerator)</strong>（溫和版咖啡杯）。<em>※ 避開紅藍雙軌雲霄飛車與變形金剛。</em></li>
+          <li><strong>3. 古埃及區：</strong><strong>尋寶奇兵 (Treasure Hunters)</strong>（自駕吉普車緩慢巡遊，輕鬆拍照）。<em>※ 避開木乃伊室內雲霄飛車。</em></li>
+          <li><strong>4. 失落的世界：</strong><strong>恐龍騎士 (Dino-Soarin')</strong>（可自行控制升降的翼龍旋轉車）。<em>※ 避開天幕飛行與急流勇進（會濕身）。</em></li>
+          <li><strong>5. 遙遠王國：</strong><strong>史瑞克 4D 影院</strong>（室內吹冷氣看特效電影）、<strong>鞋貓劍客歷險記</strong>（溫和懸吊小飛車，微幅擺盪但無大俯衝，9 歲孩子很適合）。</li>
+          <li><strong>6. 全新小小兵樂園 (Minion Land)：</strong><strong>神偷奶爸小小兵鬧翻天</strong>（4D 動感電影院，好玩不恐怖）、<strong>超萌漩漩渦</strong>（小小兵主題旋轉木馬）。</li>
+        </ul>
+      </div>
+      <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.9rem; color: #0369a1;">
+        <div class="info-label" style="color: #0284c7; margin-bottom: 4px;">🎭 必看表演查詢 ＆ 座位防濕提醒</div>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><strong>查詢當天場次：</strong>12/7 週一無夜間花車遊行。入園後打開官方 <strong>Universal Studios Singapore™ App</strong> 點選「Shows」，或看舞台入口立牌確認當日時刻。</li>
+          <li><strong>必看《未來水世界 (WaterWorld)》：</strong>全園口碑第一特技秀（約 13:00 / 15:30 場次，建議提前 15 分鐘入場）。<strong>不想弄濕請務必坐後方「乾燥區 (Dry Zone)」</strong>，避開前排藍色/綠色潑水區！</li>
+          <li><strong>室內吹冷氣看秀：</strong>遙遠王國<strong>《多話驢耍寶秀 (Donkey Live)》</strong>全室內冷氣劇院、即時搞笑互動，非常適合中午休息。</li>
+        </ul>
+      </div>
+
+
+      <div class="highlight-box">
+        ⏰ <strong>撤退節奏：</strong>10:00 一開園先玩戶外與熱門室內設施；<strong>15:30 左右</strong>天氣最熱或遇午後陣雨時，剛好準時出園步行 5 分鐘轉往冷氣房<strong>《哈利波特：魔法幻境》</strong>！
+      </div>
+
+      <div class="copy-row">
+        <span class="copy-text">Universal Studios Singapore</span>
+        <button class="copy-btn" onclick="copyText('Universal Studios Singapore')">複製</button>
+      </div>
+    </div>
+
+
+        <div class="card">
+      <span class="time-badge">傍晚 16:00 – 18:00（約 1.5 – 2 小時）</span>
+      <h3>哈利波特：魔法幻境 (Visions of Magic)</h3>
+      <p><strong>地點：</strong>距離環球影城步行不到 5 分鐘的 <strong>聖淘沙名勝世界 B1 賭場入口旁 (WEAVE)</strong>。</p>
+      
+      <div style="background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px;">
+        <div class="info-label" style="color: var(--primary); margin-bottom: 6px;">🪄 必看亮點與新加坡獨家展區（入場每人發一支互動魔杖）</div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+          <li><strong>新加坡全球獨家雙展區：</strong>必看神還原的<strong>《密室 (The Chamber of Secrets)》</strong>巨型蛇形石門與<strong>《活板門 (The Trap Door)》</strong>機關挑戰。</li>
+          <li><strong>互動魔法體驗：</strong>入場免費借用專屬<strong>感應魔杖</strong>，在展區內尋找發光的魔法符號並揮動魔杖，就能觸發機關、光影與壁畫動起來！</li>
+          <li><strong>經典場景巡禮：</strong>包含騎士公車、古靈閣巫師銀行、魔法部、紐特的皮箱奇獸世界、儲思盆（360 度環繞光影）與有求必應屋。</li>
+          <li><strong>完美休憩節奏：</strong>全室內冷氣涼爽、光影奇幻不恐怖，部分展區設有沙發座位，能讓完賽隔天的爸爸邊坐著休息、邊幫媽媽和孩子拍魔法大片。</li>
+          <li><strong>必喝奶油啤酒：</strong>出口處的商店與主題吧台，別忘了點一杯無酒精<strong>奶油啤酒 (Butterbeer)</strong>（可選冰沙版或普通版），全家乾杯慶祝！</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box">
+        🎟️ <strong>入場提醒：</strong>需依線上購票預約的<strong>指定時段</strong>入場；展區內光線較暗且冷氣強，記得幫孩子帶件薄外套，離場時需歸還借用的互動魔杖。
+      </div>
+
+      <div class="copy-row">
+        <span class="copy-text">Harry Potter Visions of Magic Singapore</span>
+        <button class="copy-btn" onclick="copyText('Harry Potter Visions of Magic Singapore')">複製</button>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <span class="time-badge">晚餐</span>
+      <h3>怡豐城 (VivoCity) 大食代</h3>
+      <p>搭聖淘沙捷運返回 <strong>HarbourFront 港灣站</strong>，直接在 <strong>VivoCity 購物中心</strong> 美食廣場享用晚餐，選擇多樣。</p>
+	  名勝世界園區內有馬來西亞美食街（Malaysian Food Street）與多家餐廳，如果孩子 17:30 逛完哈利波特就餓了，可以直接在名勝世界吃晚餐，或搭聖淘沙捷運（免費回程）回到對岸怡豐城（VivoCity）的大食代享用更多美食
+      <div class="copy-row">
+        <span class="copy-text">VivoCity Singapore</span>
+        <button class="copy-btn" onclick="copyText('VivoCity Singapore')">複製</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Day 5 -->
+  <div id="tab-12-8" class="tab-content">
+    <div class="day-banner">
+      <h2>Day 5｜12/8 (二) 星耀樟宜雨漩渦、啟程返台</h2>
+    </div>
+
+
+    
+ <div class="card">
+      <span class="time-badge">上午 09:30 – 10:00</span>
+      <h3>提前退房 ➔ 前往樟宜機場 T2</h3>
+      <p>飯店最晚 11:00 退房，建議 <strong>10:00 前</strong>提早退房出發，從樓下勞明達站搭地鐵綠線直達樟宜機場（車程約 35–40 分鐘）。</p>
+      <div class="highlight-box">🧳 <strong>行李額度提醒：</strong>回程星宇 JX772 享有 <strong>2 件托運行李 (2PC)</strong>，戰利品可放心打包！</div>
+	        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; color: #1e293b;">
+        <strong>🚇 飯店去機場轉乘指示（約 35–40 分鐘）：</strong><br>
+        🟢 <strong>EW11 Lavender</strong> 搭綠線往 Pasir Ris 方向 ➔ 至 <strong>EW4 Tanah Merah 丹那美拉站</strong>（<strong>下車走至中間月台</strong>換往 Changi Airport 支線）➔ 搭 2 站至終點 <strong>CG2 樟宜機場</strong>（依指標往 T2 航廈 / Jewel）。
+      </div>
+
+    </div>
+
+    
+
+    <div class="card">
+      <span class="time-badge">10:45 – 12:30（約 1.5 小時）</span>
+      <h3>星耀樟宜 (Jewel Changi) 快閃探索</h3>
+	  
+	  <div class="card" style="border-left: 4px solid #0d9488; background: #f0fdfa;">
+      <div class="time-badge" style="background: #0d9488; color:#f8fafc;">🧳 10:45 抵達首要動作｜星耀樟宜 1 樓寄放行李</div>
+      <h3>Baggage Storage（24 小時人工行李寄放處）</h3>
+      <p style="font-size: 0.88rem; color: #334155;">
+        • <strong>寄放位置：</strong>星耀樟宜 <strong>1 樓（Level 1）</strong>，靠近 Early Check-In Lounge（叫車下車處直接停 Jewel 門口最順路）。<br>
+        • <strong>收費標準（24 小時制）：</strong>10kg 以上大行李箱 <strong>S$16 / 件</strong>、10kg 以下登機箱 <strong>S$11 / 件</strong>、隨身小袋 <strong>S$6</strong>（現場刷卡或付現皆可，須出示護照登記）。<br>
+        • <strong>回程取件動線：</strong>12:50 回 1 樓領行李 → 搭電梯至 <strong>2 樓或 3 樓</strong> → 走室內冷氣空橋步行 5–10 分鐘直達 <strong>T2 第 12 排星宇櫃檯</strong>。
+      </p>
+    </div>
+      <ul>
+        <li>抵達機場後先走連通道至 <strong>Jewel</strong>，欣賞壯觀的 <strong>HSBC Rain Vortex（雨漩渦）</strong> 室內高空瀑布並合影。</li>
+        <li>把握最後時間採買伴手禮（班蘭蛋糕、TWG 茶葉、肉骨茶包等）或享用午餐。</li>
+      </ul>
+      <div class="copy-row">
+        <span class="copy-text">Jewel Changi Airport</span>
+        <button class="copy-btn" onclick="copyText('Jewel Changi Airport')">複製</button>
+      </div>
+    </div>
+	        <div class="card">
+      <span class="time-badge">分階段採買攻略（點擊可打勾記憶）</span>
+      <h3>🛍️ 伴手禮採買動線：托運前 vs. 進機場後</h3>
+      
+      <div style="background: #fffbeb; padding: 10px 12px; border-radius: 8px; border: 1px solid #fde68a; margin-bottom: 12px;">
+        <div class="info-label" style="color: #b45309; margin-bottom: 4px;">🧳 第一站：托運行李前先買（市區 / 星耀樟宜 Jewel 管制區外）</div>
+        <div style="font-size: 0.8rem; color: #92400e; margin-bottom: 6px;">※ 買完請先裝進大行李箱，12:45 前再去 T2 櫃台辦理托運</div>
+        <label class="checklist-item"><input type="checkbox" data-id="s1"><span><strong>亞坤 / 土司工坊咖椰醬</strong>（Jewel B2 超市｜<strong>⚠️ 超過 100ml 必放托運</strong>，不可手提過安檢）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="s2"><span><strong>松發 / 黃亞細肉骨茶包</strong>（Jewel B2 FairPrice 超市｜超市買最便宜，直接裝箱托運）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="s3"><span><strong>百勝廚叻沙拉麵 / 虎標萬金油貼布</strong>（Jewel B2 超市一站購足裝箱）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="s4"><span><strong>寶可夢中心機長皮卡丘玩偶</strong>（<strong>僅限 Jewel 4 樓有賣</strong>，進海關後就買不到！）</span></label>
+      </div>
+
+      <div style="background: #f0fdf4; padding: 10px 12px; border-radius: 8px; border: 1px solid #bbf7d0;">
+        <div class="info-label" style="color: #15803d; margin-bottom: 4px;">✈️ 第二站：托運＆過安檢後再買（T2 出境免稅區）</div>
+        <div style="font-size: 0.8rem; color: #166534; margin-bottom: 6px;">※ 直接免 9% 消費稅、不佔行李箱空間，提著直接上飛機！</div>
+        <label class="checklist-item"><input type="checkbox" data-id="s5"><span><strong>Bengawan Solo 斑蘭戚風蛋糕</strong>（T2 管制區內門市｜最後買手提上機，<strong>最怕壓扁</strong>）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="s6"><span><strong>TWG Tea 茶葉 / Bacha Coffee 禮盒</strong>（T2 免稅專櫃｜免稅省 9%，送禮體面）</span></label>
+        <label class="checklist-item"><input type="checkbox" data-id="s7"><span><strong>IRVINS 鹹蛋黃魚皮 / 洋芋片</strong>（T2 免稅區｜包裝澎佔空間，手提上機最划算）</span></label>
+      </div>
+
+      <div class="highlight-box" style="background: #fef2f2; border-color: #fecaca; color: #991b1b;">
+        🚫 <strong>海關避雷：</strong>美珍香/林志源等<strong>肉乾、含肉塊調理包泡麵嚴禁帶回台灣</strong>（違規重罰 20 萬台幣）！
+      </div>
+    </div>
+	
+	
+	<!-- 新加坡退稅流程小卡 (Day 5 樟宜機場 T2 專屬版) -->
+<div class="tax-refund-card" style="background: #ffffff; border-radius: 12px; padding: 16px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #d97706; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #333; line-height: 1.5;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 8px;">
+    <h3 style="margin: 0; font-size: 1.1rem; color: #b45309;">🧾 Day 5 樟宜機場 T2 退稅速查卡</h3>
+    <span style="background: #fef3c7; color: #b45309; font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 12px;">JX772 14:45 起飛</span>
+  </div>
+
+  <!-- 退稅門檻提醒 -->
+  <div style="background: #fffbeb; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px;">
+    <strong>📌 門檻：</strong>同日同店累計滿 <strong>$100 SGD</strong>（最多 3 張收據），結帳出示<strong>護照正本</strong>登錄 eTRS，商品需<strong>未拆封</strong>（實際退稅約 7%）。
+  </div>
+
+  <!-- 機場兩大動線 -->
+  <div style="font-size: 0.9rem;">
+    <div style="margin-bottom: 10px;">
+      <div style="font-weight: bold; color: #1f2937;">1️⃣ 托運行李退稅（星宇 T2 櫃檯報到前！）</div>
+      <div style="color: #4b5563; font-size: 0.85rem; padding-left: 18px;">
+        • <strong>位置：</strong>T2 出境大廳（管制區外，靠近報到櫃檯/海關區）<br>
+        • <strong>步驟：</strong>先到 <strong>eTRS 自助機</strong>掃護照點選明細 → 若跳出「需海關查驗」則帶商品給旁邊海關看 → <strong>完成後再去星宇櫃檯托運</strong>。
+      </div>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+      <div style="font-weight: bold; color: #1f2937;">2️⃣ 手提行李退稅（過海關安檢後）</div>
+      <div style="color: #4b5563; font-size: 0.85rem; padding-left: 18px;">
+        • <strong>位置：</strong>T2 離境轉機大廳（管制區內 GST Refund 區）<br>
+        • <strong>步驟：</strong>隨身精品/手提戰利品帶進管制區，找 <strong>eTRS 自助機</strong>掃護照驗證。
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight: bold; color: #1f2937;">3️⃣ 領取退稅款項</div>
+      <div style="color: #4b5563; font-size: 0.85rem; padding-left: 18px;">
+        • <strong>💳 信用卡（最推）：</strong>機台按確認即可離開，約 10 個工作天入帳。<br>
+        • <strong>💵 現金（新幣）：</strong>機台選現金後，進管制區到<strong>中央退稅櫃檯</strong>憑護照領錢。
+      </div>
+    </div>
+  </div>
+
+  <!-- 貼心小叮嚀 -->
+  <div style="margin-top: 12px; padding-top: 8px; border-top: 1px dashed #e5e7eb; font-size: 0.8rem; color: #6b7280;">
+    💡 <strong>同行省錢密技：</strong>全家結帳統一出示<strong>同一本護照</strong>，最容易湊滿 $100 SGD 門檻！若需退稅，建議 <strong>12:00 前</strong>抵達 T2 開始辦理。
+  </div>
+</div>
+
+
+      
+
+	    <div class="card" style="border-left: 4px solid #dc2626; background: #fef2f2;">
+      <div class="time-badge" style="background: #dc2626; color:#f8fafc;">🛫 13:00 抵達櫃檯（14:10 關櫃）｜樟宜機場 T2 報到 ＆ 登機</div>
+      <h3>星宇航空 JX772 託運行李 ＆ 領紙本登機證</h3>
+      <p style="font-size: 0.88rem; color: #334155;">
+        • <strong>報到位置：</strong>樟宜機場 <strong>第 2 航廈（T2）第 12 排櫃檯（Row 12）</strong>（從星耀樟宜步行連通道約 5–10 分鐘可達）。<br>
+        • <strong>必辦事項：</strong>因新加坡不支援電子登機證，請直接走<strong>「線上報到專用櫃檯（Online Check-in / Bag Drop）」</strong>，出示護照辦理行李託運並<strong>領取紙本登機證</strong>。<br>
+        • <strong>重要死線：</strong><strong>14:10 準時關櫃</strong>（起飛前 60 分鐘），建議 <strong>13:00 前</strong>離開星耀樟宜前往櫃檯；樟宜機場為「登機門前安檢」，通關後請預留時間前往登機門過 X 光機。<br>
+        • <strong>航班資訊：</strong><strong>15:10</strong> 新加坡樟宜 (SIN) 起飛 → <strong>19:55</strong> 抵達桃園機場 (TPE)。
+      </p>
+    </div>
+
+
+    <div class="card">
+      <span class="time-badge">14:45 起飛 ➔ 19:25 抵達</span>
+      <h3>搭乘星宇 JX772 愉快返台</h3>
+      <p>最晚 <strong>12:45 前</strong>回到 <strong>第二航廈 (T2)</strong> 辦理星宇航空登機、托運與退稅手續，14:45 起飛，19:25 平安抵達桃園機場 T2！</p>
+    </div>
+	
+	<div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 0.85rem; line-height: 1.65; color: #1e293b;">
+        <strong>🔄 樟宜 T2 ＆ 返台還機順序：</strong><br>
+        1️⃣ <strong>12:45 前到樟宜 T2（未過海關前）：</strong>若為樟宜租機先在出境大廳還機；接著至星宇櫃檯<strong>列印紙本登機證＋托運 2 件行李</strong>（<strong>⚠️ 13:45 關櫃</strong>）。<br>
+        2️⃣ <strong>登機門前安檢：</strong>逛完免稅店後，起飛前 40 分鐘到登機門過隨身安檢（WiFi 機放隨身包）。<br>
+        3️⃣ <strong>19:25 抵達桃園 T2：</strong>領完行李 ➔ 走過入境海關來到大廳後 ➔ 至台灣櫃檯（或還機箱）歸還 WiFi 機。
+      </div>
+
+
+</div><!-- 結束 .container -->
+
+<div id="toast">已複製到剪貼簿</div>
+
+<script>
+  function openTab(tabId, btnElement) {
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(c => c.classList.remove('active'));
+    
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    
+    document.getElementById(tabId).classList.add('active');
+    btnElement.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => showToast('已複製：' + text));
+    } else {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製：' + text);
+      } catch (err) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(textArea);
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.className = "show";
+    setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2000);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const checkboxes = document.querySelectorAll('#checklist-container input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      const id = cb.getAttribute('data-id');
+      const saved = localStorage.getItem('sg_trip_' + id);
+      if (saved === 'true') {
+        cb.checked = true;
+        cb.closest('.checklist-item').classList.add('checked');
+      }
+      cb.addEventListener('change', () => {
+        localStorage.setItem('sg_trip_' + id, cb.checked);
+        if (cb.checked) {
+          cb.closest('.checklist-item').classList.add('checked');
+        } else {
+          cb.closest('.checklist-item').classList.remove('checked');
+        }
+      });
+    });
+  });
+  
+    // 離線產生 .ics 行事曆提醒檔案（支援 iOS 蘋果行事曆 & Android Google 日曆）
+  function downloadICS(title, startTime, endTime, description) {
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Singapore Trip Book//TW',
+      'BEGIN:VEVENT',
+      'SUMMARY:' + title,
+      'DTSTART;TZID=Asia/Taipei:' + startTime,
+      'DTEND;TZID=Asia/Taipei:' + endTime,
+      'DESCRIPTION:' + description,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT0M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Reminder',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.setAttribute('download', title + '.ics');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('已產生行事曆檔，請點選加入！');
+  }
+  
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. 取得手機或電腦目前的日期
+    const today = new Date();
+    const month = today.getMonth() + 1; // 月份從 0 開始計算，所以要 +1
+    const date = today.getDate();
+    const todayStr = `${month}/${date}`; // 組合出 "12/2"、"12/4" 這樣的字串
+
+    // 2. 設定日期與對應「頁籤按鈕 / 區塊 ID」的對照表
+    // ⚠️ 請將右邊的 'tab-12-2' 替換成您 HTML 中實際的頁籤 ID 或資料屬性
+    const dateTabMap = {
+      "12/4": "tab-12-4",
+      "12/5": "tab-12-5",
+      "12/6": "tab-12-6",
+      "12/7": "tab-12-7",
+      "12/8": "tab-12-8"
+    };
+
+    const targetId = dateTabMap[todayStr];
+
+    // 3. 如果今天剛好在對照表內，就自動切換過去
+    if (targetId) {
+      // 【情況 A】如果您原本的 HTML 是透過點擊按鈕切換（例如按鈕上有 id="tab-12-2"）
+      const targetBtn = document.getElementById(targetId);
+      if (targetBtn) {
+        targetBtn.click();
+      }
+
+      // 【情況 B】如果您原本切換頁籤有寫專屬函式（例如 openTab('tab-12-4')），請改用這行：
+      // if (typeof openTab === "function") { openTab(targetId); }
+    }
+  });
+
+</script>
+
+<!-- 右下角浮動選單開始 -->
+<div class="floating-menu-wrap" id="floatingMenuWrap">
+  <div class="floating-menu-list" id="floatingMenuList">
+    <!-- 這裡會由下方 JS 自動抓原本的頁籤填入，不需手動改！ -->
+  </div>
+  <button class="floating-menu-btn" id="floatingMenuToggle" type="button">
+    <span>☰ 行程選單</span>
+  </button>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("floatingMenuToggle");
+    const menuList = document.getElementById("floatingMenuList");
+
+    // 1. 自動尋找網頁中原本的頁籤按鈕（包含「總覽」、「待確認」、「Day 1」等文字的按鈕）
+    const allButtons = Array.from(document.querySelectorAll("button, .tab-btn, [role='tab']"));
+    const tabButtons = allButtons.filter(btn => {
+      const txt = btn.innerText.trim();
+      return txt.includes("總覽") || txt.includes("交通指南") || txt.includes("待確認") || txt.includes("Day ");
+    });
+
+    // 2. 將原本的頁籤自動同步生成到右下角浮動選單
+    tabButtons.forEach((origBtn) => {
+      const floatItem = document.createElement("button");
+      floatItem.type = "button";
+      floatItem.innerText = origBtn.innerText.trim();
+
+      floatItem.addEventListener("click", function () {
+        origBtn.click(); // 觸發原本的頁籤切換
+        menuList.classList.remove("show"); // 收合選單
+        window.scrollTo({ top: 0, behavior: "smooth" }); // 平滑捲回最上方
+      });
+
+      menuList.appendChild(floatItem);
+    });
+
+    // 3. 點擊右下角主按鈕開關選單
+    toggleBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      menuList.classList.toggle("show");
+    });
+
+    // 點擊畫面其他空白處自動收合選單
+    document.addEventListener("click", function (e) {
+      if (!document.getElementById("floatingMenuWrap").contains(e.target)) {
+        menuList.classList.remove("show");
+      }
+    });
+  });
+</script>
+<!-- 右下角浮動選單結束 -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // 自動尋找網頁最上方的 header 或包含主標題的父層容器
+    const h1 = document.querySelector("h1");
+    const topHeader = document.querySelector("header") || (h1 ? h1.parentElement : null);
+
+    if (topHeader) {
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 40) {
+          topHeader.classList.add("scrolled");
+        } else {
+          topHeader.classList.remove("scrolled");
+        }
+      }, { passive: true });
+    }
+  });
+</script>
+
+</body>
+</html>
