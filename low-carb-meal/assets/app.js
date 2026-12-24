@@ -37,6 +37,7 @@ let state = {
   unlockedIds: [],
   knownCoreIds: [],   // 上次載入時已知的內建食譜，用來偵測 recipes.json 新增菜色
   schedule: [],
+  scheduleWeek: "",   // 排程所屬 ISO 週；跨週自動以同一週種子重新產生，各裝置一致
   checkedItems: {},
   qtyAdjust: {},
   customItems: []
@@ -100,9 +101,11 @@ function loadState() {
       console.error("讀取存檔失敗", e);
     }
   }
-  if (!Array.isArray(state.schedule) || state.schedule.length !== 7) {
+  const weekChanged = hadSavedSchedule && state.scheduleWeek !== currentWeekKey();
+  if (!Array.isArray(state.schedule) || state.schedule.length !== 7 || weekChanged) {
     generateSchedule(false);
-  } else if (hadSavedSchedule) {
+  }
+  if (hadSavedSchedule) {
     // 舊存檔還沒有 knownCoreIds 時，2026-12-24 新增的兩道視為新菜色
     const known = Array.isArray(state.knownCoreIds) && state.knownCoreIds.length
       ? new Set(state.knownCoreIds)
@@ -145,33 +148,78 @@ function cookwareMatch(r) {
   return c === state.cookware;
 }
 
-function pickRandomRecipe(type, excludeIds = []) {
-  const all = allRecipes();
-  const ofType = all.filter(r => r.mealType.includes(type));
+function recipePool(type, excludeIds = []) {
+  const ofType = allRecipes().filter(r => r.mealType.includes(type));
   // 優先符合器具篩選；若該餐別沒有符合的食譜，退回該餐別全部食譜
   let base = ofType.filter(cookwareMatch);
   if (base.length === 0) base = ofType;
   let pool = base.filter(r => !excludeIds.includes(r.id));
   if (pool.length === 0) pool = base;
+  return pool;
+}
+
+function pickRandomRecipe(type, excludeIds = []) {
+  const pool = recipePool(type, excludeIds);
   if (pool.length === 0) return "EATING_OUT";
   return pool[Math.floor(Math.random() * pool.length)].id;
 }
 
+// 以 ISO 週為種子：同一週、相同設定下，不同裝置產生同一份菜單
+function currentWeekKey(date = new Date()) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = d.getDay() || 7; // 週一=1 ... 週日=7
+  d.setDate(d.getDate() + 4 - day); // 移到本週週四決定 ISO 年
+  const isoYear = d.getFullYear();
+  const yearStart = new Date(isoYear, 0, 1);
+  const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return isoYear + "-W" + String(week).padStart(2, "0");
+}
+
+function seededIndex(seed, length) {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 15;
+  h = Math.imul(h, 2246822519);
+  h ^= h >>> 13;
+  return (h >>> 0) % length;
+}
+
+function pickSeededRecipe(type, excludeIds, seed) {
+  const pool = recipePool(type, excludeIds);
+  if (pool.length === 0) return "EATING_OUT";
+  return pool[seededIndex(seed, pool.length)].id;
+}
+
+// 換一道改為依菜色庫順序循環，同一道菜在不同裝置按換一道會換到同一道
+function pickNextRecipe(type, currentId) {
+  const pool = recipePool(type);
+  if (pool.length === 0) return "EATING_OUT";
+  const idx = pool.findIndex(r => r.id === currentId);
+  return pool[(idx + 1) % pool.length].id;
+}
+
 function generateSchedule(notify = true) {
+  const weekKey = currentWeekKey();
   const usedLunch = [];
   const usedDinner = [];
   const usedBf = [];
   const newSchedule = [];
   for (let i = 0; i < 7; i++) {
-    const bfId = pickRandomRecipe("breakfast", usedBf.slice(-1));
+    const bfId = pickSeededRecipe("breakfast", usedBf.slice(-1), weekKey + ":" + i + ":breakfast");
     usedBf.push(bfId);
-    const lunchId = (i === 2) ? "EATING_OUT" : pickRandomRecipe("lunch_bento", usedLunch.slice(-3));
+    const lunchId = (i === 2) ? "EATING_OUT"
+      : pickSeededRecipe("lunch_bento", usedLunch.slice(-3), weekKey + ":" + i + ":lunch");
     if (lunchId !== "EATING_OUT") usedLunch.push(lunchId);
-    const dinnerId = (i === 4) ? "EATING_OUT" : pickRandomRecipe("dinner", usedDinner.slice(-3));
+    const dinnerId = (i === 4) ? "EATING_OUT"
+      : pickSeededRecipe("dinner", usedDinner.slice(-3), weekKey + ":" + i + ":dinner");
     if (dinnerId !== "EATING_OUT") usedDinner.push(dinnerId);
     newSchedule.push({ dayIndex: i, breakfast: bfId, lunch: lunchId, dinner: dinnerId });
   }
   state.schedule = newSchedule;
+  state.scheduleWeek = weekKey;
   state.checkedItems = {};
   state.qtyAdjust = {};
   saveState();
@@ -185,7 +233,7 @@ function regenerateWeek() { generateSchedule(true); }
 
 function swapSingleMeal(dayIndex, slotKey) {
   const currentId = state.schedule[dayIndex][slotKey];
-  state.schedule[dayIndex][slotKey] = pickRandomRecipe(MEAL_TYPE_MAP[slotKey], [currentId]);
+  state.schedule[dayIndex][slotKey] = pickNextRecipe(MEAL_TYPE_MAP[slotKey], currentId);
   saveState();
   renderAll();
   showToast("已抽換該餐菜色，採買清單已同步更新！");
@@ -193,7 +241,8 @@ function swapSingleMeal(dayIndex, slotKey) {
 
 function toggleEatingOut(dayIndex, slotKey) {
   if (state.schedule[dayIndex][slotKey] === "EATING_OUT") {
-    state.schedule[dayIndex][slotKey] = pickRandomRecipe(MEAL_TYPE_MAP[slotKey]);
+    state.schedule[dayIndex][slotKey] = pickSeededRecipe(
+      MEAL_TYPE_MAP[slotKey], [], currentWeekKey() + ":" + dayIndex + ":" + slotKey);
     showToast("已切回自煮冰磚餐，食材已加入採買清單");
   } else {
     state.schedule[dayIndex][slotKey] = "EATING_OUT";
