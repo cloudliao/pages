@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🍮 週末親子走走小書</title>
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ee;--caramel:#b5651d;--caramel2:#e09f3e;--ink:#4a3428;--muted:#8a7466;--card:#fffdf8;--line:#f3e2c7;--good:#2e7d4f;--goodbg:#e3f4e8;--blue:#2563eb}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:linear-gradient(180deg,#fff3dd,var(--cream) 240px);color:var(--ink);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 8px 6px}
+.pudding{width:92px;height:70px;margin:0 auto 8px;position:relative}
+.pudding .body{position:absolute;left:8px;right:8px;bottom:0;height:52px;background:linear-gradient(180deg,#ffd98a,#f7bd55);border-radius:14px 14px 20px 20px;box-shadow:inset 0 -8px 0 #00000010}
+.pudding .sauce{position:absolute;left:2px;right:2px;top:6px;height:26px;background:var(--caramel);border-radius:50% 50% 46% 54%/70% 70% 40% 40%}
+.pudding .cherry{position:absolute;left:50%;top:-2px;width:16px;height:16px;margin-left:-8px;background:#d64545;border-radius:50%;box-shadow:inset -3px -3px 0 #0002}
+.pudding .eye{position:absolute;top:34px;width:7px;height:9px;background:#4a3428;border-radius:50%}
+.pudding .eye.l{left:30px}.pudding .eye.r{right:30px}
+.pudding .mouth{position:absolute;left:50%;top:42px;width:14px;height:8px;margin-left:-7px;border-bottom:3px solid #4a3428;border-radius:50%}
+h1{margin:4px 0;font-size:1.7rem;color:var(--caramel);letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 0 4px}
+.updated{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.85rem;color:var(--muted)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px 0 10px;background:linear-gradient(180deg,var(--cream) 78%,transparent)}
+.tab{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 18px;font-size:1rem;cursor:pointer;font-family:inherit;transition:.15s}
+.tab:hover{border-color:var(--caramel2)}
+.tab.active{background:var(--caramel);border-color:var(--caramel);color:#fff;font-weight:700}
+.count{text-align:center;color:var(--muted);font-size:.9rem;margin:2px 0 10px}
+.day{margin:22px 4px 10px;font-size:1.05rem;color:var(--caramel);display:flex;align-items:center;gap:10px}
+.day::after{content:"";flex:1;border-top:2px dashed var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 12px #b5651d14}
+.card.hidden,.day.hidden{display:none}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:.78rem;border-radius:999px;padding:1px 10px;background:#ffe9c4;color:#8a5410}
+.badge.out{background:#dff0d8;color:#33691e}
+.badge.sci{background:#e1ecff;color:#1d4fa1}
+.badge.good{background:var(--goodbg);color:var(--good);font-weight:700}
+.card h3{margin:2px 0 4px;font-size:1.18rem}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+.weather{margin:10px 0 0;background:#f4f8ff;border-radius:12px;padding:8px 12px;color:var(--blue);font-size:.95rem}
+.more{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.card.open .more{display:block}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:inherit;font-size:.95rem;color:var(--ink)}
+.btn.want.active{background:#ffe3ec;border-color:#f2a7c3;color:#b03060;font-weight:700}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.88rem}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
+@media(max-width:480px){h1{font-size:1.45rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="pudding" aria-hidden="true"><div class="body"></div><div class="sauce"></div><div class="cherry"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>
+  <h1>週末親子走走小書</h1>
+  <p class="sub">2026-12-25（五）～12-27（日）聖誕連假版</p>
+  <span class="updated">🍮 布丁每週五更新，覆蓋同一本</span>
+</header>
+
+<nav class="tabs" aria-label="篩選活動">
+  <button class="tab active" data-filter="all">全部</button>
+  <button class="tab" data-filter="indoor">🏠 室內</button>
+  <button class="tab" data-filter="outdoor">🌳 戶外</button>
+  <button class="tab" data-filter="sci">🔭 科普</button>
+  <button class="tab" data-filter="want">💗 想去</button>
+</nav>
+<p class="count" id="count"></p>
+
+<main id="list">
+  <h2 class="day" data-day>12/24（四）今晚</h2>
+  <article class="card" data-id="christmasland" data-tags="outdoor">
+    <div class="badges"><span class="badge out">戶外</span><span class="badge">看燈</span><span class="badge good">✓ 天氣適合</span></div>
+    <h3>🎄 新北耶誕城</h3>
+    <p class="meta">板橋市民廣場 · 17:30 亮燈，主燈秀每整點半點</p>
+    <p class="weather">🌧 白天降雨 10%、最高 27°C，夜間轉雨 — 適合，趕 17:30–20:00 看完。</p>
+    <div class="more"><p>五股環保藝術公園也有響應燈區，想就近看燈可以選那邊。</p></div>
+    <div class="actions"><button class="btn toggle">看詳情 ▾</button><button class="btn want">🤍 想去</button></div>
+  </article>
+
+  <h2 class="day" data-day>12/26（六）</h2>
+  <article class="card" data-id="astronomy" data-tags="indoor sci">
+    <div class="badges"><span class="badge">室內</span><span class="badge sci">科普</span><span class="badge good">✓ 天氣適合</span></div>
+    <h3>🔭 台北天文館「星塵之眼」特展</h3>
+    <p class="meta">9:30–16:00 免費 · 星座遊戲＋套章</p>
+    <p class="weather">🌧 降雨 20%、最高 13°C — 室內不受影響，適合。</p>
+    <div class="more"><p>親子徽章 DIY 8:45–10:30，需報名。</p></div>
+    <div class="actions"><button class="btn toggle">看詳情 ▾</button><button class="btn want">🤍 想去</button></div>
+  </article>
+
+  <article class="card" data-id="wugu-library" data-tags="indoor">
+    <div class="badges"><span class="badge">室內</span><span class="badge">手作</span><span class="badge good">✓ 天氣適合</span></div>
+    <h3>⛄ 五股成功分館《雪人》故事＋聖誕帽</h3>
+    <p class="meta">14:00–15:00 · 限 6 組親子，借 5 本書免費</p>
+    <p class="weather">🌧 降雨 20%、最高 13°C — 室內，適合，就近五股。</p>
+    <div class="more"><p>限額活動，請先查報名頁確認名額。</p></div>
+    <div class="actions"><button class="btn toggle">看詳情 ▾</button><button class="btn want">🤍 想去</button></div>
+  </article>
+
+  <h2 class="day" data-day>12/27（日）</h2>
+  <article class="card" data-id="science-museum" data-tags="indoor sci">
+    <div class="badges"><span class="badge">室內</span><span class="badge sci">科普</span><span class="badge good">✓ 天氣適合</span></div>
+    <h3>🧪 士林科教館科學秀</h3>
+    <p class="meta">11:00、14:00 兩場</p>
+    <p class="weather">🌧 降雨 10%、最高 14°C — 室內，適合。</p>
+    <div class="more"><p>25、26 日暫停，27 日恢復演出。</p></div>
+    <div class="actions"><button class="btn toggle">看詳情 ▾</button><button class="btn want">🤍 想去</button></div>
+  </article>
+
+  <article class="card" data-id="railway" data-tags="indoor">
+    <div class="badges"><span class="badge">室內</span><span class="badge">手作</span><span class="badge good">✓ 天氣適合</span></div>
+    <h3>🚂 臺博館鐵道部「一日小匠師」</h3>
+    <p class="meta">14:00、15:30 · 活動免費、入館全票 100 元，限 12 組</p>
+    <p class="weather">🌧 降雨 10%、最高 14°C — 室內，適合。</p>
+    <div class="more"><p>限額活動，請先查報名頁確認名額。</p></div>
+    <div class="actions"><button class="btn toggle">看詳情 ▾</button><button class="btn want">🤍 想去</button></div>
+  </article>
+
+  <article class="card" data-id="guandu" data-tags="outdoor sci">
+    <div class="badges"><span class="badge out">戶外</span><span class="badge sci">生態科普</span><span class="badge good">✓ 天氣適合</span></div>
+    <h3>🦆 關渡自然公園「關渡賞鳥趣」</h3>
+    <p class="meta">14:00–15:30 · 導覽免費、入園全票 60 元／國小生 30 元，12:30 起登記</p>
+    <p class="weather">🌧 降雨 10%、最高 14°C — 適合戶外，濕地風大，帽子手套要帶。</p>
+    <div class="more"><p>冬候鳥季導覽，記得提早到服務台登記。</p></div>
+    <div class="actions"><button class="btn toggle">看詳情 ▾</button><button class="btn want">🤍 想去</button></div>
+  </article>
+
+  <p class="empty" id="empty">這個分類目前沒有活動 🍮</p>
+</main>
+
+<footer>
+  <p>限額活動請先查報名頁；天氣為查詢當下預報，出門前再確認。</p>
+  <p>🍮 布丁整理 · 每週五更新</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var KEY='weekend-kids-want-v1';
+  var want={};
+  try{want=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){want={}}
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var days=[].slice.call(document.querySelectorAll('[data-day]'));
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var count=document.getElementById('count'), empty=document.getElementById('empty');
+  var filter='all';
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(want))}catch(e){}}
+  function paintWant(){
+    cards.forEach(function(c){
+      var b=c.querySelector('.want'), on=!!want[c.dataset.id];
+      b.classList.toggle('active',on);
+      b.textContent=on?'💗 想去！':'🤍 想去';
+    });
+  }
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var ok=filter==='all'||(filter==='want'?!!want[c.dataset.id]:c.dataset.tags.split(' ').indexOf(filter)>-1);
+      c.classList.toggle('hidden',!ok); if(ok)shown++;
+    });
+    days.forEach(function(d){
+      var n=d.nextElementSibling, any=false;
+      while(n&&!n.hasAttribute('data-day')){if(n.classList.contains('card')&&!n.classList.contains('hidden'))any=true;n=n.nextElementSibling;}
+      d.classList.toggle('hidden',!any);
+    });
+    empty.style.display=shown?'none':'block';
+    count.textContent='共 '+shown+' 個活動';
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('active')});t.classList.add('active');
+    filter=t.dataset.filter;apply();
+  })});
+  cards.forEach(function(c){
+    c.querySelector('.toggle').addEventListener('click',function(){
+      var open=c.classList.toggle('open');
+      this.textContent=open?'收起 ▴':'看詳情 ▾';
+    });
+    c.querySelector('.want').addEventListener('click',function(){
+      if(want[c.dataset.id])delete want[c.dataset.id];else want[c.dataset.id]=1;
+      save();paintWant();apply();
+    });
+  });
+  paintWant();apply();
+})();
+</script>
+</body>
+</html>
