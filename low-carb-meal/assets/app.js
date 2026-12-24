@@ -1,6 +1,8 @@
 // ==================== 1. 食譜資料（由 data/recipes.json 載入） ====================
 let CORE_RECIPES = [];
 let HIDDEN_RECIPES = [];
+let NEW_CORE_IDS = new Set();
+let newRecipeToast = "";
 
 async function loadRecipeData() {
   const res = await fetch("data/recipes.json", { cache: "no-cache" });
@@ -33,6 +35,7 @@ let state = {
   servings: 1,
   extraRecipes: [],   // 已解鎖 + 匯入的食譜（核心食譜不存檔）
   unlockedIds: [],
+  knownCoreIds: [],   // 上次載入時已知的內建食譜，用來偵測 recipes.json 新增菜色
   schedule: [],
   checkedItems: {},
   qtyAdjust: {},
@@ -52,19 +55,71 @@ function activeSlots() {
   return ["lunch", "dinner"];
 }
 
+function slotForRecipe(recipe) {
+  if (recipe.mealType.includes("lunch_bento")) return "lunch";
+  if (recipe.mealType.includes("dinner")) return "dinner";
+  if (recipe.mealType.includes("breakfast")) return "breakfast";
+  return null;
+}
+
+// recipes.json 新增的內建菜色自動排進本週：替換同餐別的自煮餐，不動外食餐
+function insertNewCoreRecipes(newRecipes) {
+  const preferredDay = { bento_07: 0, bento_06: 3 }; // 第一週約定：週一雞腿排、週四和牛
+  const usedSlots = new Set();
+  const inserted = [];
+  const ordered = [...newRecipes].sort((a, b) =>
+    (preferredDay[a.id] ?? 99) - (preferredDay[b.id] ?? 99));
+  ordered.forEach(recipe => {
+    const slot = slotForRecipe(recipe);
+    if (!slot) return;
+    if (state.schedule.some(day => day[slot] === recipe.id)) return;
+    const candidates = state.schedule
+      .map((day, dayIndex) => dayIndex)
+      .filter(dayIndex => state.schedule[dayIndex][slot] !== "EATING_OUT"
+        && !usedSlots.has(dayIndex + ":" + slot));
+    if (!candidates.length) return;
+    const dayIndex = candidates.includes(preferredDay[recipe.id])
+      ? preferredDay[recipe.id]
+      : candidates[0];
+    state.schedule[dayIndex][slot] = recipe.id;
+    usedSlots.add(dayIndex + ":" + slot);
+    inserted.push(recipe);
+  });
+  return inserted;
+}
+
 function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
+  let hadSavedSchedule = false;
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
       Object.keys(state).forEach(k => { if (parsed[k] !== undefined) state[k] = parsed[k]; });
+      hadSavedSchedule = Array.isArray(parsed.schedule) && parsed.schedule.length === 7;
     } catch (e) {
       console.error("讀取存檔失敗", e);
     }
   }
   if (!Array.isArray(state.schedule) || state.schedule.length !== 7) {
     generateSchedule(false);
+  } else if (hadSavedSchedule) {
+    // 舊存檔還沒有 knownCoreIds 時，2026-12-24 新增的兩道視為新菜色
+    const known = Array.isArray(state.knownCoreIds) && state.knownCoreIds.length
+      ? new Set(state.knownCoreIds)
+      : new Set(CORE_RECIPES.map(r => r.id).filter(id => id !== "bento_06" && id !== "bento_07"));
+    const newRecipes = CORE_RECIPES.filter(r => !known.has(r.id));
+    if (newRecipes.length) {
+      NEW_CORE_IDS = new Set(newRecipes.map(r => r.id));
+      const inserted = insertNewCoreRecipes(newRecipes);
+      if (inserted.length) {
+        state.checkedItems = {};
+        state.qtyAdjust = {};
+        newRecipeToast = "✨ 新菜色已自動排進本週：" + inserted.map(r => r.name).join("、");
+      }
+    }
   }
+  state.knownCoreIds = CORE_RECIPES.map(r => r.id);
+  saveState();
   document.getElementById("mealModeSelect").value = state.mealMode;
   document.getElementById("cookwareSelect").value = state.cookware;
   document.getElementById("stapleSelect").value = state.staple;
@@ -544,7 +599,7 @@ function renderRecipeList() {
     <div class="meal-slot">
       <div class="slot-top">
         <span class="meal-name" style="margin:0;">${esc(r.name)}</span>
-        <span class="badge ${extraIds.has(r.id) ? "badge-amber" : "badge-green"}">${extraIds.has(r.id) ? "新增" : "內建"}</span>
+        <span class="badge ${extraIds.has(r.id) || NEW_CORE_IDS.has(r.id) ? "badge-amber" : "badge-green"}">${NEW_CORE_IDS.has(r.id) ? "新菜色" : extraIds.has(r.id) ? "新增" : "內建"}</span>
         ${extraIds.has(r.id) ? `<button class="btn btn-outline" style="color:var(--danger);" data-id="${esc(r.id)}" onclick="deleteRecipe(this.dataset.id)">刪除</button>` : ""}
       </div>
       <div class="brick-tags">
@@ -831,6 +886,7 @@ async function init() {
   }
   loadState();
   renderAll();
+  if (newRecipeToast) showToast(newRecipeToast);
 }
 
 init();
