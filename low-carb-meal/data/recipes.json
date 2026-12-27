@@ -313,6 +313,176 @@
       "reheatNote": "雞腿排依包裝說明加熱，搭配綠花椰菜磚與熟凍地瓜裝盒，微波 3 分鐘，醬汁酌量淋上。"
     },
     {
+      "id": "bento_08",
+      "name": "蒜香白蝦櫛瓜菇菇便當",
+      "mealType": [
+        "lunch_bento",
+        "dinner"
+      ],
+      "cookware": "平底鍋",
+      "brickSpec": {
+        "size": "250ml大格",
+        "count": 1
+      },
+      "extraBricks": [
+        "[中格] 青花菜磚 ×1"
+      ],
+      "ingredients": [
+        {
+          "item": "冷凍去頭白蝦",
+          "amount": 120,
+          "unit": "g",
+          "category": "肉蛋魚豆",
+          "alt": "蝦仁"
+        },
+        {
+          "item": "櫛瓜",
+          "amount": 100,
+          "unit": "g",
+          "category": "蔬菜",
+          "alt": "小黃瓜"
+        },
+        {
+          "item": "綜合菇（好菇道/秀珍菇）",
+          "amount": 80,
+          "unit": "g",
+          "category": "菇類與常備",
+          "alt": "鴻喜菇"
+        },
+        {
+          "item": "蒜頭與橄欖油",
+          "amount": 10,
+          "unit": "g",
+          "category": "菇類與常備",
+          "alt": "奶油"
+        }
+      ],
+      "prepNote": "白蝦退冰擦乾，蒜片橄欖油下鍋，蝦仁煎至變色先起鍋；櫛瓜與菇菇同鍋炒軟，鹽、黑胡椒調味，蝦回鍋拌勻。放涼分裝冷凍。好市多冷凍白蝦、櫛瓜、綜合菇直接用。",
+      "reheatNote": "微波 2～3 分鐘，蝦仁避免加熱過久變硬；可配綜合生菜增加份量。"
+    },
+    {
+      "id": "bento_09",
+      "name": "豬里肌燒肉片＋菠菜青花菜便當",
+      "mealType": [
+        "lunch_bento",
+        "dinner"
+      ],
+      "cookware": "平底鍋",
+      "brickSpec": {
+        "size": "250ml大格",
+        "count": 1
+      },
+      "extraBricks": [
+        "[中格] 菠菜青花菜磚 ×1"
+      ],
+      "ingredients": [
+        {
+          "item": "台灣豬里肌燒肉片",
+          "amount": 130,
+          "unit": "g",
+          "category": "肉蛋魚豆",
+          "alt": "梅花肉片"
+        },
+        {
+          "item": "有機菠菜",
+          "amount": 80,
+          "unit": "g",
+          "category": "蔬菜",
+          "alt": "萵苣生菜"
+        },
+        {
+          "item": "截切青花菜",
+          "amount": 100,
+          "unit": "g",
+          "category": "蔬菜",
+          "alt": "冷凍青花菜"
+        }
+      ],
+      "prepNote": "里肌燒肉片乾煎至微焦（市售燒肉片醬汁偏甜，煎好後用廚房紙巾吸掉多餘醬汁）；菠菜與青花菜燙熟擠乾，鹽與香油拌勻。分裝冷凍。",
+      "reheatNote": "微波 3 分鐘；肉片醬汁已減量，不另加醬。"
+    },
+    {
+      "id": "bento_10",
+      "name": "印度咖哩雞＋青花菜便當",
+      "mealType": [
+        "lunch_bento",
+        "dinner"
+      ],
+      "cookware": "電鍋",
+      "brickSpec": {
+        "size": "250ml大格",
+        "count": 1
+      },
+      "extraBricks": [
+        "[中格] 青花菜磚 ×1"
+      ],
+      "ingredients": [
+        {
+          "item": "冷凍印度咖哩雞",
+          "amount": 150,
+          "unit": "g",
+          "category": "肉蛋魚豆",
+          "alt": "雞腿排加熱包"
+        },
+        {
+          "item": "冷凍青花菜",
+          "amount": 120,
+          "unit": "g",
+          "category": "蔬菜",
+          "alt": "截切青花菜"
+        },
+        {
+          "item": "綜合菇",
+          "amount": 60,
+          "unit": "g",
+          "category": "菇類與常備",
+          "alt": "秀珍菇"
+        }
+      ],
+      "prepNote": "咖哩雞依包裝加熱，醬汁只取一半拌入（咖哩醬含澱粉與糖，減量使用）；青花菜與菇菇燙熟墊底，咖哩雞放上層。分裝冷凍。",
+      "reheatNote": "微波 3～4 分鐘至中心熱透；不另配飯，青花菜就是主食替代。"
+    },
+    {
+      "id": "bento_11",
+      "name": "排骨四神湯＋燙青花菜便當",
+      "mealType": [
+        "lunch_bento"
+      ],
+      "cookware": "電鍋",
+      "brickSpec": {
+        "size": "250ml大格",
+        "count": 1
+      },
+      "extraBricks": [
+        "[中格] 青花菜菠菜磚 ×1"
+      ],
+      "ingredients": [
+        {
+          "item": "排骨四神湯（好市多）",
+          "amount": 1,
+          "unit": "份",
+          "category": "肉蛋魚豆",
+          "alt": "雙月蛤蜊燉雞腿湯"
+        },
+        {
+          "item": "截切青花菜",
+          "amount": 100,
+          "unit": "g",
+          "category": "蔬菜",
+          "alt": "冷凍青花菜"
+        },
+        {
+          "item": "有機菠菜",
+          "amount": 60,
+          "unit": "g",
+          "category": "蔬菜",
+          "alt": "萵苣生菜"
+        }
+      ],
+      "prepNote": "四神湯分裝成磚冷凍（薏仁蓮子是澱粉，湯料吃一半即可）；青花菜菠菜燙熟擠乾另做一磚。冷天午餐喝熱湯最舒服。",
+      "reheatNote": "湯磚微波 4～5 分鐘至滾燙，蔬菜磚 2 分鐘，合併食用。"
+    },
+    {
       "id": "dinner_01",
       "name": "培根高麗菜快炒櫛瓜＋味噌豆腐湯",
       "mealType": [
