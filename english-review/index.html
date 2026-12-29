@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英文小船長複習室｜Here We Go 3</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#e8f6ff,#fffdf7);color:#234}
+header{text-align:center;padding:28px 16px 6px}h1{margin:0;font-size:28px}.sub{color:#678;margin-top:6px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+button{font:inherit;border:2px solid #bcd;border-radius:999px;background:#fff;padding:8px 16px;cursor:pointer}
+button.on{background:#ff8fb2;color:#fff;border-color:#ff8fb2;font-weight:700}
+.card{background:#fff;border:2px solid #d7ecfa;border-radius:20px;padding:22px;text-align:center;box-shadow:0 4px 14px rgba(60,120,180,.1)}
+.big{font-size:64px}.word{font-size:34px;font-weight:800;margin:6px}.mean{font-size:20px;color:#567}
+.q{font-size:20px;font-weight:700;margin-bottom:14px}.opts{display:grid;gap:10px}
+.opts button{border-radius:14px;padding:14px;font-size:18px;text-align:left}
+.opts button.right{background:#d9f7d9;border-color:#5b5}.opts button.wrong{background:#ffe0e0;border-color:#e88}
+.score{text-align:center;font-size:18px;margin:12px}.stars{font-size:22px;text-align:center}
+.unit{color:#89a;font-size:14px;margin-bottom:8px}
+</style></head><body>
+<header><div style="font-size:44px">🚢</div><h1>英文小船長複習室</h1><div class="sub">翰林 Here We Go 3（四上）・Unit 1–4</div><div class="stars" id="stars"></div></header>
+<main>
+<div class="tabs">
+<button id="t-cards" class="on" onclick="show('cards')">🃏 單字卡</button>
+<button id="t-quiz" onclick="show('quiz')">✏️ 小測驗</button>
+<button id="t-sent" onclick="show('sent')">💬 句型練習</button>
+</div>
+<div id="cards"><div class="tabs" id="unitTabs"></div><div class="card" id="flash"></div>
+<div class="tabs"><button onclick="move(-1)">⬅ 上一張</button><button onclick="speak(cur().w)">🔊 聽發音</button><button onclick="move(1)">下一張 ➡</button></div></div>
+<div id="quiz" style="display:none"><div class="score" id="score"></div><div class="card" id="qbox"></div>
+<div class="tabs"><button onclick="newQuiz()">🔄 重新出題</button></div></div>
+<div id="sent" style="display:none"><div class="card" id="sbox"></div>
+<div class="tabs"><button onclick="nextSent()">下一句 ➡</button></div></div>
+</main>
+<script>
+const UNITS={
+"Unit 1 天氣":[["sunny","晴朗的","☀️"],["rainy","下雨的","🌧️"],["cloudy","陰天的","☁️"],["windy","颳風的","🌬️"],["hot","炎熱的","🥵"],["warm","溫暖的","🌤️"],["cool","涼爽的","🍃"],["cold","寒冷的","🥶"]],
+"Unit 2 感覺":[["angry","生氣的","😠"],["happy","快樂的","😊"],["sad","傷心的","😢"],["tired","疲累的","😴"],["hungry","肚子餓的","🍽️"],["thirsty","口渴的","🥤"],["full","飽的","😋"]],
+"Unit 3 食物":[["apples","蘋果","🍎"],["bananas","香蕉","🍌"],["oranges","柳橙","🍊"],["watermelons","西瓜","🍉"],["hamburgers","漢堡","🍔"],["hot dogs","熱狗","🌭"],["sandwiches","三明治","🥪"]],
+"Unit 4 飲料點心":[["juice","果汁","🧃"],["milk","牛奶","🥛"],["tea","茶","🍵"],["water","水","💧"],["cake","蛋糕","🍰"],["ice cream","冰淇淋","🍦"],["pizza","披薩","🍕"],["rice","米飯","🍚"]]};
+let unit=Object.keys(UNITS)[0],idx=0,flip=false;
+const cur=()=>{const a=UNITS[unit][idx];return{w:a[0],m:a[1],e:a[2]}};
+function speak(t){const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
+function drawTabs(){unitTabs.innerHTML=Object.keys(UNITS).map(u=>`<button class="${u==unit?'on':''}" onclick="unit='${u}';idx=0;flip=false;drawTabs();drawFlash()">${u}</button>`).join("")}
+function drawFlash(){const c=cur();flash.innerHTML=`<div class="unit">${unit}・${idx+1}/${UNITS[unit].length}（點卡片翻面）</div><div class="big">${c.e}</div>`+(flip?`<div class="word">${c.w}</div><div class="mean">${c.m}</div>`:`<div class="word">?</div><div class="mean">${c.m}</div>`);flash.onclick=()=>{flip=!flip;drawFlash();if(flip)speak(c.w)}}
+function move(d){idx=(idx+d+UNITS[unit].length)%UNITS[unit].length;flip=false;drawFlash()}
+const QS=[
+["How's the weather? ☀️",["It's sunny.","Yes, I am.","I'm ten."],0],
+["Are you hungry?",["It's hot.","Yes, I am.","They're apples."],1],
+["Is she sad? No, she _____.",["isn't","aren't","don't"],0],
+["It's _____ today. 我們穿外套吧！🥶",["hot","cold","warm"],1],
+["What are these? 🍌🍌",["It's a banana.","They're bananas.","Yes, I do."],1],
+["Do you like oranges?",["Yes, I do.","Yes, I am.","It's sunny."],0],
+["Do you want some _____? 🍕",["pizza","happy","rainy"],0],
+["What are _____?（遠處）",["these","those","this"],1],
+["I want some _____. 我想喝水 💧",["cake","rice","water"],2],
+["Are you tired? 😴",["No, I'm not.","They're oranges.","It's cold."],0],
+["Is he angry? Yes, he _____.",["is","are","do"],0],
+["It's _____ and hot. ☀️",["sunny","cloudy","cool"],0],
+["thirsty 是什麼意思？",["口渴的","飽的","生氣的"],0],
+["sandwiches 是什麼意思？",["漢堡","三明治","熱狗"],1]];
+let qi=0,pts=0,order=[];
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort().map(x=>x[1])}
+function newQuiz(){order=shuffle(QS.slice());qi=0;pts=0;drawQ()}
+function drawQ(){score.textContent=`第 ${Math.min(qi+1,order.length)}/${order.length} 題・得分 ${pts}`;
+ if(qi>=order.length){const stars=pts>=120?"⭐⭐⭐":pts>=80?"⭐⭐":"⭐";localStorage.setItem("eng-stars",stars);drawStars();
+  qbox.innerHTML=`<div class="big">🎉</div><div class="q">測驗完成！得分 ${pts} / ${order.length*10}</div><div class="stars">${stars}</div>`;return}
+ const q=order[qi];qbox.innerHTML=`<div class="q">${q[0]}</div><div class="opts">`+q[1].map((o,i)=>`<button onclick="ans(this,${i},${q[2]})">${"ABC"[i]}. ${o}</button>`).join("")+"</div>"}
+function ans(btn,i,right){[...btn.parentNode.children].forEach(b=>b.disabled=true);
+ if(i==right){btn.classList.add("right");pts+=10;speak("Great job!")}else{btn.classList.add("wrong");btn.parentNode.children[right].classList.add("right")}
+ setTimeout(()=>{qi++;drawQ()},1100)}
+const SENT=[["How's the weather?","天氣如何？","It's sunny."],["Are you thirsty?","你口渴嗎？","Yes, I am. / No, I'm not."],["Is she tired?","她累嗎？","Yes, she is. / No, she isn't."],["What are these?","這些是什麼？","They're apples."],["Do you like bananas?","你喜歡香蕉嗎？","Yes, I do. / No, I don't."],["Do you want some pizza?","你想要一些披薩嗎？","Yes, please. / No, thank you."]];
+let si=0;function drawSent(){const s=SENT[si];sbox.innerHTML=`<div class="unit">句型 ${si+1}/${SENT.length}・先唸唸看，再點聽發音</div><div class="word" style="font-size:26px">${s[0]}</div><div class="mean">${s[1]}</div><p>回答：<b>${s[2]}</b></p><button onclick="speak('${s[0]}')">🔊 聽問句</button>`}
+function nextSent(){si=(si+1)%SENT.length;drawSent()}
+function show(id){["cards","quiz","sent"].forEach(x=>{document.getElementById(x).style.display=x==id?"":"none";document.getElementById("t-"+x).classList.toggle("on",x==id)})}
+function drawStars(){const s=localStorage.getItem("eng-stars");stars.textContent=s?"上次測驗成績 "+s:""}
+drawTabs();drawFlash();newQuiz();drawSent();drawStars();
+</script></body></html>
