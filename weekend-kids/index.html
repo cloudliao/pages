@@ -49,6 +49,21 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.88rem}
 .empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
 @media(max-width:480px){h1{font-size:1.45rem}.card{padding:14px}}
 </style>
+
+<style id="like-css">
+.like-panel{max-width:820px;margin:26px auto;padding:16px 18px;background:#fff8ec;border:2px solid #f0d9ae;border-radius:18px;color:#4a3421;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.like-panel h2{margin:0 0 8px;font-size:19px}.like-panel p{margin:6px 0;color:#6b4f30;line-height:1.6;font-size:14px}
+.like-panel ul{margin:8px 0;padding-left:20px;line-height:1.7;font-size:14.5px}
+.like-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.like-btns a,.like-btns button{border:2px solid #e8a33d;background:#e8a33d;color:#fff;border-radius:99px;padding:8px 16px;font-size:14.5px;cursor:pointer;text-decoration:none;font-family:inherit}
+.like-btns button{background:#fff;color:#7a4b16}
+.tagchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.tagchip{border:1.5px solid #e8c98f;background:#fffdf7;color:#7a4b16;border-radius:99px;padding:2px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.tagchip.on{background:#e8a33d;color:#fff;border-color:#e8a33d}
+.heart-btn{border:2px solid #f0d9ae;background:#fff;border-radius:99px;padding:5px 13px;font-size:14px;cursor:pointer;color:#7a4b16;font-family:inherit;margin-top:10px}
+.heart-btn.on{background:#ffe3ec;border-color:#e86a92;color:#c2185b}
+#tag-banner{display:none;max-width:820px;margin:10px auto;padding:8px 14px;background:#fdf0d5;border-radius:12px;color:#7a4b16;font-size:14px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -221,5 +236,91 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.88rem}
   paintWant();apply();
 })();
 </script>
-</body>
+
+<section class="like-panel" id="like-panel">
+<h2 id="like-title">❤️ 我喜歡的活動（0）</h2>
+<p>點活動卡的「🤍 想去」標記喜歡的，再按「傳給布丁」，下週親子情報會依你喜歡的標籤加權篩選。標籤也可以點了篩選。</p>
+<ul id="like-list"><li>還沒有標記，點卡片上的 ❤️ 就會出現在這裡。</li></ul>
+<div class="like-btns"><a id="like-mail" href="#">📩 傳給布丁</a><button id="like-copy" type="button">📋 複製清單</button></div>
+</section>
+<script>
+(function(){
+  var KEY='weekend-kids-likes-v1', SUBJECT='親子走走喜好', HEADING='❤️ 我喜歡的活動';
+  var likes={}; try{likes=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){likes={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(likes))}catch(e){}}
+  function listText(){
+    var items=Object.keys(likes).map(function(t){return '- '+t+(likes[t]&&likes[t].length?'（'+likes[t].join('、')+'）':'')});
+    var tagCount={}; Object.keys(likes).forEach(function(t){(likes[t]||[]).forEach(function(g){tagCount[g]=(tagCount[g]||0)+1})});
+    var tags=Object.keys(tagCount).sort(function(a,b){return tagCount[b]-tagCount[a]}).map(function(g){return g+'×'+tagCount[g]});
+    return HEADING+'\n'+(items.length?items.join('\n'):'（尚未標記）')+(tags.length?'\n\n標籤統計：'+tags.join('、'):'');
+  }
+  window.__likeRender=function(){
+    var titles=Object.keys(likes);
+    document.getElementById('like-title').textContent=HEADING+'（'+titles.length+'）';
+    document.getElementById('like-list').innerHTML=titles.length?titles.map(function(t){
+      return '<li>'+t.replace(/</g,'&lt;')+(likes[t]&&likes[t].length?' <small>（'+likes[t].join('、')+'）</small>':'')+'</li>'}).join('')
+      :'<li>還沒有標記，點卡片上的 ❤️ 就會出現在這裡。</li>';
+    document.getElementById('like-mail').href='mailto:pudding-liao@muse.ai?subject='+encodeURIComponent(SUBJECT)+'&body='+encodeURIComponent(listText());
+  };
+  document.getElementById('like-copy').addEventListener('click',function(){
+    var txt=listText();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('已複製，貼給布丁就好！')},function(){prompt('複製這份清單給布丁：',txt)})}
+    else prompt('複製這份清單給布丁：',txt);
+  });
+  window.__likeToggle=function(title,tags){
+    if(likes[title])delete likes[title];else likes[title]=tags||[];
+    save();window.__likeRender();return !!likes[title];
+  };
+  window.__likeHas=function(title){return !!likes[title]};
+  window.__likeRender();
+})();
+
+(function(){
+  var TAGS={"circus-child": ["藝文", "室內", "音樂劇"], "astronomy": ["科普", "博物館", "室內", "免費"], "wugu-library": ["近家", "免費", "室內", "手作"], "luzhou-sanmin": ["近家", "免費", "運動", "室內"], "guandu": ["戶外", "科普", "自然"], "sanchong-anshin": ["近家", "藝文", "室內"], "christmasland": ["戶外", "免費", "節慶"], "choir-musical": ["藝文", "音樂", "室內"], "npm-newyear": ["博物館", "免費", "室內", "藝文"], "gaudi-exhibition": ["藝文", "博物館", "室內", "設計"]};
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  // sync with existing want state
+  var want={}; try{want=JSON.parse(localStorage.getItem('weekend-kids-want-v1')||'{}')}catch(e){}
+  cards.forEach(function(c){
+    var title=(c.querySelector('h3')||{}).textContent||c.dataset.id;
+    title=title.trim();
+    var tags=TAGS[c.dataset.id]||[];
+    if(want[c.dataset.id]&&!window.__likeHas(title))window.__likeToggle(title,tags);
+    var chips=document.createElement('div');chips.className='tagchips';
+    tags.forEach(function(g){
+      var b=document.createElement('button');b.type='button';b.className='tagchip';b.textContent=g;b.dataset.tag=g;
+      b.addEventListener('click',function(){filterTag(g,b)});
+      chips.appendChild(b);
+    });
+    var badges=c.querySelector('.badges');
+    if(badges&&badges.nextSibling)c.insertBefore(chips,badges.nextSibling);else c.appendChild(chips);
+    var wantBtn=c.querySelector('.want');
+    if(wantBtn)wantBtn.addEventListener('click',function(){
+      // existing handler toggles want storage; mirror into likes
+      setTimeout(function(){
+        var w={};try{w=JSON.parse(localStorage.getItem('weekend-kids-want-v1')||'{}')}catch(e){}
+        var on=!!w[c.dataset.id];
+        if(on!==window.__likeHas(title))window.__likeToggle(title,tags);
+      },0);
+    });
+  });
+  var banner=document.createElement('div');banner.id='tag-banner';
+  var list=document.getElementById('list');list.parentNode.insertBefore(banner,list);
+  var activeTag=null;
+  function filterTag(g,btn){
+    if(activeTag===g){activeTag=null}else{activeTag=g}
+    document.querySelectorAll('.tagchip').forEach(function(x){x.classList.toggle('on',x.dataset.tag===activeTag)});
+    cards.forEach(function(c){
+      var tags=TAGS[c.dataset.id]||[];
+      c.style.display=(!activeTag||tags.indexOf(activeTag)>-1)?'':'none';
+    });
+    document.querySelectorAll('[data-day]').forEach(function(d){
+      var n=d.nextElementSibling,any=false;
+      while(n&&!n.hasAttribute('data-day')){if(n.classList&&n.classList.contains('card')&&n.style.display!=='none'&&!n.classList.contains('hidden'))any=true;n=n.nextElementSibling}
+      d.style.display=any?'':'none';
+    });
+    banner.style.display=activeTag?'block':'none';
+    banner.textContent=activeTag?('只看「'+activeTag+'」標籤，再點一次標籤取消篩選'):'';
+  }
+})();
+</script></body>
 </html>
