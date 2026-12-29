@@ -85,6 +85,16 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.88rem}
 <p class="count" id="count"></p>
 
 <main id="list">
+  <h2 class="day" data-day>⭐ 女兒想去（FB 看到）</h2>
+  <article class="card" data-id="energy-jungle" data-tags="indoor">
+    <div class="badges"><span class="badge">室內</span><span class="badge sci">運動</span><span class="badge good">近家</span></div>
+    <h3>🌴 能量叢林 Energy Jungle 五股館・體驗一堂</h3>
+    <p class="meta">6–12 歲國小體適能課 · 一堂約 50 分鐘 · 體驗課約 400 元（舊資料，預約時確認）· 需先預約</p>
+    <p class="addr">📍 新北市五股區新五路三段9號1樓</p>
+    <p class="weather">🏠 室內場館，下雨天也能去放電。</p>
+    <div class="more"><p>女兒在 FB 看到想去玩一堂。兒童體能館，國立體大教練團隊，課程含體能關卡、高空溜索和攀岩，五力發展（肌力、肌耐力、專注力、學習力、心肺耐力）。10 歲屬國小階段班。先預約體驗一堂，喜歡再考慮買堂數。預約走官方 LINE，費用與時段以館方回覆為準。</p></div>
+    <div class="actions"><a class="btn map" href="https://www.google.com/maps/search/?api=1&query=%E8%83%BD%E9%87%8F%E5%8F%A2%E6%9E%97%20%E6%96%B0%E5%8C%97%E5%B8%82%E4%BA%94%E8%82%A1%E5%8D%80%E6%96%B0%E4%BA%94%E8%B7%AF%E4%B8%89%E6%AE%B59%E8%99%9F" target="_blank" rel="noopener">🗺 地圖導航</a><a class="btn" href="https://lin.ee/SIVqy0S" target="_blank" rel="noopener">LINE 預約體驗</a><button class="btn toggle">看詳情 ▾</button><button class="btn want">🤍 想去</button></div>
+  </article>
   <h2 class="day" data-day>12/26（六）雨天室內日</h2>
   <article class="card" data-id="circus-child" data-tags="indoor art">
     <div class="badges"><span class="badge">室內</span><span class="badge sci">🎭 藝文</span><span class="badge good">✓ 天氣適合</span></div>
@@ -276,7 +286,7 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.88rem}
 })();
 
 (function(){
-  var TAGS={"circus-child": ["藝文", "室內", "音樂劇"], "astronomy": ["科普", "博物館", "室內", "免費"], "wugu-library": ["近家", "免費", "室內", "手作"], "luzhou-sanmin": ["近家", "免費", "運動", "室內"], "guandu": ["戶外", "科普", "自然"], "sanchong-anshin": ["近家", "藝文", "室內"], "christmasland": ["戶外", "免費", "節慶"], "choir-musical": ["藝文", "音樂", "室內"], "npm-newyear": ["博物館", "免費", "室內", "藝文"], "gaudi-exhibition": ["藝文", "博物館", "室內", "設計"]};
+  var TAGS={"circus-child": ["藝文", "室內", "音樂劇"], "astronomy": ["科普", "博物館", "室內", "免費"], "wugu-library": ["近家", "免費", "室內", "手作"], "luzhou-sanmin": ["近家", "免費", "運動", "室內"], "guandu": ["戶外", "科普", "自然"], "sanchong-anshin": ["近家", "藝文", "室內"], "christmasland": ["戶外", "免費", "節慶"], "choir-musical": ["藝文", "音樂", "室內"], "npm-newyear": ["博物館", "免費", "室內", "藝文"], "gaudi-exhibition": ["藝文", "博物館", "室內", "設計"], "energy-jungle": ["運動", "室內", "近家", "放電"]};
   var cards=[].slice.call(document.querySelectorAll('.card'));
   // sync with existing want state
   var want={}; try{want=JSON.parse(localStorage.getItem('weekend-kids-want-v1')||'{}')}catch(e){}
