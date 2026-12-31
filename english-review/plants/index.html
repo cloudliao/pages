@@ -31,7 +31,7 @@ button{font:inherit;border:2px solid #9ccc9c;border-radius:999px;background:#fff
 a{color:#2e7d32}
 </style></head><body>
 <header><div style="font-size:44px">🌻🃏</div><h1>植物卡收集冊</h1>
-<div class="sub">翰林 Here We Go 3（四上）・慢慢拼，集滿 30 張植物卡</div></header>
+<div class="sub">翰林 Here We Go 3（四上）・慢慢拼，集滿 35 張植物卡</div></header>
 <main>
 <div class="card">
  <div style="text-align:center;font-weight:800" id="progress"></div>
@@ -85,7 +85,13 @@ const DATA={
  cake:["蛋糕",["cake"],"Cherry Bomb","櫻桃炸彈","🍒","cherry 是櫻桃，bomb 是炸彈"],
  "ice cream":["冰淇淋",["ice","cream"],"Ice-shroom","寒冰菇","🍄","ice 是冰，shroom 是蘑菇"],
  pizza:["披薩",["piz","za"],"Squash","窩瓜","🎃","squash 是壓扁，它會跳起來壓殭屍"],
- rice:["飯",["rice"],"Spikeweed","地刺","🌱","spike 是尖刺，weed 是草"]
+ rice:["飯",["rice"],"Spikeweed","地刺","🌱","spike 是尖刺，weed 是草"],
+ // ⭐ 額外卡（課本外，她點名的冰凍生菜也在這裡）
+ lettuce:["萵苣（生菜）⭐",["let","tuce"],"Iceberg Lettuce","冰凍生菜","🥬","iceberg 是冰山，lettuce 是萵苣，冰山萵苣！"],
+ coconut:["椰子 ⭐",["co","co","nut"],"Coconut Cannon","椰子加農炮","🥥","cannon 是大炮"],
+ bean:["豆子 ⭐",["bean"],"Sun Bean","陽光豆","🫘","sun + bean，太陽豆子"],
+ dragon:["龍 ⭐",["dra","gon"],"Snapdragon","火龍草","🐲","snap 是咬，dragon 是龍，會咬人的龍花"],
+ mushroom:["蘑菇 ⭐",["mush","room"],"Puff-shroom","小噴菇","🍄","mushroom 就是蘑菇，shroom 是它的簡稱"]
 };
 const WORDS=Object.keys(DATA);
 let collected=new Set(JSON.parse(localStorage.getItem("plant-cards")||"[]"));
@@ -142,7 +148,7 @@ function check(){
  }
 }
 function finish(){
- $("prompt").textContent="🏆 30 張植物卡全部集滿了！";
+ $("prompt").textContent="🏆 35 張植物卡全部集滿了！";
  $("chunks").innerHTML="";$("msg").textContent="花園滿了！想再練哪個單字，點下面的卡片就可以。";
 }
 function render(){
