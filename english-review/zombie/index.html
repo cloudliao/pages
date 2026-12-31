@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>殭屍拼字大戰｜Here We Go 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#dff3d8,#fffdf7);color:#234}
+header{text-align:center;padding:22px 16px 4px}h1{margin:0;font-size:30px;color:#1b5e20}.sub{color:#567;margin-top:6px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 48px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+button{font:inherit;border:2px solid #9ccc9c;border-radius:999px;background:#fff;padding:9px 16px;cursor:pointer}
+button.on{background:#2e7d32;color:#fff;border-color:#2e7d32;font-weight:700}
+.card{background:#fff;border:2px solid #c8e6c9;border-radius:20px;padding:18px;box-shadow:0 4px 14px rgba(46,125,50,.12)}
+.lane{position:relative;height:170px;border-radius:16px;background:repeating-linear-gradient(90deg,#e8f5dc 0 64px,#d9efc8 64px 128px);overflow:hidden;margin-bottom:14px}
+.plant{position:absolute;left:14px;bottom:16px;font-size:64px;line-height:1}
+.zombie{position:absolute;bottom:16px;font-size:72px;line-height:1;transition:left .5s ease}
+.zombie.hit{animation:shake .4s}.zombie.dead{transform:rotate(80deg) translateY(18px);opacity:.55;transition:all .6s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.pea{position:absolute;bottom:86px;width:20px;height:20px;border-radius:50%;background:#7cb342;border:2px solid #33691e;transition:left .45s linear}
+.prompt{text-align:center;font-size:26px;font-weight:800;margin:6px 0}
+.hp{text-align:center;color:#c62828;font-size:20px;letter-spacing:3px;min-height:26px}
+.chunks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.chunks input{font:inherit;font-size:30px;font-weight:800;text-align:center;letter-spacing:4px;padding:10px 6px;border:3px solid #81c784;border-radius:14px;background:#fff;text-transform:lowercase}
+.chunks input.ok{background:#dcedc8;border-color:#2e7d32;color:#1b5e20}
+.chunks input.bad{border-color:#e57373;background:#ffebee;animation:shake .35s}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.big{background:#ef6c00;color:#fff;border-color:#ef6c00;font-weight:800;font-size:19px;padding:12px 30px}
+.msg{text-align:center;font-size:19px;font-weight:700;min-height:28px;margin:10px 0;color:#2e7d32}
+.score{text-align:center;font-size:18px;margin:10px 0}
+.note{text-align:center;color:#789;font-size:14px;margin-top:14px}
+a{color:#2e7d32}
+</style></head><body>
+<header><div style="font-size:44px">🌱🧟</div><h1>殭屍拼字大戰</h1>
+<div class="sub">翰林 Here We Go 3（四上）・切塊拼對，豌豆就射出去！</div></header>
+<main>
+<div class="levels" id="levels"></div>
+<div class="score" id="score"></div>
+<div class="card">
+  <div class="lane" id="lane"><div class="plant">🌱</div><div class="zombie" id="zombie">🧟</div></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="hp" id="hp"></div>
+  <div class="chunks" id="chunks"></div>
+  <div class="msg" id="msg"></div>
+  <div class="row">
+    <button onclick="speak()">🔊 聽發音</button>
+    <button class="big" id="fire" onclick="check()">發射豌豆！</button>
+    <button onclick="hint()">💡 提示</button>
+  </div>
+</div>
+<div class="note">殭屍會慢慢走過來，拼錯牠就多走一步；被牠走到植物旁邊也沒關係，看完答案再打一次就好。<br>
+成績只存在這台裝置上。<a href="../">← 回英文小船長複習室</a></div>
+</main>
+<script>
+const WORDS={
+ sunny:["晴朗的",["sun","ny"]],rainy:["下雨的",["rain","y"]],cloudy:["多雲的",["cloud","y"]],windy:["有風的",["wind","y"]],
+ hot:["熱的",["hot"]],warm:["溫暖的",["warm"]],cool:["涼爽的",["cool"]],cold:["冷的",["cold"]],
+ angry:["生氣的",["an","gry"]],happy:["快樂的",["hap","py"]],sad:["難過的",["sad"]],tired:["累的",["tire","d"]],
+ hungry:["肚子餓的",["hun","gry"]],thirsty:["口渴的",["thir","sty"]],full:["吃飽的",["full"]],
+ apples:["蘋果（複數）",["ap","ples"]],bananas:["香蕉（複數）",["ba","na","nas"]],oranges:["柳橙（複數）",["or","an","ges"]],
+ watermelons:["西瓜（複數）",["wa","ter","mel","ons"]],hamburgers:["漢堡（複數）",["ham","bur","gers"]],
+ "hot dogs":["熱狗（複數）",["hot","dogs"]],sandwiches:["三明治（複數）",["sand","wich","es"]],
+ juice:["果汁",["jui","ce"]],milk:["牛奶",["milk"]],tea:["茶",["tea"]],water:["水",["wa","ter"]],
+ cake:["蛋糕",["cake"]], "ice cream":["冰淇淋",["ice","cream"]],pizza:["披薩",["piz","za"]],rice:["飯",["rice"]]
+};
+const LEVELS=[
+ {id:"trial",name:"🌱 試玩關（6隻）",words:["sunny","hungry","apples","pizza","juice","watermelons"]},
+ {id:"u12",name:"☀️ Unit 1–2 天氣感覺",words:["sunny","rainy","cloudy","windy","hot","warm","cool","cold","angry","happy","sad","tired","hungry","thirsty","full"]},
+ {id:"u34",name:"🍕 Unit 3–4 食物",words:["apples","bananas","oranges","watermelons","hamburgers","hot dogs","sandwiches","juice","milk","tea","water","cake","ice cream","pizza","rice"]},
+ {id:"all",name:"👑 魔王挑戰（隨機10隻）",words:null}
+];
+let level=LEVELS[0],queue=[],idx=0,defeated=0,chunkIdx=0,wrong=0,zpos=82,timer=null,busy=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function cur(){return queue[idx]}
+function speak(){const u=new SpeechSynthesisUtterance(cur());u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function start(lv){
+ level=lv;queue=lv.words?[...lv.words]:shuffle(Object.keys(WORDS)).slice(0,10);
+ idx=0;defeated=0;
+ document.querySelectorAll("#levels button").forEach(b=>b.classList.toggle("on",b.dataset.id===lv.id));
+ nextZombie();
+}
+function nextZombie(){
+ clearInterval(timer);busy=false;chunkIdx=0;wrong=0;zpos=82;
+ if(idx>=queue.length){finish();return}
+ const [zh,chunks]=WORDS[cur()];
+ $("prompt").textContent="殭屍想要：「"+zh+"」";
+ $("msg").textContent="";
+ const z=$("zombie");z.className="zombie";z.textContent=(cur()==="watermelons"&&level.id==="trial")?"🧟‍♂️":"🧟";z.style.left=zpos+"%";
+ renderChunks();updateScore();
+ timer=setInterval(()=>{if(!busy){zpos-=0.55;$("zombie").style.left=zpos+"%";if(zpos<=16)reached()}},1000);
+ setTimeout(()=>{const i=document.querySelector(".chunks input:not([disabled])");if(i)i.focus()},60);
+}
+function renderChunks(){
+ const chunks=WORDS[cur()][1];
+ $("hp").textContent="♥".repeat(chunks.length-chunkIdx);
+ $("chunks").innerHTML=chunks.map((c,i)=>
+  `<input data-i="${i}" maxlength="${c.length}" size="${Math.max(c.length,2)}" autocomplete="off" autocapitalize="none"
+    placeholder="${"_".repeat(c.length)}" ${i<chunkIdx?"disabled class=ok value="+c:""} ${i>chunkIdx?"disabled":""}>`).join("");
+ document.querySelectorAll(".chunks input").forEach(inp=>{
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+ });
+}
+function updateScore(){
+ const best=localStorage.getItem("zombie-best-"+level.id);
+ $("score").textContent=`第 ${Math.min(idx+1,queue.length)} / ${queue.length} 隻・已打倒 ${defeated} 隻`+(best?`・最佳紀錄 ${best} 隻`:"");
+}
+function shoot(cb){
+ const pea=document.createElement("div");pea.className="pea";pea.style.left="90px";$("lane").appendChild(pea);
+ requestAnimationFrame(()=>{pea.style.left="calc("+zpos+"% - 6px)"});
+ setTimeout(()=>{pea.remove();const z=$("zombie");z.classList.remove("hit");void z.offsetWidth;z.classList.add("hit");cb&&cb()},480);
+}
+function check(){
+ if(busy||idx>=queue.length)return;
+ const inp=document.querySelector(`.chunks input[data-i="${chunkIdx}"]`);
+ if(!inp)return;
+ const ans=WORDS[cur()][1][chunkIdx],val=inp.value.trim().toLowerCase();
+ if(val===ans){
+  busy=true;inp.classList.add("ok");inp.disabled=true;
+  shoot(()=>{chunkIdx++;busy=false;
+   if(chunkIdx>=WORDS[cur()][1].length){defeated++;kill()}
+   else{renderChunks();$("msg").textContent="打中了！還剩 "+(WORDS[cur()][1].length-chunkIdx)+" 塊";
+     document.querySelector(`.chunks input[data-i="${chunkIdx}"]`).focus()}
+  });
+ }else{
+  wrong++;inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");
+  zpos=Math.max(16,zpos-7);$("zombie").style.left=zpos+"%";
+  $("msg").textContent=wrong>=2?`這一塊是 ${ans[0]} 開頭，${ans.length} 個字母，再試一次！`:"沒打中，殭屍走近了，再試一次！";
+  if(zpos<=16)reached();else inp.select();
+ }
+}
+function hint(){
+ const ans=WORDS[cur()][1][chunkIdx];
+ $("msg").textContent=`提示：這一塊 ${ans.length} 個字母，${ans[0]} 開頭。念念看：${WORDS[cur()][1].join("-")}`;
+ speak();
+}
+function kill(){
+ clearInterval(timer);$("hp").textContent="";
+ $("zombie").classList.add("dead");
+ $("msg").textContent="殭屍倒下了！"+cur()+" = "+WORDS[cur()][0]+" 🎉";speak();
+ updateScore();idx++;setTimeout(nextZombie,1600);
+}
+function reached(){
+ if(busy)return;busy=true;clearInterval(timer);
+ $("msg").textContent="殭屍走到植物旁邊了！答案是 "+WORDS[cur()][1].join("-")+"，看好再打一次。";
+ $("chunks").innerHTML=WORDS[cur()][1].map(c=>`<input disabled class="ok" size="${Math.max(c.length,2)}" value="${c}">`).join("");
+ speak();setTimeout(()=>{busy=false;nextZombie()},2800);
+}
+function finish(){
+ clearInterval(timer);
+ const prev=+localStorage.getItem("zombie-best-"+level.id)||0;
+ if(defeated>prev)localStorage.setItem("zombie-best-"+level.id,defeated);
+ const stars=defeated===queue.length?"⭐⭐⭐":defeated>=queue.length*0.7?"⭐⭐":"⭐";
+ $("prompt").textContent="這一關打完了！";$("hp").textContent="";
+ $("chunks").innerHTML="";$("zombie").classList.add("dead");
+ $("msg").innerHTML=`打倒 ${defeated} / ${queue.length} 隻 ${stars}<br><button onclick="start(level)">再打一次</button>`;
+ updateScore();
+}
+$("levels").innerHTML=LEVELS.map(l=>`<button data-id="${l.id}">${l.name}</button>`).join("");
+document.querySelectorAll("#levels button").forEach((b,i)=>b.onclick=()=>start(LEVELS[i]));
+start(LEVELS[0]);
+</script></body></html>
