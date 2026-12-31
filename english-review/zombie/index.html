@@ -31,6 +31,15 @@ a{color:#2e7d32}
 <div class="sub">翰林 Here We Go 3（四上）・切塊拼對，豌豆就射出去！</div></header>
 <main>
 <div class="levels" id="levels"></div>
+<div class="levels"><button onclick="toggleCustom()">✏️ 自訂單字</button></div>
+<div class="card" id="customPanel" style="display:none;margin-bottom:14px">
+<div style="font-weight:800;margin-bottom:8px">自己換單字：一行一個，格式「英文=中文」</div>
+<div style="color:#567;margin-bottom:8px">想切塊就用 - 分開，例如 piz-za=披薩；不切塊也可以，例如 pizza=披薩。</div>
+<textarea id="customText" rows="7" style="width:100%;font:inherit;font-size:18px;padding:10px;border:2px solid #a5d6a7;border-radius:12px" placeholder="piz-za=披薩&#10;sun-ny=晴朗的&#10;elephant=大象"></textarea>
+<div class="msg" id="customMsg"></div>
+<div class="row"><button class="big" onclick="saveCustom()">存好，開始打！</button>
+<button onclick="clearCustom()">清除自訂單字</button></div>
+</div>
 <div class="score" id="score"></div>
 <div class="levels" id="speeds"></div>
 <div class="card">
@@ -163,8 +172,57 @@ function finish(){
  $("msg").innerHTML=`打倒 ${defeated} / ${queue.length} 隻 ${stars}<br><button onclick="start(level)">再打一次</button>`;
  updateScore();
 }
-$("levels").innerHTML=LEVELS.map(l=>`<button data-id="${l.id}">${l.name}</button>`).join("");
-document.querySelectorAll("#levels button").forEach((b,i)=>b.onclick=()=>start(LEVELS[i]));
+
+// 自訂單字（存在這台裝置）
+function parseCustom(text){
+ const out={};
+ text.split(/\n/).forEach(line=>{
+  const m=line.trim().match(/^([A-Za-z][A-Za-z \-]*?)\s*[=＝:]\s*(.+)$/);
+  if(!m)return;
+  const chunks=m[1].trim().toLowerCase().split(/[- ]+/).map(x=>x.trim()).filter(Boolean);
+  const word=chunks.join("").replace(/\s+/g," ");
+  if(word)out[word]=[m[2].trim(),chunks.map(c=>c.replace(/\s+/g,""))];
+ });
+ return out;
+}
+function loadCustom(){
+ try{
+  const raw=localStorage.getItem("zombie-custom")||"";
+  const words=parseCustom(raw);
+  Object.assign(WORDS,words);
+  let lv=LEVELS.find(l=>l.id==="custom");
+  const list=Object.keys(words);
+  if(list.length){
+   if(!lv){lv={id:"custom",name:"✏️ 自訂關",words:list};LEVELS.push(lv)}else lv.words=list;
+  }else if(lv){LEVELS.splice(LEVELS.indexOf(lv),1)}
+  return lv;
+ }catch(e){return null}
+}
+function renderLevels(){
+ $("levels").innerHTML=LEVELS.map(l=>`<button data-id="${l.id}">${l.name}</button>`).join("");
+ document.querySelectorAll("#levels button").forEach((b,i)=>b.onclick=()=>start(LEVELS[i]));
+ document.querySelectorAll("#levels button").forEach(b=>b.classList.toggle("on",b.dataset.id===level.id));
+}
+function toggleCustom(){
+ const el=$("customPanel");
+ el.style.display=el.style.display==="none"?"block":"none";
+ if(el.style.display==="block")$("customText").value=localStorage.getItem("zombie-custom")||"";
+}
+function saveCustom(){
+ const text=$("customText").value;
+ const words=parseCustom(text);
+ if(!Object.keys(words).length){$("customMsg").textContent="還沒讀到單字，格式像這樣：piz-za=披薩";return}
+ localStorage.setItem("zombie-custom",text);
+ const lv=loadCustom();renderLevels();
+ $("customPanel").style.display="none";
+ start(lv);
+}
+function clearCustom(){
+ localStorage.removeItem("zombie-custom");$("customText").value="";
+ loadCustom();renderLevels();$("customMsg").textContent="自訂單字清除了。";
+}
+loadCustom();renderLevels();
+
 $("speeds").innerHTML="<span style='align-self:center;color:#567'>殭屍速度：</span>"+SPEEDS.map(x=>`<button data-id="${x.id}">${x.name}</button>`).join("");
 function renderSpeeds(){document.querySelectorAll("#speeds button").forEach(b=>b.classList.toggle("on",b.dataset.id===speed.id))}
 document.querySelectorAll("#speeds button").forEach((b,i)=>b.onclick=()=>{speed=SPEEDS[i];localStorage.setItem("zombie-speed",speed.id);renderSpeeds()});
