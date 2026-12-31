@@ -9,11 +9,11 @@ button{font:inherit;border:2px solid #9ccc9c;border-radius:999px;background:#fff
 button.on{background:#2e7d32;color:#fff;border-color:#2e7d32;font-weight:700}
 .card{background:#fff;border:2px solid #c8e6c9;border-radius:20px;padding:18px;box-shadow:0 4px 14px rgba(46,125,50,.12)}
 .lane{position:relative;height:170px;border-radius:16px;background:repeating-linear-gradient(90deg,#e8f5dc 0 64px,#d9efc8 64px 128px);overflow:hidden;margin-bottom:14px}
-.plant{position:absolute;left:14px;bottom:16px;font-size:64px;line-height:1}
+.plant{position:absolute;left:8px;bottom:6px;line-height:0}
 .zombie{position:absolute;bottom:16px;font-size:72px;line-height:1;transition:left .5s ease}
 .zombie.hit{animation:shake .4s}.zombie.dead{transform:rotate(80deg) translateY(18px);opacity:.55;transition:all .6s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
-.pea{position:absolute;bottom:86px;width:20px;height:20px;border-radius:50%;background:#7cb342;border:2px solid #33691e;transition:left .45s linear}
+.pea{position:absolute;bottom:92px;width:20px;height:20px;border-radius:50%;background:#7cb342;border:2px solid #33691e;transition:left .45s linear}
 .prompt{text-align:center;font-size:26px;font-weight:800;margin:6px 0}
 .hp{text-align:center;color:#c62828;font-size:20px;letter-spacing:3px;min-height:26px}
 .chunks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
@@ -32,8 +32,17 @@ a{color:#2e7d32}
 <main>
 <div class="levels" id="levels"></div>
 <div class="score" id="score"></div>
+<div class="levels" id="speeds"></div>
 <div class="card">
-  <div class="lane" id="lane"><div class="plant">🌱</div><div class="zombie" id="zombie">🧟</div></div>
+  <div class="lane" id="lane"><div class="plant"><svg width="110" height="130" viewBox="0 0 110 130" aria-label="豌豆射手">
+<ellipse cx="30" cy="118" rx="26" ry="9" fill="#2e7d32"/><ellipse cx="72" cy="118" rx="26" ry="9" fill="#43a047"/>
+<rect x="46" y="72" width="10" height="44" rx="5" fill="#2e7d32"/>
+<circle cx="48" cy="46" r="34" fill="#66bb6a" stroke="#2e7d32" stroke-width="4"/>
+<path d="M48 14 Q42 -2 30 -4 Q44 2 44 14Z" fill="#43a047"/>
+<rect x="70" y="32" width="34" height="28" rx="13" fill="#66bb6a" stroke="#2e7d32" stroke-width="4"/>
+<ellipse cx="102" cy="46" rx="6" ry="12" fill="#1b5e20"/>
+<circle cx="38" cy="38" r="5" fill="#263238"/><circle cx="58" cy="38" r="5" fill="#263238"/>
+</svg></div><div class="zombie" id="zombie">🧟</div></div>
   <div class="prompt" id="prompt"></div>
   <div class="hp" id="hp"></div>
   <div class="chunks" id="chunks"></div>
@@ -66,6 +75,8 @@ const LEVELS=[
  {id:"all",name:"👑 魔王挑戰（隨機10隻）",words:null}
 ];
 let level=LEVELS[0],queue=[],idx=0,defeated=0,chunkIdx=0,wrong=0,zpos=82,timer=null,busy=false;
+const SPEEDS=[{id:"stop",name:"⏸ 停止",v:0},{id:"slow",name:"🐢 慢",v:0.22},{id:"normal",name:"🚶 普通",v:0.55},{id:"fast",name:"🏃 快",v:1.1}];
+let speed=SPEEDS.find(x=>x.id===localStorage.getItem("zombie-speed"))||SPEEDS[1];
 const $=id=>document.getElementById(id);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function cur(){return queue[idx]}
@@ -84,7 +95,7 @@ function nextZombie(){
  $("msg").textContent="";
  const z=$("zombie");z.className="zombie";z.textContent=(cur()==="watermelons"&&level.id==="trial")?"🧟‍♂️":"🧟";z.style.left=zpos+"%";
  renderChunks();updateScore();
- timer=setInterval(()=>{if(!busy){zpos-=0.55;$("zombie").style.left=zpos+"%";if(zpos<=16)reached()}},1000);
+ timer=setInterval(()=>{if(!busy&&speed.v>0){zpos-=speed.v;$("zombie").style.left=zpos+"%";if(zpos<=16)reached()}},1000);
  setTimeout(()=>{const i=document.querySelector(".chunks input:not([disabled])");if(i)i.focus()},60);
 }
 function renderChunks(){
@@ -102,7 +113,7 @@ function updateScore(){
  $("score").textContent=`第 ${Math.min(idx+1,queue.length)} / ${queue.length} 隻・已打倒 ${defeated} 隻`+(best?`・最佳紀錄 ${best} 隻`:"");
 }
 function shoot(cb){
- const pea=document.createElement("div");pea.className="pea";pea.style.left="90px";$("lane").appendChild(pea);
+ const pea=document.createElement("div");pea.className="pea";pea.style.left="112px";$("lane").appendChild(pea);
  requestAnimationFrame(()=>{pea.style.left="calc("+zpos+"% - 6px)"});
  setTimeout(()=>{pea.remove();const z=$("zombie");z.classList.remove("hit");void z.offsetWidth;z.classList.add("hit");cb&&cb()},480);
 }
@@ -120,8 +131,8 @@ function check(){
   });
  }else{
   wrong++;inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");
-  zpos=Math.max(16,zpos-7);$("zombie").style.left=zpos+"%";
-  $("msg").textContent=wrong>=2?`這一塊是 ${ans[0]} 開頭，${ans.length} 個字母，再試一次！`:"沒打中，殭屍走近了，再試一次！";
+  if(speed.v>0)zpos=Math.max(16,zpos-7);$("zombie").style.left=zpos+"%";
+  $("msg").textContent=speed.v===0?"沒打中，再試一次，殭屍不會動的！":wrong>=2?`這一塊是 ${ans[0]} 開頭，${ans.length} 個字母，再試一次！`:"沒打中，殭屍走近了，再試一次！";
   if(zpos<=16)reached();else inp.select();
  }
 }
@@ -154,5 +165,9 @@ function finish(){
 }
 $("levels").innerHTML=LEVELS.map(l=>`<button data-id="${l.id}">${l.name}</button>`).join("");
 document.querySelectorAll("#levels button").forEach((b,i)=>b.onclick=()=>start(LEVELS[i]));
+$("speeds").innerHTML="<span style='align-self:center;color:#567'>殭屍速度：</span>"+SPEEDS.map(x=>`<button data-id="${x.id}">${x.name}</button>`).join("");
+function renderSpeeds(){document.querySelectorAll("#speeds button").forEach(b=>b.classList.toggle("on",b.dataset.id===speed.id))}
+document.querySelectorAll("#speeds button").forEach((b,i)=>b.onclick=()=>{speed=SPEEDS[i];localStorage.setItem("zombie-speed",speed.id);renderSpeeds()});
+renderSpeeds();
 start(LEVELS[0]);
 </script></body></html>
