@@ -5,6 +5,8 @@ main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h2{font-size:18px;marg
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:2px solid #f3dfba;border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(160,110,40,.08)}
 a.card:active{transform:scale(.98)}.emoji{font-size:30px}.t{font-weight:700;font-size:17px;margin:8px 0 4px}.d{color:#8a6d4f;font-size:14px;line-height:1.5}.u{color:#c08a3e;font-size:12px;margin-top:8px;word-break:break-all}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
 footer{text-align:center;color:#b39a78;font-size:13px;padding-bottom:32px}
 </style></head><body>
 <header><div style="font-size:44px">🍮</div><h1>Liao 的小書櫃</h1><div class="sub">所有小書都在這裡，點卡片就進去，不用再記網址</div></header>
@@ -14,13 +16,12 @@ footer{text-align:center;color:#b39a78;font-size:13px;padding-bottom:32px}
 <a class="card" href="low-carb-meal/"><div class="emoji">🥗</div><div class="t">低碳冰磚菜單</div><div class="d">平日午餐冰磚、本週菜單與採買清單</div><div class="u">/low-carb-meal/</div></a>
 <a class="card" href="newsletter-digest/"><div class="emoji">📰</div><div class="t">每週電子報小書</div><div class="d">每週一更新：知識型電子報文章清單與連結</div><div class="u">/newsletter-digest/</div></a>
 </div>
-<h2>🧳 旅行小書</h2><div class="grid">
+<div class="row2"><div><h2>🧳 旅行小書</h2><div class="grid">
 <a class="card" href="tainan-trip/"><div class="emoji">🏺</div><div class="t">台南埃及展之旅</div><div class="d">2027/1/24–1/26 三天兩夜行程</div><div class="u">/tainan-trip/</div></a>
 <a class="card" href="travel/singapore.html"><div class="emoji">🦁</div><div class="t">新加坡五天四夜</div><div class="d">馬拉松＆親子漫遊小書</div><div class="u">/travel/singapore.html</div></a>
-</div>
-<h2>🎪 展覽</h2><div class="grid">
+</div></div><div><h2>🎪 展覽</h2><div class="grid">
 <a class="card" href="2026expo/"><div class="emoji">🛠️</div><div class="t">2026 台北建材展導覽</div><div class="d">逛展路線與廠商筆記</div><div class="u">/2026expo/</div></a>
-</div>
+</div></div></div>
 <h2>⛰️ 登山</h2><div class="grid">
 <a class="card" href="mountain-stamps/"><div class="emoji">⛰️</div><div class="t">小百岳集章冊</div><div class="d">進度 7/100・已完成與已排程・親子適合標記</div><div class="u">/mountain-stamps/</div></a>
 </div>
