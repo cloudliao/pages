@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 15:19",
+ "updated": "2027-01-02 15:23",
  "stocks": [
   {
    "code": "0056",
@@ -30,7 +30,10 @@
     45.62,
     45.76,
     45.46
-   ]
+   ],
+   "costLine": 0,
+   "costClamp": "below",
+   "aboveCost": true
   },
   {
    "code": "00635U",
@@ -61,7 +64,10 @@
     36.8,
     36.34,
     36.39
-   ]
+   ],
+   "costLine": 1,
+   "costClamp": "above",
+   "aboveCost": false
   },
   {
    "code": "00687B",
@@ -92,7 +98,10 @@
     27.06,
     27.06,
     26.86
-   ]
+   ],
+   "costLine": 1,
+   "costClamp": "above",
+   "aboveCost": false
   },
   {
    "code": "00878",
@@ -123,7 +132,10 @@
     28.27,
     28.42,
     28.35
-   ]
+   ],
+   "costLine": 0,
+   "costClamp": "below",
+   "aboveCost": true
   },
   {
    "code": "2330",
@@ -154,7 +166,10 @@
     2140.0,
     2175.0,
     2150.0
-   ]
+   ],
+   "costLine": 0,
+   "costClamp": "below",
+   "aboveCost": true
   },
   {
    "code": "2412",
@@ -185,7 +200,10 @@
     172.0,
     175.0,
     174.5
-   ]
+   ],
+   "costLine": 0,
+   "costClamp": "below",
+   "aboveCost": true
   },
   {
    "code": "2884",
@@ -216,7 +234,10 @@
     36.2,
     36.85,
     36.9
-   ]
+   ],
+   "costLine": 0,
+   "costClamp": "below",
+   "aboveCost": true
   },
   {
    "code": "2885",
@@ -247,7 +268,10 @@
     58.8,
     59.4,
     58.2
-   ]
+   ],
+   "costLine": 0,
+   "costClamp": "below",
+   "aboveCost": true
   },
   {
    "code": "2886",
@@ -278,7 +302,10 @@
     42.6,
     43.15,
     43.15
-   ]
+   ],
+   "costLine": 0,
+   "costClamp": "below",
+   "aboveCost": true
   }
  ]
 }
