@@ -26,12 +26,34 @@ background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,transparent 32%)}
 svg.spark{display:block;width:100%;height:72px}
 .spark-wrap{position:relative;margin-top:10px}
 .cost-label{position:absolute;left:2px;font-size:13px;font-weight:700;color:#fbbf24;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none;letter-spacing:.05em}
+
+.section-title{font-size:clamp(20px,3vh,34px);font-weight:700;margin:4vh auto 16px;max-width:1600px;letter-spacing:.05em}
+.market{max-width:1600px;margin:0 auto;border-radius:28px;padding:24px 28px;
+background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06));
+border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px rgba(0,0,0,.35);
+backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+.market-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.market-name{font-size:clamp(18px,2.6vh,28px);font-weight:700}
+.market-price{font-size:clamp(34px,5.5vh,60px);font-weight:800}
+.market-chg{font-size:clamp(16px,2.6vh,28px);font-weight:700}
+.news-list{list-style:none;margin:14px 0 4px;padding:0}
+.news-list li{padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}
+.news-list a{color:#fff;text-decoration:none;font-size:clamp(14px,2vh,20px);line-height:1.45}
+.news-list a:hover,.news-list a:focus{text-decoration:underline;color:#bfdbfe}
+.news-meta{opacity:.6;font-size:clamp(11px,1.5vh,15px);margin-left:8px;white-space:nowrap}
+.news-toggle{margin-top:10px;width:100%;text-align:left;background:rgba(255,255,255,.1);color:#fff;
+border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px;cursor:pointer;
+font-size:clamp(13px,1.9vh,19px);font-family:inherit}
+.news-toggle:hover,.news-toggle:focus{background:rgba(255,255,255,.22);outline:2px solid #93c5fd}
+.news-box{display:none}
+.news-box.open{display:block}
+.news-empty{opacity:.6;font-size:14px;padding:10px 2px}
 @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){body{padding:24px 16px 40px}.grid{grid-template-columns:repeat(2,1fr);gap:14px}
 .card{border-radius:22px;padding:16px 16px 8px}svg.spark{height:52px}.month{display:block;margin:2px 0 0}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<h1>📈 我的持股</h1><div id="time">載入中…</div><div class="grid" id="grid"></div>
+<h1>📈 我的持股</h1><div id="time">載入中…</div><div id="market"></div><div id="sections"></div>
 <script>
 function smoothPath(pts){
  if(pts.length<2)return'';
@@ -75,22 +97,66 @@ function sparkline(hist,id,s){
  ${costSvg}
  <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="${color}" stroke="rgba(255,255,255,.85)" stroke-width="2"/></svg>${costLabel}</div>`;
 }
+const CATEGORIES=[["個股",["2330","2412"]],["金融股",["2884","2885","2886"]],["ETF",["0056","00878"]],["債券/商品 ETF",["00687B","00635U"]]];
+function relTime(ts){
+ if(!ts)return'';
+ const diff=Date.now()/1000-ts;
+ if(diff<3600)return Math.max(1,Math.round(diff/60))+' 分鐘前';
+ if(diff<86400)return Math.round(diff/3600)+' 小時前';
+ return Math.round(diff/86400)+' 天前';
+}
+function newsHtml(news){
+ if(!news||!news.length)return '<div class="news-empty">近期無相關新聞</div>';
+ return '<ul class="news-list">'+news.map(n=>
+  `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a><span class="news-meta">${n.source||''} ${relTime(n.ts)}</span></li>`).join('')+'</ul>';
+}
+function cardHtml(s,i){
+ const pct=s.changePercent,cls=pct>0?'up':pct<0?'down':'';
+ const chg=pct==null?'--':(pct>0?'▲ +':pct<0?'▼ ':'')+pct.toFixed(2)+'%';
+ let month='';
+ if(s.history&&s.history.length>1){
+  const m=(s.history[s.history.length-1]/s.history[0]-1)*100;
+  month=`<span class="month">近月 ${m>0?'+':''}${m.toFixed(1)}%</span>`;
+ }
+ const label=pct>0?'📰 為什麼漲':pct<0?'📰 為什麼跌':'📰 相關新聞';
+ return `<div class="card"><div class="name">${s.name}<span class="code">${s.code}</span></div>
+ <div class="price ${cls}">${s.price==null?'--':s.price.toLocaleString()}</div>
+ <div class="chg ${cls}">${chg}${month}</div>${sparkline(s.history,i,s)}
+ <button class="news-toggle" aria-expanded="false" onclick="toggleNews(this)">${label} ▾</button>
+ <div class="news-box">${newsHtml(s.news)}</div></div>`;
+}
+function toggleNews(btn){
+ const box=btn.nextElementSibling;
+ const open=box.classList.toggle('open');
+ btn.setAttribute('aria-expanded',open);
+ btn.textContent=btn.textContent.replace(open?'▾':'▴',open?'▴':'▾');
+}
 async function load(){
  try{
   const r=await fetch('data.json?t='+Date.now());
   const d=await r.json();
-  document.getElementById('grid').innerHTML=d.stocks.map((s,i)=>{
-   const pct=s.changePercent,cls=pct>0?'up':pct<0?'down':'';
-   const chg=pct==null?'--':(pct>0?'▲ +':pct<0?'▼ ':'')+pct.toFixed(2)+'%';
-   let month='';
-   if(s.history&&s.history.length>1){
-    const m=(s.history[s.history.length-1]/s.history[0]-1)*100;
-    month=`<span class="month">近月 ${m>0?'+':''}${m.toFixed(1)}%</span>`;
-   }
-   return `<div class="card"><div class="name">${s.name}<span class="code">${s.code}</span></div>
-   <div class="price ${cls}">${s.price==null?'--':s.price.toLocaleString()}</div>
-   <div class="chg ${cls}">${chg}${month}</div>${sparkline(s.history,i,s)}</div>`;
+  const byCode={};d.stocks.forEach((s,i)=>byCode[s.code]={s,i});
+  // preserve expanded news boxes across refresh
+  const openCodes=new Set([...document.querySelectorAll('.news-box.open')].map(b=>b.closest('.card').querySelector('.code').textContent));
+  if(d.market){
+   const mp=d.market,mpct=mp.changePercent,mcls=mpct>0?'up':mpct<0?'down':'';
+   const mchg=mpct==null?'--':(mpct>0?'▲ +':mpct<0?'▼ ':'')+mpct.toFixed(2)+'%';
+   document.getElementById('market').innerHTML=`<div class="section-title">今日大盤</div>
+   <div class="market"><div class="market-head"><span class="market-name">${mp.name||'加權指數'}</span>
+   <span class="market-price ${mcls}">${mp.price==null?'--':mp.price.toLocaleString()}</span>
+   <span class="market-chg ${mcls}">${mchg}</span></div>${newsHtml(mp.news)}</div>`;
+  }
+  document.getElementById('sections').innerHTML=CATEGORIES.map(([title,codes])=>{
+   const cards=codes.filter(c=>byCode[c]).map(c=>cardHtml(byCode[c].s,byCode[c].i)).join('');
+   return cards?`<div class="section-title">${title}</div><div class="grid">${cards}</div>`:'';
   }).join('');
+  document.querySelectorAll('.card').forEach(card=>{
+   if(openCodes.has(card.querySelector('.code').textContent)){
+    card.querySelector('.news-box').classList.add('open');
+    const b=card.querySelector('.news-toggle');b.setAttribute('aria-expanded','true');
+    b.textContent=b.textContent.replace('▾','▴');
+   }
+  });
   document.getElementById('time').textContent='資料時間：'+d.updated+'（盤中每 15 分鐘更新）';
  }catch(e){document.getElementById('time').textContent='載入失敗，稍後自動重試';}
 }

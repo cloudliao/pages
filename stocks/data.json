@@ -1,5 +1,47 @@
 {
- "updated": "2027-01-02 15:25",
+ "market": {
+  "name": "加權指數",
+  "price": 38835.27,
+  "changePercent": -0.62,
+  "news": [
+   {
+    "title": "台股2026漲近萬點卻感慘賠？財經作家揭最大原因 喊話2027別再碰「這2類」標的",
+    "source": "tw.stock",
+    "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A12026%E6%BC%B2%E8%BF%91%E8%90%AC%E9%BB%9E%E5%8D%BB%E6%84%9F%E6%85%98%E8%B3%A0-%E8%B2%A1%E7%B6%93%E4%BD%9C%E5%AE%B6%E6%8F%AD%E6%9C%80%E5%A4%A7%E5%8E%9F%E5%9B%A0-%E5%96%8A%E8%A9%B12027%E5%88%A5%E5%86%8D%E7%A2%B0-%E9%80%992%E9%A1%9E-%E6%A8%99%E7%9A%84-064500322.html",
+    "time": "01/02 00:00",
+    "ts": 1798819200
+   },
+   {
+    "title": "台股2026年大漲34%卻賠更多？財經作家：2027別再碰個股 改抱這2類",
+    "source": "風傳媒",
+    "url": "https://www.storm.mg/article/11196806",
+    "time": "01/02 00:46",
+    "ts": 1798821960
+   },
+   {
+    "title": "台股封關！一度距5萬點僅差32點 阮慕驊點破「體感天差地別」關鍵",
+    "source": "Yahoo奇摩新聞",
+    "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%B0%81%E9%97%9C-%E5%BA%A6%E8%B7%9D5%E8%90%AC%E9%BB%9E%E5%83%85%E5%B7%AE32%E9%BB%9E-%E9%98%AE%E6%85%95%E9%A9%8A%E9%BB%9E%E7%A0%B4-%E9%AB%94%E6%84%9F%E5%A4%A9%E5%B7%AE%E5%9C%B0%E5%88%A5-%E9%97%9C%E9%8D%B5-124900156.html",
+    "time": "12/31 12:49",
+    "ts": 1798692540
+   },
+   {
+    "title": "台股年漲9871點 股民為何白忙一場？",
+    "source": "鏡週刊",
+    "url": "https://www.mirrormedia.mg/external/setn_1965529",
+    "time": "01/02 00:00",
+    "ts": 1798819200
+   },
+   {
+    "title": "台積電盤中漲0.7%貢獻大盤118點撐住台股，大摩重申目標價3088元、維持加碼評等！",
+    "source": "JUKSY 街星",
+    "url": "https://www.juksy.com/article/162382",
+    "time": "12/31 11:21",
+    "ts": 1798687260
+   }
+  ]
+ },
+ "updated": "2027-01-02 15:32",
  "stocks": [
   {
    "code": "0056",
@@ -57,7 +99,30 @@
     0.6065
    ],
    "costLine": 0.0455,
-   "aboveCost": true
+   "aboveCost": true,
+   "news": [
+    {
+     "title": "0056配息出爐 擬發1.72元！含息報酬46.54%超車同業",
+     "source": "SETN三立新聞網 on MSN",
+     "url": "https://www.msn.com/zh-tw/money/topstories/0056%E9%85%8D%E6%81%AF%E5%87%BA%E7%88%90-%E6%93%AC%E7%99%BC172%E5%85%83%E5%90%AB%E6%81%AF%E5%A0%B1%E9%85%AC4654-%E8%B6%85%E8%BB%8A%E5%90%8C%E6%A5%AD/ar-AA2kFbpT",
+     "time": "12/31 09:04",
+     "ts": 1798679040
+    },
+    {
+     "title": "安心過年！0056公布配息1.72元沒縮水 最晚1/21買進",
+     "source": "TVBS新聞網",
+     "url": "https://news.tvbs.com.tw/money/4073487",
+     "time": "12/31 16:34",
+     "ts": 1798706040
+    },
+    {
+     "title": "2027存股攻略！0056、00878、00919…高股息ETF全年配息總盤點 投入100萬「這檔」月領逾1.5萬元",
+     "source": "工商時報",
+     "url": "https://www.ctee.com.tw/news/20261231701265-430403",
+     "time": "12/31 14:03",
+     "ts": 1798696980
+    }
+   ]
   },
   {
    "code": "00635U",
@@ -115,7 +180,30 @@
     0.0505
    ],
    "costLine": 0.9545,
-   "aboveCost": false
+   "aboveCost": false,
+   "news": [
+    {
+     "title": "黃金從高點暴跌38.8%! 專家預估「這時間」才可能止跌回升",
+     "source": "TVBS新聞網 on MSN",
+     "url": "https://www.msn.com/zh-tw/news/other/%E9%BB%83%E9%87%91%E5%BE%9E%E9%AB%98%E9%BB%9E%E6%9A%B4%E8%B7%8C388-%E5%B0%88%E5%AE%B6%E9%A0%90%E4%BC%B0-%E9%80%99%E6%99%82%E9%96%93-%E6%89%8D%E5%8F%AF%E8%83%BD%E6%AD%A2%E8%B7%8C%E5%9B%9E%E5%8D%87/ar-AA2kJZfG",
+     "time": "01/01 15:13",
+     "ts": 1798787582
+    },
+    {
+     "title": "黃金、比特幣避險光環退燒 美元安全地位再受關注",
+     "source": "聯合新聞網",
+     "url": "https://udn.com/news/story/7239/9976096",
+     "time": "01/01 22:37",
+     "ts": 1798814220
+    },
+    {
+     "title": "黃金大漲但2026慘跌「這麼多」創紀錄！ 最新兩極走向專家全說了",
+     "source": "自由財經",
+     "url": "https://ec.ltn.com.tw/article/breakingnews/5689568",
+     "time": "01/01 09:34",
+     "ts": 1798767240
+    }
+   ]
   },
   {
    "code": "00687B",
@@ -173,7 +261,16 @@
     0.0455
    ],
    "costLine": 0.9545,
-   "aboveCost": false
+   "aboveCost": false,
+   "news": [
+    {
+     "title": "短天期美債表現不俗 投等債、非投等債也吸睛",
+     "source": "聯合新聞網",
+     "url": "https://udn.com/news/story/10103/9973938",
+     "time": "01/01 00:54",
+     "ts": 1798736040
+    }
+   ]
   },
   {
    "code": "00878",
@@ -231,7 +328,30 @@
     0.7955
    ],
    "costLine": 0.0455,
-   "aboveCost": true
+   "aboveCost": true,
+   "news": [
+    {
+     "title": "高股息 ETF 投資熱 國泰00878受益人突破186萬",
+     "source": "聯合新聞網",
+     "url": "https://udn.com/news/story/123006/9974510",
+     "time": "01/01 10:07",
+     "ts": 1798769220
+    },
+    {
+     "title": "2027存股攻略！0056、00878、00919…高股息ETF全年配息總盤點 投入100萬「這檔」月領逾1.5萬元",
+     "source": "工商時報",
+     "url": "https://www.ctee.com.tw/news/20261231701265-430403",
+     "time": "12/31 14:03",
+     "ts": 1798696980
+    },
+    {
+     "title": "2026高股息ETF誰最賺？前5強報酬率全破4成，這檔打敗00918、00878奪冠",
+     "source": "數位時代",
+     "url": "https://www.bnext.com.tw/article/93730/2026-high-dividend-etf-top-5-returns-00939",
+     "time": "12/31 07:30",
+     "ts": 1798673400
+    }
+   ]
   },
   {
    "code": "2330",
@@ -289,7 +409,30 @@
     0.8213
    ],
    "costLine": 0.0455,
-   "aboveCost": true
+   "aboveCost": true,
+   "news": [
+    {
+     "title": "都是台積電卻不一樣！2330、台積電ADR一年漲幅差距曝光",
+     "source": "自由財經",
+     "url": "https://ec.ltn.com.tw/article/breakingnews/5690157",
+     "time": "01/01 21:29",
+     "ts": 1798810140
+    },
+    {
+     "title": "高盛喊台積電目標價5000元！野村指科技股估值近10年低點，AI布局重點一次看！",
+     "source": "JUKSY 街星",
+     "url": "https://www.juksy.com/article/163152",
+     "time": "01/01 20:17",
+     "ts": 1798805820
+    },
+    {
+     "title": "高盛喊台積電5000元！科技股估值殺至近10年低點 4大外資揭2027年AI布局、3大商機浮現",
+     "source": "tw.stock",
+     "url": "https://tw.stock.yahoo.com/news/%E9%AB%98%E7%9B%9B%E5%96%8A%E5%8F%B0%E7%A9%8D%E9%9B%BB5000%E5%85%83-%E7%A7%91%E6%8A%80%E8%82%A1%E4%BC%B0%E5%80%BC%E6%AE%BA%E8%87%B3%E8%BF%9110%E5%B9%B4%E4%BD%8E%E9%BB%9E-4%E5%A4%A7%E5%A4%96%E8%B3%87%E6%8F%AD2027%E5%B9%B4ai%E5%B8%83%E5%B1%80-3%E5%A4%A7%E5%95%86%E6%A9%9F%E6%B5%AE%E7%8F%BE-231500206.html",
+     "time": "01/01 23:15",
+     "ts": 1798816500
+    }
+   ]
   },
   {
    "code": "2412",
@@ -347,7 +490,30 @@
     0.9455
    ],
    "costLine": 0.0455,
-   "aboveCost": true
+   "aboveCost": true,
+   "news": [
+    {
+     "title": "《通網股》中華電5G A+跨年首戰告捷！上網用戶破千萬創新高",
+     "source": "中時新聞網",
+     "url": "https://www.chinatimes.com/realtimenews/20270101001703-260410",
+     "time": "01/01 00:00",
+     "ts": 1798732800
+    },
+    {
+     "title": "中華電董座簡志誠送新年大禮 全員加薪3,200元創新高",
+     "source": "聯合新聞網",
+     "url": "https://udn.com/news/story/7240/9973859",
+     "time": "12/31 23:33",
+     "ts": 1798731180
+    },
+    {
+     "title": "中華電市值破兆元 員工加薪3200元創歷年新高",
+     "source": "tw.stock",
+     "url": "https://tw.stock.yahoo.com/news/%E4%B8%AD%E8%8F%AF%E9%9B%BB%E5%B8%82%E5%80%BC%E7%A0%B4%E5%85%86%E5%85%83-%E5%93%A1%E5%B7%A5%E5%8A%A0%E8%96%AA3200%E5%85%83%E5%89%B5%E6%AD%B7%E5%B9%B4%E6%96%B0%E9%AB%98-071400853.html",
+     "time": "12/31 00:00",
+     "ts": 1798646400
+    }
+   ]
   },
   {
    "code": "2884",
@@ -405,7 +571,30 @@
     0.7681
    ],
    "costLine": 0.0455,
-   "aboveCost": true
+   "aboveCost": true,
+   "news": [
+    {
+     "title": "玉山金控2027MA 招募開跑 60個名額橫跨銀行、人壽、證券版圖",
+     "source": "經濟日報",
+     "url": "https://money.udn.com/money/story/5613/9973344",
+     "time": "12/31 15:33",
+     "ts": 1798702380
+    },
+    {
+     "title": "玉山金 玉山金控受邀參加Goldman Sachs舉辦Asia Financials Corporate Day 2027",
+     "source": "tw.stock",
+     "url": "https://tw.stock.yahoo.com/news/%E7%8E%89%E5%B1%B1%E9%87%91-%E7%8E%89%E5%B1%B1%E9%87%91%E6%8E%A7%E5%8F%97%E9%82%80%E5%8F%83%E5%8A%A0goldman-sachs%E8%88%89%E8%BE%A6asia-financials-corporate-055900243.html",
+     "time": "12/31 05:59",
+     "ts": 1798667940
+    },
+    {
+     "title": "玉山金116/1/6~8參加Goldman Sachs舉辦之海外法說會",
+     "source": "tw.stock",
+     "url": "https://tw.stock.yahoo.com/news/%E7%8E%89%E5%B1%B1%E9%87%91116-1-6-8%E5%8F%83%E5%8A%A0goldman-sachs%E8%88%89%E8%BE%A6%E4%B9%8B%E6%B5%B7%E5%A4%96%E6%B3%95%E8%AA%AA%E6%9C%83-060100129.html",
+     "time": "12/31 06:00",
+     "ts": 1798668000
+    }
+   ]
   },
   {
    "code": "2885",
@@ -463,7 +652,23 @@
     0.7618
    ],
    "costLine": 0.0455,
-   "aboveCost": true
+   "aboveCost": true,
+   "news": [
+    {
+     "title": "【2026金控總體檢2】富邦金2兆帝國曇花一現！元大、台新新光金竄起改寫排名",
+     "source": "tw.stock",
+     "url": "https://tw.stock.yahoo.com/news/%E3%80%902026%E9%87%91%E6%8E%A7%E7%B8%BD%E9%AB%94%E6%AA%A22%E3%80%91%E5%AF%8C%E9%82%A6%E9%87%912%E5%85%86%E5%B8%9D%E5%9C%8B%E6%9B%87%E8%8A%B1%E4%B8%80%E7%8F%BE%EF%BC%81%E5%85%83%E5%A4%A7%E3%80%81%E5%8F%B0%E6%96%B0%E6%96%B0%E5%85%89%E9%87%91%E7%AB%84%E8%B5%B7%E6%94%B9%E5%AF%AB%E6%8E%92%E5%90%8D-040045354.html",
+     "time": "12/31 04:00",
+     "ts": 1798660800
+    },
+    {
+     "title": "新春搶頭香！元大期貨「春節不打烊」搶攻全球商機",
+     "source": "中央社",
+     "url": "https://www.cna.com.tw/business/chinese/454450",
+     "time": "12/31 10:17",
+     "ts": 1798683420
+    }
+   ]
   },
   {
    "code": "2886",
@@ -521,7 +726,16 @@
     0.4892
    ],
    "costLine": 0.0455,
-   "aboveCost": true
+   "aboveCost": true,
+   "news": [
+    {
+     "title": "【2026金控總體檢3】存股族變心了？13金控一年流失7萬股東 兆豐金最慘",
+     "source": "tw.stock",
+     "url": "https://tw.stock.yahoo.com/news/%E3%80%902026%E9%87%91%E6%8E%A7%E7%B8%BD%E9%AB%94%E6%AA%A23%E3%80%91%E5%AD%98%E8%82%A1%E6%97%8F%E8%AE%8A%E5%BF%83%E4%BA%86%EF%BC%9F13%E9%87%91%E6%8E%A7%E4%B8%80%E5%B9%B4%E6%B5%81%E5%A4%B17%E8%90%AC%E8%82%A1%E6%9D%B1-%E5%85%86%E8%B1%90%E9%87%91%E6%9C%80%E6%85%98-040235148.html",
+     "time": "12/31 00:00",
+     "ts": 1798646400
+    }
+   ]
   }
  ]
 }
