@@ -1,0 +1,59 @@
+{
+ "updated": "2027-01-02 14:50",
+ "stocks": [
+  {
+   "code": "0056",
+   "name": "元大高股息",
+   "price": 45.46,
+   "changePercent": -0.66
+  },
+  {
+   "code": "00635U",
+   "name": "期元大S&P黃金",
+   "price": 36.39,
+   "changePercent": 0.14
+  },
+  {
+   "code": "00687B",
+   "name": "國泰20年美債",
+   "price": 26.86,
+   "changePercent": -0.74
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "price": 28.35,
+   "changePercent": -0.25
+  },
+  {
+   "code": "2330",
+   "name": "台積電",
+   "price": 2150.0,
+   "changePercent": -1.15
+  },
+  {
+   "code": "2412",
+   "name": "中華電",
+   "price": 174.5,
+   "changePercent": -0.29
+  },
+  {
+   "code": "2884",
+   "name": "玉山金",
+   "price": 36.9,
+   "changePercent": 0.14
+  },
+  {
+   "code": "2885",
+   "name": "元大金",
+   "price": 58.2,
+   "changePercent": -2.02
+  },
+  {
+   "code": "2886",
+   "name": "兆豐金",
+   "price": 43.15,
+   "changePercent": 0.0
+  }
+ ]
+}
