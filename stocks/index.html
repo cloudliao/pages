@@ -59,11 +59,12 @@ function sparkline(hist,id,s){
  let costSvg='',costLabel='';
  if(s&&s.costLine!=null){
   const cy=+(H-pad-s.costLine*(H-2*pad)).toFixed(1);
-  costSvg=`<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 5" opacity=".9" vector-effect="non-scaling-stroke"/>`;
+  const costColor=s.aboveCost?'#ff7a7a':'#4ade80';
+  costSvg=`<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="${costColor}" stroke-width="2" stroke-dasharray="7 5" opacity=".9" vector-effect="non-scaling-stroke"/>`;
   const topPct=(cy/H*100).toFixed(1);
   const shift=s.costLine>0.85?'translateY(2px)':'translateY(-130%)';
   const tri=s.aboveCost?'▲':'▼';
-  costLabel=`<span class="cost-label" style="top:${topPct}%;transform:${shift}">${tri} 成本</span>`;
+  costLabel=`<span class="cost-label" style="top:${topPct}%;transform:${shift};color:${costColor}">${tri} 成本</span>`;
  }
  return `<div class="spark-wrap"><svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
  <defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1">
